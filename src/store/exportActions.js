@@ -12,6 +12,10 @@ import { partsXlsx } from '../export/partsXlsx.js';
 import { panelOutlines } from '../export/layoutGeometry.js';
 import { layoutPdf, tilePanel } from '../export/layoutPdf.js';
 import { computePanelStrips } from '../geometry/grid/gridStrips.js';
+import { planSanding } from '../geometry/jigs/sanderPlan.js';
+import { jigPdf } from '../export/jigPdf.js';
+import { jigFiles } from '../export/jigFiles.js';
+import { zipStore } from '../export/zipStore.js';
 
 // The three exports of the Export dialog: the parts list as a PDF with tick boxes, the parts list as a
 // spreadsheet, and the panel as a 1:1 printable layout. Each works out the panel's parts from the current
@@ -78,6 +82,22 @@ export const exportLayoutPdf = () => {
     const outlines = panelOutlines({ parts, grid: snap.input, getPattern: snap.getPattern });
     return layoutPdf(outlines, { paper: snap.paper, title: snap.name, unit: snap.unit }).bytes;
   }, { name: `${slug(snap.name)}-layout-1to1.pdf`, mime: 'application/pdf', description: 'PDF document' });
+};
+
+// The miter jig plan: the pattern pieces made on a sander with 3D-printed miter jigs (see geometry/jigs/sanderPlan.js).
+const jigPlan = (snap) => {
+  const parts = computePanelParts({ grid: snap.input, getPattern: snap.getPattern });
+  return planSanding(parts.patterns.byPiece);
+};
+
+export const exportJigPdf = () => {
+  const snap = snapshot();
+  return run('Miter jig plan', () => jigPdf(jigPlan(snap), { paper: snap.paper, unit: snap.unit, title: snap.name, patternName: snap.patternName }), { name: `${slug(snap.name)}-miter-jig-plan.pdf`, mime: 'application/pdf', description: 'PDF document' });
+};
+
+export const exportJigFiles = () => {
+  const snap = snapshot();
+  return run('Miter jig print files', () => zipStore(jigFiles(jigPlan(snap), { patternName: snap.patternName })), { name: `${slug(snap.name)}-miter-jig-print-files.zip`, mime: 'application/zip', description: 'Zip archive' });
 };
 
 // How many sheets the 1:1 layout needs on `paper` (for the dialog).
