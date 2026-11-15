@@ -2,7 +2,7 @@ import { definePattern, makeStrip, endCut, endJoint, chordAtHeight, cellContext,
 import { curveLength, worldTangents, curveFamily, cutReachable } from '../curve.js';
 import { lengthLedParams } from './_lengthLed.js';
 import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminatedBars.js';
-import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
+import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '../units.js';
 
 // Ume: one thick strip from Sakura A — the one cutting off the top corner, with a V-notch in
 // the face toward the centre — and two thin strips bent down from the notch to the two bottom
@@ -115,7 +115,7 @@ function umeShape(cell, w, wThick, spacing, p, variant = 'A', sec = 0) {
   const depth = (w * Math.cos(al)) / Math.sin(al - tau);
   const N = { x: G.x, y: yMouth + depth };                     // apex
   out.N = N; out.depth = depth; out.alpha = alphaDeg;
-  if (sec > 0 && !(depth >= sec + 0.5 && depth <= wThick - sec - 0.5)) return out;
+  if (sec > 0 && !(depth >= sec + MIN_NOTCH_WEB_MM && depth <= wThick - sec - MIN_NOTCH_WEB_MM)) return out;
   const lam = w / 2 / Math.sin(al - tau);                      // from the apex along the notch face to the strip's centerline
   if (variant === 'B') {
     const left = leftStripB(cell, w, N, lam, al, tau, lead);
@@ -189,7 +189,7 @@ const maxDepth = (w) => { let m = 0; for (let t = 0; t <= TAU_MAX; t += 1) m = M
 // The notch's mouth has to fit along the thick strip's face toward the centre. (The face lies
 // spacing + thick below the corner, and the inner triangle there is that times tan 30° wide on each side of the axis.)
 const minReach = (w) => { let m = 0; for (let t = 0; t <= TAU_MAX; t += 1) { const a = alphaFor(t); m = Math.max(m, ((w * Math.cos(rad(a))) / Math.sin(rad(a - t))) * Math.tan(rad(a)) + 1); } return m / Math.tan(rad(30)); };
-const thickLo = ({ patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, maxDepth(w) + 0.5);
+const thickLo = ({ patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, maxDepth(w) + MIN_NOTCH_WEB_MM);
 const thickCap = (ctx) => {
   const { cellWidth, gridStripWidth } = ctx;
   return Math.max(thickLo(ctx), Math.min(cellWidth * MAX_STRIP_WIDTH_FRACTION, (SQRT3 * cellWidth - 3 * gridStripWidth) / 4));

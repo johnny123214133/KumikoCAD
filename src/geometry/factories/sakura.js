@@ -1,6 +1,6 @@
 import { definePattern, buildSpokes, makeStrip, endCut, endJoint, chordAtHeight } from './_shared.js';
 import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminatedBars.js';
-import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
+import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '../units.js';
 
 // Sakura: two sets of three strips of different widths.
 //
@@ -50,7 +50,7 @@ function defineSakura({ id, name, notch, laminated = false, description }) {
     ...(laminated ? [{
       ...OUTER_STRIP_WIDTH,
       // Sakura A: the notch (√3/2)·w deep from the bar's inner face has to go right through the inner strip.
-      ...(notch ? { max: ({ cellWidth, patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, Math.min(4, cellWidth * 0.08, (SQRT3 / 2) * w - 0.5)) } : {}),
+      ...(notch ? { max: ({ cellWidth, patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, Math.min(4, cellWidth * 0.08, (SQRT3 / 2) * w - MIN_NOTCH_WEB_MM)) } : {}),
     }] : []),
     {
       key: 'thickStripWidth',
@@ -59,8 +59,8 @@ function defineSakura({ id, name, notch, laminated = false, description }) {
       kind: 'length',
       default: laminated ? 4.0 : 6.0,
       // Sakura A: the thick strip must be deeper than the spoke's V-notch, (√3/2)·w.
-      min: ({ patternStripWidth, params }) => (notch ? Math.max(MIN_STRIP_WIDTH_MM, (SQRT3 / 2) * patternStripWidth + 0.5 - (laminated ? params.outerStripWidth : 0)) : MIN_STRIP_WIDTH_MM),
-      max: ({ cellWidth, gridStripWidth, patternStripWidth, params }) => Math.max(notch ? (SQRT3 / 2) * patternStripWidth + 0.5 - (laminated ? params.outerStripWidth : 0) : 0,
+      min: ({ patternStripWidth, params }) => (notch ? Math.max(MIN_STRIP_WIDTH_MM, (SQRT3 / 2) * patternStripWidth + MIN_NOTCH_WEB_MM - (laminated ? params.outerStripWidth : 0)) : MIN_STRIP_WIDTH_MM),
+      max: ({ cellWidth, gridStripWidth, patternStripWidth, params }) => Math.max(notch ? (SQRT3 / 2) * patternStripWidth + MIN_NOTCH_WEB_MM - (laminated ? params.outerStripWidth : 0) : 0,
         MIN_STRIP_WIDTH_MM,
         Math.min(cellWidth * MAX_STRIP_WIDTH_FRACTION, (SQRT3 * cellWidth - 3 * gridStripWidth) / 4) - extraOf(params),
       ),
@@ -107,7 +107,7 @@ function defineSakura({ id, name, notch, laminated = false, description }) {
     // inside the thick strip, at the apex of the notch cut for it.
     // How deep the notch is from the bar's inner face; laminated, never less than going through the inner
     // strip into the core (only an issue when the spokes are thinner than the outer strips).
-    const depth = Math.max((SQRT3 / 2) * w, laminated ? sec + 0.5 : 0);
+    const depth = Math.max((SQRT3 / 2) * w, laminated ? sec + MIN_NOTCH_WEB_MM : 0);
     const spokes = buildSpokes(cell, {
       outerPoints: [0, 120, 240].map((deg, i) => cell.rotate({ x: G.x, y: G.y + innerFace[i] + (notch ? depth : 0) }, deg)),
       boundaryAngle: notch ? 30 : 90,

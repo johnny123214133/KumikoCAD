@@ -1,7 +1,7 @@
 import { definePattern } from './_shared.js';
 import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminatedBars.js';
 import { buildMitredTriangle } from './kurumaKikko.js';
-import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
+import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '../units.js';
 
 // Kaza-guruma: Sakura A with its three thin spokes replaced by an inner triangle of three mitred
 // strips (as in Kikyo-asanoha) whose corners point at the cell's corners. Each corner keeps its thick
@@ -18,7 +18,7 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
 // `inset` is the gap between the triangle's outer edges and the grid strips; the triangle's tips land
 // on the notches' apexes, so it sets how deep each notch is: (corner spacing + bar width − 2·inset). The
 // tips are 60° points like the notches, so any depth nests; the range keeps the notch at least half
-// as deep as the tip's point (and, laminated, through the inner strip) and 0.5 mm short of the core's
+// as deep as the tip's point (and, laminated, through the inner strip) and 1 mm short of the core's
 // far face.
 //
 // Limits: as Sakura's, for the whole width of the bar — the bar must clear the notch, and the
@@ -34,7 +34,7 @@ function defineKaza({ id, name, laminated, description }) {
   // The notch's depth t (apex above the bar's inner face) range, and inset = (sp + Wbar − t) / 2.
   const tRange = ({ patternStripWidth: w, params }) => {
     const sec = secOf(params), depth = (SQRT3 / 2) * w;
-    return { lo: sec + Math.max(0.5, depth / 2), hi: Math.max(sec + Math.max(0.5, depth / 2), params.thickStripWidth + sec - 0.5), nice: sec + depth };
+    return { lo: sec + Math.max(0.5, depth / 2), hi: Math.max(sec + Math.max(0.5, depth / 2), params.thickStripWidth + sec - MIN_NOTCH_WEB_MM), nice: sec + depth };
   };
   const insetFor = (ctx, t) => (ctx.params.cornerSpacing + barWidth(ctx.params) - t) / 2;
   return definePattern({
@@ -49,8 +49,8 @@ function defineKaza({ id, name, laminated, description }) {
         ...(laminated ? { laminated: true } : {}),
         kind: 'length',
         default: laminated ? 4.0 : 6.0,
-        // The V-notch is (√3/2)·w deep and must leave the core 0.5 mm.
-        min: ({ patternStripWidth }) => Math.max(MIN_STRIP_WIDTH_MM, (SQRT3 / 2) * patternStripWidth + 0.5),
+        // The V-notch is (√3/2)·w deep and must leave the core 1 mm.
+        min: ({ patternStripWidth }) => Math.max(MIN_STRIP_WIDTH_MM, (SQRT3 / 2) * patternStripWidth + MIN_NOTCH_WEB_MM),
         max: ({ cellWidth, gridStripWidth, patternStripWidth, params }) => {
           const extra = laminated ? 2 * params.outerStripWidth : 0;
           return Math.max((SQRT3 / 2) * patternStripWidth + 0.5, MIN_STRIP_WIDTH_MM,

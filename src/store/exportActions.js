@@ -13,6 +13,9 @@ import { panelOutlines } from '../export/layoutGeometry.js';
 import { layoutPdf, tilePanel } from '../export/layoutPdf.js';
 import { computePanelStrips } from '../geometry/grid/gridStrips.js';
 import { planSanding } from '../geometry/jigs/sanderPlan.js';
+import { planNotches } from '../geometry/jigs/notchPlan.js';
+import { planLaps } from '../geometry/jigs/lapPlan.js';
+import { planLaminate } from '../geometry/jigs/laminatePlan.js';
 import { jigPdf } from '../export/jigPdf.js';
 import { jigFiles } from '../export/jigFiles.js';
 import { zipStore } from '../export/zipStore.js';
@@ -32,7 +35,7 @@ function snapshot() {
     material: grid.material, finish: grid.finish, spacePatterns: grid.spacePatterns, spaceXforms: grid.spaceXforms,
     stockLaminated: useAppStore.getState().stockLaminated,
   };
-  const getPattern = (id, ctx) => patterns.getComputedPattern(id, ctx);
+  const getPattern = (id, ctx) => patterns.getPlacedPattern(id, ctx); // saved patterns: pending edits stay out of the panel
   const all = [...patterns.builtInPatterns, ...patterns.userPatterns];
   const byId = new Map(all.map((p) => [p.id, p]));
   return {
@@ -87,17 +90,17 @@ export const exportLayoutPdf = () => {
 // The miter jig plan: the pattern pieces made on a sander with 3D-printed miter jigs (see geometry/jigs/sanderPlan.js).
 const jigPlan = (snap) => {
   const parts = computePanelParts({ grid: snap.input, getPattern: snap.getPattern });
-  return planSanding(parts.patterns.byPiece);
+  return planLaminate(planLaps(planNotches(planSanding(parts.patterns.byPiece))));
 };
 
 export const exportJigPdf = () => {
   const snap = snapshot();
-  return run('Miter jig plan', () => jigPdf(jigPlan(snap), { paper: snap.paper, unit: snap.unit, title: snap.name, patternName: snap.patternName }), { name: `${slug(snap.name)}-miter-jig-plan.pdf`, mime: 'application/pdf', description: 'PDF document' });
+  return run('Miter, notch and lap jig plan', () => jigPdf(jigPlan(snap), { paper: snap.paper, unit: snap.unit, title: snap.name, patternName: snap.patternName }), { name: `${slug(snap.name)}-jig-plan.pdf`, mime: 'application/pdf', description: 'PDF document' });
 };
 
 export const exportJigFiles = () => {
   const snap = snapshot();
-  return run('Miter jig print files', () => zipStore(jigFiles(jigPlan(snap), { patternName: snap.patternName })), { name: `${slug(snap.name)}-miter-jig-print-files.zip`, mime: 'application/zip', description: 'Zip archive' });
+  return run('Miter, notch and lap jig print files', () => zipStore(jigFiles(jigPlan(snap), { patternName: snap.patternName })), { name: `${slug(snap.name)}-jig-print-files.zip`, mime: 'application/zip', description: 'Zip archive' });
 };
 
 // How many sheets the 1:1 layout needs on `paper` (for the dialog).

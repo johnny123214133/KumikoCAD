@@ -220,7 +220,9 @@ const CULL_MARGIN_CELLS = 2
 
 export default function GridLayer() {
   const { cols, rows, cellWidth, gridStripWidth, borderWidth, orientation, cornerBehavior, spacePatterns, spaceXforms, setSpacePattern, material, finish } = useGridStore()
-  const getComputedPattern = usePatternStore(s => s.getComputedPattern)
+  const getPlacedPattern = usePatternStore(s => s.getPlacedPattern)
+  const getPanelOverrides = usePatternStore(s => s.getPanelOverrides)
+  useAppStore(s => s.workspace) // the open pattern's pending edits stay out of the panel while it is being edited
   const getEffectiveStripWidth = usePatternStore(s => s.getEffectiveStripWidth)
   const activePatternId = usePatternStore(s => s.activePatternId)
   // Not read directly — subscribed so every cell re-renders when any pattern's
@@ -481,7 +483,7 @@ export default function GridLayer() {
   const resolvePattern = (patternId) => {
     let resolved = resolvedPatterns.get(patternId)
     if (!resolved) {
-      resolved = { pattern: getComputedPattern(patternId), patternStripWidth: getEffectiveStripWidth(patternId) }
+      resolved = { pattern: getPlacedPattern(patternId), patternStripWidth: getEffectiveStripWidth(patternId, getPanelOverrides()) }
       resolvedPatterns.set(patternId, resolved)
     }
     return resolved

@@ -61,8 +61,8 @@ export default function ExportDialog() {
                 'Save PDF', exportLayoutPdf)}
               {card('pdf', 'Parts list (PDF)', 'Every strip by section and pattern with its cuts, and a box beside each section, pattern and strip to tick off as you build.', 'Save PDF', exportPartsPdf)}
               {card('xlsx', 'Parts list (spreadsheet)', 'An Excel workbook (.xlsx; opens in Numbers, Google Sheets and LibreOffice too): the same hierarchy as collapsible rows with a Done column, plus a flat cut list to sort and filter.', 'Save .xlsx', exportPartsXlsx)}
-              {card('jigpdf', 'Miter jig plan (PDF)', 'For the small pattern pieces: the miter jigs needed (by angle, strip width and stop depth), the stack sizes to run, the shim each cut needs, which way to hold each piece, and the cuts a sander cannot make.', 'Save PDF', exportJigPdf)}
-              {card('jigfiles', 'Miter jig print files (zip)', 'Every jig part as STL for 3D printing (and each jig as a 3MF), the dovetail dimensions for making the sled, printing notes with slicer settings, and the sanding schedule as CSV.', 'Save .zip', exportJigFiles)}
+              {card('jigpdf', 'Miter, notch and lap jig plan (PDF)', 'For the small pattern pieces: how to build laminated stock, the lap-joint and V-notch router carriers, bits, depths and wedges, then the miter jigs needed (by angle, strip width and stop depth), the stack sizes to run, the shim each cut needs, which way to hold each piece, and the cuts a sander cannot make.', 'Save PDF', exportJigPdf)}
+              {card('jigfiles', 'Miter, notch and lap jig print files (zip)', 'Every miter jig, notch and lap carrier, stair, gauge, wedge and laminating carrier as STL for 3D printing (and each jig as a 3MF), the dovetail dimensions for making the sled, printing notes with slicer settings, and the sanding schedule as CSV.', 'Save .zip', exportJigFiles)}
             </div>
             <div className="modal-footer py-2">
               <button ref={closeRef} type="button" className="btn btn-sm btn-outline-secondary" disabled={!!busy} onClick={() => setOpen(false)}>Close</button>

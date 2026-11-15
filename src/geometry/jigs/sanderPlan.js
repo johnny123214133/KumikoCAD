@@ -75,13 +75,19 @@ export function planSanding(items, { margin = DEFAULT_MARGIN_MM } = {}) {
     if (!shape.ok) { out.status = 'hand'; out.reason = shape.reason; out.features = featureOpsOf(piece, shape); continue; }
     out.features = featureOpsOf(piece, shape);
     const handEnds = ['s', 'e'].filter((e) => shape.vNotch[e]);
-    if (handEnds.length === 2) { out.status = 'hand'; out.reason = 'V-notch at both ends'; continue; }
+    if (handEnds.length === 2) { // crosscut to length and notched at both ends: no sanding (see notchPlan.js)
+      out.status = 'notched'; out.blank = round(shape.xmax - shape.xmin);
+      const sk = [piece.width, piece.thickness, piece.material, piece.finish, piece.layers ? piece.layers.map((l) => `${l.width}${l.material}`).join('+') : ''].join('|');
+      const sn = stock.get(sk) ?? { width: piece.width, thickness: piece.thickness, material: piece.material, finish: piece.finish, layers: piece.layers ?? null, count: 0, length: 0 };
+      sn.count += qty; sn.length += qty * out.blank; stock.set(sk, sn);
+      continue;
+    }
     const tooSharp = ['s', 'e'].some((e) => !shape.vNotch[e] && shape.ends[e].some((f) => f.phi < MIN_ANGLE - 1e-6));
     if (tooSharp) { out.status = 'hand'; out.reason = `an end cut sharper than ${MIN_ANGLE}° (beyond the miter jig)`; continue; }
     const first = handEnds.length ? handEnds[0] : (score(a, 's') >= score(a, 'e') ? 's' : 'e');
     const second = first === 's' ? 'e' : 's';
     out.first = first;
-    out.blank = round(shape.xmax - shape.xmin + 2 * margin);
+    out.blank = round(shape.xmax - shape.xmin + (shape.vNotch.s ? 0 : margin) + (shape.vNotch.e ? 0 : margin)); // a notched end is cut into the blank's square end: no margin there
 
     const stockKey = [piece.width, piece.thickness, piece.material, piece.finish, piece.layers ? piece.layers.map((l) => `${l.width}${l.material}`).join('+') : ''].join('|');
     const st = stock.get(stockKey) ?? { width: piece.width, thickness: piece.thickness, material: piece.material, finish: piece.finish, layers: piece.layers ?? null, count: 0, length: 0 };
@@ -146,21 +152,33 @@ export function planSanding(items, { margin = DEFAULT_MARGIN_MM } = {}) {
     if (j.thickness < 3 || j.thickness > 14) j.warnings.push(`strip depth ${j.thickness} mm is outside the 3–14 mm the lid is designed for`);
     if (j.width < 1.5 || j.width > 8) j.warnings.push(`strip width ${j.width} mm is outside the 1.5–8 mm the jig is designed for`);
   });
-  // routes: the jigs a piece passes through, in order; pieces with the same route form a set
+  for (const piece of pieces) {
+    if (piece.status !== 'sanded') continue;
+    piece.steps = piece.ops.slice().sort((a, b) => a.stage - b.stage).map((o, i) => { o.step = i + 1; return { kind: 'miter', id: o.jig, op: o }; });
+  }
+  const setList = buildSets(pieces, jigs);
+  const stockList = [...stock.values()].sort((p, q) => q.width - p.width || q.thickness - p.thickness);
+  return { pieces, jigs, sets: setList, stock: stockList, margin };
+}
+
+/**
+ * Routes: the jigs each piece passes through, in order (piece.steps = [{ kind, id, op }]); pieces with the same route form a set.
+ * Sets the piece's route and set, and each jig's sets. Returns the sets.
+ */
+export function buildSets(pieces, jigs = []) {
   const sets = new Map();
   for (const piece of pieces) {
-    if (piece.status !== 'sanded' || !piece.ops.length) continue;
-    piece.route = piece.ops.slice().sort((a, b) => a.stage - b.stage).map((o) => o.jig);
+    if (!piece.steps?.length) continue;
+    piece.route = piece.steps.map((st) => st.id);
     const rk = piece.route.join('>');
     if (!sets.has(rk)) sets.set(rk, { route: piece.route, pieces: [] });
     sets.get(rk).pieces.push(piece);
   }
   const letter = (i) => { let t = '', n = i; do { t = String.fromCharCode(65 + (n % 26)) + t; n = Math.floor(n / 26) - 1; } while (n >= 0); return t; };
-  const setList = [...sets.values()].sort((a, b) => a.route.length - b.route.length || (a.route.join() < b.route.join() ? -1 : 1));
-  setList.forEach((st, i) => { st.id = letter(i); st.qty = st.pieces.reduce((n, p) => n + p.qty, 0); for (const p of st.pieces) p.set = st.id; });
-  for (const j of jigs) j.sets = setList.filter((st) => st.route.includes(j.id)).map((st) => st.id);
-  const stockList = [...stock.values()].sort((p, q) => q.width - p.width || q.thickness - p.thickness);
-  return { pieces, jigs, sets: setList, stock: stockList, margin };
+  const list = [...sets.values()].sort((a, b) => a.route.length - b.route.length || (a.route.join() < b.route.join() ? -1 : 1));
+  list.forEach((st, i) => { st.id = letter(i); st.qty = st.pieces.reduce((n, p) => n + p.qty, 0); for (const p of st.pieces) p.set = st.id; });
+  for (const j of jigs) j.sets = list.filter((st) => st.route.includes(j.id)).map((st) => st.id);
+  return list;
 }
 
 /**

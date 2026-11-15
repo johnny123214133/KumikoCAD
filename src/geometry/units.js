@@ -71,6 +71,8 @@ export const STRIP_IN_STEP = 1 / 16;
 // of unit; the imperial display value is whatever that 1mm converts to, not
 // separately rounded to a "clean" 1/16" figure.
 export const MIN_STRIP_WIDTH_MM = 1;
+// A V-notch never gets closer than this to the far face of the strip it is cut into.
+export const MIN_NOTCH_WEB_MM = 1;
 
 // Strip width's unit-toggle rounding goes the OPPOSITE direction from cell
 // width's: round UP when landing on inches (a finer metric value should

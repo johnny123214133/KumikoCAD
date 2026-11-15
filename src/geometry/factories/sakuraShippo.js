@@ -1,6 +1,6 @@
 import { definePattern, makeStrip, endCut, endJoint, chordAtHeight, cellContext } from './_shared.js';
 import { curveFamily } from '../curve.js';
-import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
+import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '../units.js';
 import { bowShape, bowStrips, THETA_MAX, LEAD_MAX } from './shippo.js';
 import { lengthLedParams } from './_lengthLed.js';
 import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminatedBars.js';
@@ -31,7 +31,7 @@ const T30 = Math.tan(rad(30));
 // The family parameter is the straight lead (mm) the bent strips keep along the notch before they
 // bend; with none, the pair leaves the notch flush at 30° to the faces and the strip is a single parabola.
 // `thick` is the whole bar's width; `sec` the outer strips' share (laminated: the notch must go through
-// the inner one and leave the core 0.5 mm).
+// the inner one and leave the core 1 mm).
 export function sakuraShippoShape(cell, w, thick, spacing, lead, sec = 0) {
   const clear = cell.r - cell.gridStripWidth / 2;
   const innerFace = 2 * clear - spacing - thick;          // thick strip's face toward the centre, from G
@@ -39,7 +39,7 @@ export function sakuraShippoShape(cell, w, thick, spacing, lead, sec = 0) {
   const D = Lq * Math.cos(rad(30));                        // notch depth
   const rho = innerFace + D;                               // centre → apex
   const out = { ok: false, L: 0, rho, D, Lq, innerFace };
-  if (!(innerFace > 0) || !(D <= thick - sec - 0.5) || !(D >= sec + 0.5) || !(Lq / 2 + 1 <= (spacing + thick) * T30)) return out;
+  if (!(innerFace > 0) || !(D <= thick - sec - MIN_NOTCH_WEB_MM) || !(D >= sec + MIN_NOTCH_WEB_MM) || !(Lq / 2 + 1 <= (spacing + thick) * T30)) return out;
   const b = bowShape(SQRT3 * rho, rho / 2, w, THETA_MAX + lead);
   return { ...b, rho, D, Lq, innerFace, ok: b.ok };
 }
@@ -57,7 +57,7 @@ function familyFor(ctx, thick, spacing, sec = 0) {
 }
 
 // The thick strip has to be deeper than the shallowest notch (strips running parallel).
-const thickLo = ({ patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, 2 * w * Math.cos(rad(30)) + 0.5);
+const thickLo = ({ patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, 2 * w * Math.cos(rad(30)) + MIN_NOTCH_WEB_MM);
 const thickCap = (ctx) => {
   const { cellWidth, gridStripWidth } = ctx;
   return Math.max(thickLo(ctx), Math.min(cellWidth * MAX_STRIP_WIDTH_FRACTION, (SQRT3 * cellWidth - 3 * gridStripWidth) / 4));
@@ -78,7 +78,7 @@ function defineSakuraShippo({ id, name, laminated, description }) {
   defaultStripWidth: 1,
   paramDefs: [...(laminated ? [{
     ...OUTER_STRIP_WIDTH,
-    max: ({ cellWidth, patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, Math.min(4, cellWidth * 0.08, 2 * w * Math.cos(rad(30)) - 0.5)),
+    max: ({ cellWidth, patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, Math.min(4, cellWidth * 0.08, 2 * w * Math.cos(rad(30)) - MIN_NOTCH_WEB_MM)),
   }] : []), ...lengthLedParams({
     spacingStep: 0.5,
     familyFor: (ctx, t, sp) => familyFor(ctx, t, sp, secOf(ctx)),

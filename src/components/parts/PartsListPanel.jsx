@@ -155,7 +155,7 @@ export default function PartsListPanel() {
   const unit = useAppStore((s) => s.gridUnit)
   const partsSort = useAppStore((s) => s.partsSort)
   const setPartsSort = useAppStore((s) => s.setPartsSort)
-  const getComputedPattern = usePatternStore((s) => s.getComputedPattern)
+  const getPlacedPattern = usePatternStore((s) => s.getPlacedPattern)
   const lookup = usePatternLookup()
 
   // (memoised: useDeferredValue needs the same object back while nothing changed)
@@ -168,8 +168,8 @@ export default function PartsListPanel() {
   const input = useDeferredValue(current)
   const overrides = usePatternStore((s) => s.patternOverrides) // a pattern's own edits change its pieces
   const parts = useMemo(() => {
-    try { return { value: computePanelParts({ grid: input, getPattern: (id, ctx) => getComputedPattern(id, { ...ctx, gridMaterial: input.material, gridFinish: input.finish }) }) } } catch (error) { return { error } }
-  }, [input, getComputedPattern, lookup, overrides])
+    try { return { value: computePanelParts({ grid: input, getPattern: (id, ctx) => getPlacedPattern(id, { ...ctx, gridMaterial: input.material, gridFinish: input.finish }) }) } } catch (error) { return { error } }
+  }, [input, getPlacedPattern, lookup, overrides])
 
   const setParts = usePartsStore((s) => s.setParts)
   useEffect(() => { if (parts.value) setParts(parts.value) }, [parts, setParts])

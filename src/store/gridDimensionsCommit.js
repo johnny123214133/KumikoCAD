@@ -164,12 +164,12 @@ function panelWork() {
 function prepare([key, flags], ctx) {
   const id = key;
   const patterns = usePatternStore.getState();
-  const pattern = patterns.getComputedPattern(id, ctx);
+  const pattern = patterns.getPlacedPattern(id, ctx);
   if (!flags.raster) return;
   const image = {
     cellWidth: ctx.cellWidth,
     gridStripWidth: ctx.gridStripWidth,
-    patternStripWidth: patterns.getEffectiveStripWidth(id, ctx.patternOverrides),
+    patternStripWidth: patterns.getEffectiveStripWidth(id, patterns.getPanelOverrides(ctx.patternOverrides)),
   };
   getPanelCellImage(pattern, { ...image, selected: false });
   if (flags.selectedRaster) getPanelCellImage(pattern, { ...image, selected: true });

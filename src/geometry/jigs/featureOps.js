@@ -34,7 +34,7 @@ export function featureOpsOf(piece, shape) {
       const pts = c.regions.flat();
       const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
       const y0 = Math.min(...ys), y1 = Math.max(...ys);
-      ops.push({ kind: 'lap', face: c.role.startsWith('cut-top') ? 'top' : 'bottom', depth: c.depth * piece.thickness, x: Math.min(...xs), x0: Math.min(...xs), x1: Math.max(...xs), y0, y1, walls: wallsOf(c.regions), partial: y1 - y0 < piece.width - 0.05 });
+      ops.push({ kind: 'lap', face: c.role.startsWith('cut-top') ? 'top' : 'bottom', depth: c.depth * piece.thickness, x: Math.min(...xs), x0: Math.min(...xs), x1: Math.max(...xs), y0, y1, walls: wallsOf(c.regions), partial: y1 - y0 < piece.width - 0.05, regions: c.regions });
     } else if (c.role === 'notch') {
       ops.push({ kind: 'notch', side: c.side, x: c.x, angle: c.angle, reach: c.reach, open: c.open });
     }

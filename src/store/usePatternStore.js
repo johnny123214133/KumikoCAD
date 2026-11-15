@@ -581,6 +581,29 @@ const usePatternStore = create((set, get) => ({
       return computed;
     });
   },
+  // The overrides the PANEL's cells see: every override except the pending (unsaved)
+  // edits of the pattern open in the pattern editor. Pending edits show in the pattern
+  // editor only; they must not change any placed cell, the Parts List or an export.
+  getPanelOverrides: (overrides) => {
+    const o = overrides ?? get().patternOverrides;
+    const id = get().activePatternId;
+    if (useAppStore.getState().workspace !== 'pattern-editor' || !o[id]) return o;
+    const { [id]: _pending, ...rest } = o;
+    return rest;
+  },
+  // getComputedPattern as a placed cell / part / export should see it: without the
+  // open pattern's pending edits.
+  getPlacedPattern: (id, ctx) => get().getComputedPattern(id, { ...ctx, patternOverrides: get().getPanelOverrides(ctx?.patternOverrides) }),
+  // Throws away the open pattern's pending edits (back to its saved self), then makes
+  // sure the strip widths still fit the current dimensions.
+  discardPendingEdits: () => {
+    const id = get().activePatternId;
+    if (get().patternOverrides[id]) {
+      set((st) => { const { [id]: _d, ...rest } = st.patternOverrides; return { patternOverrides: rest }; });
+      const plan = get().planStripWidthClamp(useGridStore.getState().cellWidth);
+      if (plan.changed) set({ patternOverrides: plan.patternOverrides });
+    }
+  },
   // Same as getComputedPattern, EXCEPT it ignores this session's live
   // patternOverrides entirely — only the template's own saved/baked-in
   // recipe (width, material, finish, per-strip overrides). Still reactive
@@ -974,6 +997,10 @@ const usePatternStore = create((set, get) => ({
 
     const name = state.generateUniqueName((desiredName || '').trim() || `${template.name} copy`);
     const newId = get().addRecipePattern(recipe, name);
+    // The edits now live in the new pattern: the pattern they were made on goes back to its
+    // saved self, and the new pattern becomes the open one.
+    set((st) => { const { [id]: _folded, ...rest } = st.patternOverrides; return { patternOverrides: rest }; });
+    get().setActivePattern(newId);
     return { ok: true, id: newId, name };
   },
   // Adds a new library pattern for `recipe` under `name` (already unique) and
@@ -1241,3 +1268,8 @@ const usePatternStore = create((set, get) => ({
 }));
 
 export default usePatternStore;
+
+// Leaving the pattern editor for any other editor throws away the open pattern's pending edits.
+useAppStore.subscribe((state, prev) => {
+  if (prev.workspace === 'pattern-editor' && state.workspace !== 'pattern-editor') usePatternStore.getState().discardPendingEdits();
+});

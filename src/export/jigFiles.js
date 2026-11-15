@@ -8,6 +8,8 @@
 import { designMiterJig, printPose, DOVETAIL_DEFAULTS } from '../geometry/jigs/miterJig.js';
 import { meshFromPieces, meshStats } from '../geometry/jigs/solidMesh.js';
 import { stlBytes, threeMfBytes } from './meshFiles.js';
+import { notchStl3mf, notchScheduleCsv, notchNotes } from './notchFiles.js';
+import { shopStl3mf, lapScheduleCsv, lapNotes, laminateNotes } from './shopFiles.js';
 
 const csvCell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const f1 = (v) => Number(v.toFixed(1));
@@ -43,7 +45,7 @@ export function scheduleCsv(plan, { patternName = (id) => id } = {}) {
   for (const jig of plan.jigs) {
     for (const op of jig.ops) {
       const piece = byId.get(op.pieceId);
-      rows.push([piece.set, jig.id, op.stage, op.phi, jig.width, jig.thickness, jig.Dp, op.shim, PASS(op), op.pieceId, op.qty, op.end === 's' ? 'start' : 'finish', `${op.face + 1} of ${op.faces}`, HOLD(op), op.Dp, op.rests === 'face' ? 'its cut face (flush)' : 'one corner', piece.blank, piece.piece.length, piece.from ? [...piece.from.keys()].map(patternName).join('; ') : '']);
+      rows.push([piece.set, jig.id, op.step, op.phi, jig.width, jig.thickness, jig.Dp, op.shim, PASS(op), op.pieceId, op.qty, op.end === 's' ? 'start' : 'finish', `${op.face + 1} of ${op.faces}`, HOLD(op), op.Dp, op.rests === 'face' ? 'its cut face (flush)' : 'one corner', piece.blank, piece.piece.length, piece.from ? [...piece.from.keys()].map(patternName).join('; ') : '']);
     }
   }
   return rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
@@ -111,6 +113,9 @@ export function jigFiles(plan, { patternName, dovetail } = {}) {
     { name: 'sled-dovetail-dimensions.txt', data: sledSheet(plan, { dovetail }) },
     { name: 'sanding-schedule.csv', data: scheduleCsv(plan, { patternName }) },
   ];
+  if (plan.notch?.setups.length) files.push({ name: 'README-notches.txt', data: notchNotes(plan) }, { name: 'notch-schedule.csv', data: notchScheduleCsv(plan, { patternName }) });
+  if (plan.lap?.setups.length) files.push({ name: 'README-laps.txt', data: lapNotes(plan) }, { name: 'lap-schedule.csv', data: lapScheduleCsv(plan) });
+  if (plan.laminate?.stocks.length) files.push({ name: 'README-laminating.txt', data: laminateNotes(plan) });
   for (const jig of plan.jigs) {
     const parts = partsOf(jig, { dovetail });
     const objects = [];
@@ -123,5 +128,6 @@ export function jigFiles(plan, { patternName, dovetail } = {}) {
     }
     files.push({ name: `3mf/${slugFor(jig)}.3mf`, data: threeMfBytes(objects, jigTitle(jig)) });
   }
+  files.push(...notchStl3mf(plan), ...shopStl3mf(plan));
   return files;
 }
