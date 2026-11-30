@@ -16,7 +16,7 @@ export default function HelpTip({ text, label = 'More information' }) {
   }
   const hide = () => setAnchor(null)
 
-  // Centre under the icon, then pull back inside the window if that overflows.
+  // Center under the icon, then pull back inside the window if that overflows.
   useLayoutEffect(() => {
     const el = tipRef.current
     if (!anchor || !el) return

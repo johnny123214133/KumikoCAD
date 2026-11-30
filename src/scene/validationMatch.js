@@ -1,4 +1,4 @@
-// The Validation tool's question: "which cells match these ones?"
+// The Highlighter / Validation tool's question: "which cells match these ones?"
 //
 // Two cells match when they hold patterns with the same recipe — the same base
 // pattern, strip width, wood/finish and parameters — however the patterns are

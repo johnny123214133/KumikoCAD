@@ -10,7 +10,7 @@ export const OVERLAYS = [
   { key: 'wireframe', label: 'Wireframe', workspaces: ['pattern-editor'] },
   {
     key: 'viewOrientation', label: 'View orientation', workspaces: ['pattern-editor', 'panel-editor'],
-    tips: { 'panel-editor': 'Draws an arrow from the centre of every cell, and of the pattern icons, pointing toward the pattern’s own "up". It turns and mirrors with the pattern.' },
+    tips: { 'panel-editor': 'Draws an arrow from the center of every cell, and of the pattern icons, pointing toward the pattern’s own "up". It turns and mirrors with the pattern.' },
   },
   {
     key: 'showScale', label: 'Show Scale', workspaces: ['pattern-editor', 'panel-editor', 'parts-list'],

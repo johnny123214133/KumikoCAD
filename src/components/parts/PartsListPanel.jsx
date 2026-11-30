@@ -158,7 +158,7 @@ export default function PartsListPanel() {
   const getPlacedPattern = usePatternStore((s) => s.getPlacedPattern)
   const lookup = usePatternLookup()
 
-  // (memoised: useDeferredValue needs the same object back while nothing changed)
+  // (memoized: useDeferredValue needs the same object back while nothing changed)
   const { cols, rows, cellWidth, orientation, cornerBehavior, gridStripWidth, borderWidth, borderCorner, panelDepth, material, finish, spacePatterns, spaceXforms } = grid
   const stockLaminated = useAppStore((s) => s.stockLaminated)
   const current = useMemo(

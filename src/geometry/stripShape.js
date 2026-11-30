@@ -31,12 +31,12 @@ export function buildStripLocalPoints(length, halfWidth, startAngleDeg, endAngle
 
   // An end made of TWO cuts ('asymMiter'): the strip stops against two
   // different faces at once — e.g. Matsuba's leaning strips, one cut flush with
-  // the centre strip's face, the other with the grid strip's face. Each cut is
-  // a line through its own point on the centreline; the end is whatever lies
+  // the center strip's face, the other with the grid strip's face. Each cut is
+  // a line through its own point on the centerline; the end is whatever lies
   // inside both, so its edge points come from whichever line binds at each
   // strip edge, plus the point where the two lines cross when that is inside
   // the strip's width. `pair` is [{ x, angle }, { x, angle }] — local x of the
-  // cut's point on the centreline and its angle, same convention as a single
+  // cut's point on the centerline and its angle, same convention as a single
   // end cut. (A crossing outside the width degrades to a single miter by the
   // line that binds.)
   const asymEnd = (pair, atStart) => {
@@ -70,7 +70,7 @@ export function buildStripLocalPoints(length, halfWidth, startAngleDeg, endAngle
     pts.push(xAtY(0, startRad, halfWidth), -halfWidth); // bottom left — same xAtY call as top-left, per the original
   } else if (startNotchType === 'vNotch') {
     // The taper turned inside out: the strip's corners reach BACK past the
-    // joint point, the centreline stops at it, leaving a V that a pointed
+    // joint point, the centerline stops at it, leaving a V that a pointed
     // piece rests in.
     pts.push(-xAtY(0, startRad, halfWidth), halfWidth);
     pts.push(0, 0);
@@ -130,10 +130,10 @@ export function buildStripLocalPoints(length, halfWidth, startAngleDeg, endAngle
 export function buildCurvedStripLocalPoints(length, halfWidth, curveOrSagitta, cuts = [], samples = 48) {
   const curve = typeof curveOrSagitta === 'object' ? curveOrSagitta : { sagitta: curveOrSagitta };
   if (curve.lead > 0 || curve.startLead > 0 || curve.endLead > 0) samples = Math.max(samples, 96); // the bend only occupies the middle
-  const { centre, tangent } = curveSampler(length, curve);
+  const { center, tangent } = curveSampler(length, curve);
   const left = [], right = [];
   for (let i = 0; i <= samples; i++) {
-    const t = i / samples, [x, y] = centre(t), [tx, ty] = tangent(t), nx = -ty, ny = tx;
+    const t = i / samples, [x, y] = center(t), [tx, ty] = tangent(t), nx = -ty, ny = tx;
     left.push([x + halfWidth * nx, y + halfWidth * ny]);
     right.push([x - halfWidth * nx, y - halfWidth * ny]);
   }
@@ -151,7 +151,7 @@ export function buildCurvedStripLocalPoints(length, halfWidth, curveOrSagitta, c
 
   // The side of a cut that stays is the one the centerline is on just inside that end (not the
   // strip's middle: a strongly bowed strip can cross a nearly-parallel cut line further on).
-  const inside = (atStart) => centre(atStart ? 0.03 : 0.97);
+  const inside = (atStart) => center(atStart ? 0.03 : 0.97);
   const lines = cuts.map((cut) => {
     const keep = inside(cut.atStart);
     const [tx, ty] = tangent(cut.atStart ? 0 : 1), r = (cut.angle * Math.PI) / 180;

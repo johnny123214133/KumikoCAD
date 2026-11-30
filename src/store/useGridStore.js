@@ -24,7 +24,7 @@ const useGridStore = create((set, get) => ({
   // than a grid strip adds to the OUTSIDE only. At least half the grid strip width (rounded up
   // to a half mm) — see geometry/units.js.
   borderWidth: DEFAULT_BORDER_WIDTH_MM,
-  // How the border strips meet at the panel's corners: 'miter' (45° mitres) or 'halfLap' (a half
+  // How the border strips meet at the panel's corners: 'miter' (45° miters) or 'halfLap' (a half
   // lap, the strip parallel to the cell's base edge on top). See geometry/grid/gridStrips.js.
   borderCorner: 'miter',
   // mm — how far the panel stands off the wall (at least 10). Draws nothing; it is how deep the
@@ -58,7 +58,7 @@ const useGridStore = create((set, get) => ({
   // reflects every placed pattern (setCornerBehavior), so a fresh placement
   // has to be mirrored the same amount to sit consistently beside them.
   placementFlip: false,
-  // The wood and finish the Fill / paint tool applies.
+  // The wood and finish the Fill / Paint tool applies.
   paintMaterial: 'basswood',
   paintFinish: 'natural',
   // A wood that's only offered in some finishes (Purpleheart) brings the finish along to one it has.
@@ -174,7 +174,7 @@ const useGridStore = create((set, get) => ({
     return { spacePatterns, spaceXforms };
   }),
   // Turns the patterns in `spaceIds` a third of a turn per step about their
-  // cells' centres: +1 = 120° counterclockwise, -1 = 120° clockwise (as seen on
+  // cells' centers: +1 = 120° counterclockwise, -1 = 120° clockwise (as seen on
   // screen, whatever the orientation or mirroring). Empty cells are skipped.
   rotateSpaces: (spaceIds, steps) => set((s) => {
     const spaceXforms = { ...s.spaceXforms };

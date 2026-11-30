@@ -1,10 +1,10 @@
 // The end faces of a piece, as a sander makes them.
 //
 // Every end of a straight piece is made of flat faces standing square to the board (the angles in the
-// model are plan angles only): a mitre is one face, a taper or an asymmetric mitre two. Each face is a
-// line in the piece's plan frame (x along the centreline, y to its left, as in pieces.js):
+// model are plan angles only): a miter is one face, a taper or an asymmetric miter two. Each face is a
+// line in the piece's plan frame (x along the centerline, y to its left, as in pieces.js):
 //
-//     x = x0 + c·y        c = cot(angle from the strip to the face),  x0 = where the face crosses the centreline
+//     x = x0 + c·y        c = cot(angle from the strip to the face),  x0 = where the face crosses the centerline
 //
 // and keeps the side of it the strip is on: x ≥ the line at the start end, x ≤ it at the finish end.
 // The faces are read from the piece's CUTS (exact angles and positions, where the outline is rounded
@@ -30,9 +30,9 @@ export function facesOfCut(cut) {
   if (cut.notch === 'vNotch') return null;
   // a cut at the panel's edge is positioned by the stretch of edge it follows (its own x is that stretch's middle)
   if (cut.role === 'border' && cut.seg?.length) return [{ x: cut.seg.reduce((n, p) => n + p[0] - p[1] * c, 0) / cut.seg.length, c, phi }];
-  // a taper is a point: two faces mirrored about the centreline, meeting at the cut's point on it
+  // a taper is a point: two faces mirrored about the centerline, meeting at the cut's point on it
   if (cut.notch === 'taper') return [{ x: cut.x, c, phi }, { x: cut.x, c: -c, phi }];
-  // a mitre, a butt (square) and each of an asymmetric mitre's two cuts: one face
+  // a miter, a butt (square) and each of an asymmetric miter's two cuts: one face
   return [{ x: cut.x, c, phi }];
 }
 
@@ -97,11 +97,11 @@ export function endFacesOf(piece) {
   for (const cut of piece.cuts.filter(isEndCut)) {
     const faces = facesOfCut(cut);
     // (an end cut says which end it is; a cut at the panel's edge may not: it keeps the side the strip's middle is on)
-    const end = cut.end ?? (faces ? (centroid[0] >= faces[0].x + faces[0].c * centroid[1] ? 's' : 'e') : (cut.x < piece.centreline / 2 ? 's' : 'e'));
+    const end = cut.end ?? (faces ? (centroid[0] >= faces[0].x + faces[0].c * centroid[1] ? 's' : 'e') : (cut.x < piece.centerline / 2 ? 's' : 'e'));
     if (!faces) { vNotch[end] = { angle: cut.angle, x: cut.x }; continue; }
     ends[end].push(...faces);
   }
-  // faces that shape nothing (an asymmetric mitre whose second cut lies outside the strip, a cut of an
+  // faces that shape nothing (an asymmetric miter whose second cut lies outside the strip, a cut of an
   // end that the panel's edge took away) are not sanded
   for (const end of ['s', 'e']) ends[end] = ends[end].filter((f) => shapesOutline(f, outline));
   // an end with no cut is square, cut where the outline stops
@@ -121,7 +121,7 @@ export function endFacesOf(piece) {
     const perimeter = outline.reduce((n, p, i) => n + Math.hypot(p[0] - outline[(i + 1) % outline.length][0], p[1] - outline[(i + 1) % outline.length][1]), 0);
     fine = Math.abs(Math.abs(area(built)) - Math.abs(area(outline))) < 0.05 + 0.01 * perimeter && outline.every((o) => near(built, o));
   }
-  if (!fine) return { ok: false, reason: hasSideNotch ? 'end notched at the panel edge' : 'end shape not recognised' };
+  if (!fine) return { ok: false, reason: hasSideNotch ? 'end notched at the panel edge' : 'end shape not recognized' };
   return { ok: true, ends, vNotch, xmin, xmax, halfWidth };
 }
 
@@ -131,7 +131,7 @@ export function endFacesOf(piece) {
  * with the piece's four ways of lying (pieces.js): the end to be sanded must face the front, and the long
  * point must be on the left, which turning the piece over (bottom face up) fixes.
  *
- * Returns { sx, sy, bottomUp, x0 (the face's crossing of the centreline in the held frame), cot }.
+ * Returns { sx, sy, bottomUp, x0 (the face's crossing of the centerline in the held frame), cot }.
  * Held frame: x' = sx·x, y' = sy·y, x' growing toward the sander.
  */
 export function holdFace(face, end) {

@@ -1,8 +1,8 @@
 import { definePattern, makeStrip, endCut, endJoint, normalize, inradius } from './_shared.js';
-import { buildMitredTriangle } from './kurumaKikko.js';
+import { buildMiteredTriangle } from './kurumaKikko.js';
 import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 
-// Kikyo-asanoha: a triangle of three mitred strips in the middle of the cell,
+// Kikyo-asanoha: a triangle of three mitered strips in the middle of the cell,
 // like Mitsukude's but turned the other way — its sides parallel to the cell's
 // edges and its corners pointing at the cell's corners. A secondary strip runs
 // in from each cell corner, tapered there like Asanoha's strips, and ends in a
@@ -39,14 +39,14 @@ export const buildKikyoAsanoha = definePattern({
   meta: {
     difficulty: 'intermediate',
     tags: ['six-fold', 'traditional'],
-    description: 'A triangle of three mitred strips in the middle of the cell, oriented like the cell, its corners held by three strips running in from the cell corners and ending in V-notches.',
+    description: 'A triangle of three mitered strips in the middle of the cell, oriented like the cell, its corners held by three strips running in from the cell corners and ending in V-notches.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {
     const { G } = cell;
     const clear = cell.r - cell.gridStripWidth / 2;
     const rho = Math.max(clear - params.inset - w / 2, w / 2); // the triangle's centerline inradius
-    const { strips, joints } = buildMitredTriangle(cell, 2 * rho, 180);
+    const { strips, joints } = buildMiteredTriangle(cell, 2 * rho, 180);
 
     [cell.inner.A, cell.inner.B, cell.inner.C].forEach((P, i) => {
       const v = normalize({ x: P.x - G.x, y: P.y - G.y });

@@ -137,10 +137,10 @@ const useAppStore = create((set, get) => ({
   // (useSelectionStore) — same rule as setActiveTool below.
   setWorkspace: (workspace) => {
     useSelectionStore.getState().clearSelection();
-    // The viewport lock carries over: whatever it was stays, only the tool goes back to Selection.
+    // The viewport lock carries over: whatever it was stays, only the tool goes back to Select.
     set({ workspace, activeTool: 'selection', validationActive: false, validationPinnedId: null, validationReturn: null });
   },
-  // The Validation tool (panel editor). Clicking its button ARMS it: it becomes the
+  // The Highlighter / Validation tool (panel editor). Clicking its button ARMS it: it becomes the
   // only active tool (activeTool 'validation'), hovering a cell highlights the cells
   // that match it, and clicking a cell PINS that highlight. Pinning hands the
   // previous tool back (validationReturn remembers it and its viewport lock) and
@@ -151,7 +151,7 @@ const useAppStore = create((set, get) => ({
   // The cell whose matches stay highlighted (a cell id, not a pattern, so the
   // highlight follows that cell if its pattern is edited).
   validationPinnedId: null,
-  validationReturn: null, // { tool, locked } to restore on pinning/cancelling, while armed
+  validationReturn: null, // { tool, locked } to restore on pinning/canceling, while armed
   toggleValidation: () => {
     const s = get();
     if (s.validationActive) {
@@ -199,9 +199,9 @@ const useAppStore = create((set, get) => ({
   setPaletteOpen: (open) => set({ paletteOpen: !!open }),
   toggleLayer: (key) => set((s) => ({ activeLayers: { ...s.activeLayers, [key]: !s.activeLayers[key] } })),
   // Changing tools clears the active selection — except between the selecting
-  // tools, and into/out of Validation (scene/toolGroups.js). Safe to bake in
+  // tools, and into/out of Highlighter / Validation (scene/toolGroups.js). Safe to bake in
   // regardless of caller (Toolbar's selectTool, the lock button, PatternLibrary's
-  // selectPattern). An armed Validation that is left for another tool is cancelled:
+  // selectPattern). An armed Highlighter / Validation that is left for another tool is canceled:
   // it has nothing to show without a pinned cell.
   setActiveTool: (tool) => {
     const s = get();
@@ -213,7 +213,7 @@ const useAppStore = create((set, get) => ({
     });
   },
   // setActiveTool plus the tool's viewport lock (what the toolbar buttons and the
-  // Selection tool's shift+click use).
+  // Select tool's shift+click use).
   selectTool: (tool) => {
     get().setActiveTool(tool);
     if (tool in TOOL_LOCK) set({ viewportLocked: TOOL_LOCK[tool] });
@@ -232,9 +232,9 @@ const useAppStore = create((set, get) => ({
     set({ leftPanelOpen: show, rightPanelOpen: show, overviewOn: show });
   },
   toggleOverview: () => set((s) => { saveSetting('kumiko_overview', !s.overviewOn); return { overviewOn: !s.overviewOn }; }),
-  // The L key / palette command: flips the lock and drops to the Selection tool. The lock
-  // button is disabled while Multi-select is active, so from there this first switches to the
-  // Selection tool (which sets that tool's lock) and then flips the lock.
+  // The L key / palette command: flips the lock and drops to the Select tool. The lock
+  // button is disabled while Multi Select is active, so from there this first switches to the
+  // Select tool (which sets that tool's lock) and then flips the lock.
   toggleViewportLock: () => {
     if (get().activeTool === 'multi-select') get().selectTool('selection');
     get().setViewportLocked(!get().viewportLocked);

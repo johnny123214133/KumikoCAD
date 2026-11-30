@@ -39,7 +39,7 @@ export function drawNotchSection(page, st, c, routerOffset, x, y, maxW, maxH, le
   poly([[yb - half, H], [yb + half, H], [yb, H - st.D]], '#f3b5b5', C.cut); // the bit at full depth, over the groove
   poly(rect(yb - 1.5, H, yb + 1.5, H + baseT + 6), '#999999');
   page.stroke(C.muted).lineWidth(0.4).line(...px([yb, H + baseT + 8]), ...px([fenceFace, H + baseT + 8]));
-  page.text(...px([(yb + fenceFace) / 2, H + baseT + 8]).map((v, i) => (i ? v - 8 : v)), `bit centre to fence ${len(R)}`, { size: 7, color: C.muted, align: 'center' });
+  page.text(...px([(yb + fenceFace) / 2, H + baseT + 8]).map((v, i) => (i ? v - 8 : v)), `bit center to fence ${len(R)}`, { size: 7, color: C.muted, align: 'center' });
   const lab = (q, t, o = {}) => page.text(...px(q), t, { size: 7, color: C.muted, ...o });
   lab([-wall, H + 2], 'datum wall', {}); lab([(gauge[0][0] + gauge[2][0]) / 2, H / 2 - 1], st.gauge ? `gauge ${st.gauge}` : 'gauge', { align: 'center' }); lab([(gauge[0][0] + gauge[2][0]) / 2, H / 2 - 5], len(st.G), { align: 'center' });
   lab([(bar[0][0] + bar[2][0]) / 2, H + 15], 'fence bar', { align: 'center' });

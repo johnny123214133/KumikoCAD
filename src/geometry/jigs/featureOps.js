@@ -4,7 +4,7 @@
 const sorted = (list) => [...list].sort((a, b) => a.x - b.x);
 const phiOf = (c) => (Math.atan2(1, Math.abs(c)) * 180) / Math.PI;
 
-// The groove walls of a lap's cut-away region(s): the non-axial edges, as { x (crossing the centreline), phi }.
+// The groove walls of a lap's cut-away region(s): the non-axial edges, as { x (crossing the centerline), phi }.
 function wallsOf(regions) {
   const walls = [];
   for (const poly of regions) {

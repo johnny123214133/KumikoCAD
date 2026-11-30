@@ -53,7 +53,7 @@ const partsDoc = (snap) => {
   return buildPartsDocument({ parts, unit: snap.unit, projectName: snap.name, patternName: snap.patternName, patternOrder: snap.patternOrder, grid: snap.input });
 };
 
-// Runs one export; the file dialog is the last step, so a cancelled dialog is not an error.
+// Runs one export; the file dialog is the last step, so a canceled dialog is not an error.
 async function run(label, build, { name, mime, description }) {
   try {
     await new Promise((r) => setTimeout(r, 20)); // let the dialog's "working" state paint

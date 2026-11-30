@@ -555,7 +555,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "A triangle of three mitred strips in the middle of the cell, oriented like the cell, its corners held by three strips running in from the cell corners and ending in V-notches.",
+    "description": "A triangle of three mitered strips in the middle of the cell, oriented like the cell, its corners held by three strips running in from the cell corners and ending in V-notches.",
     "thumbnail": null
   }
 }

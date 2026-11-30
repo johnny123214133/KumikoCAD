@@ -9,8 +9,8 @@ import { definePattern, makeStrip, endCut, chordAtHeight, normalize, inradius, a
 // Strips s0–s2 are the outer strip of each side and s3–s5 the inner one (s0/s3 parallel to AB, then
 // turned 120° and 240°). Every strip runs out to the grid strips' inner faces with 60°/120° miters.
 //
-// Limits: the innermost strips' centrelines must stay at least a third of a strip width on the grid
-// side of the centroid. Their crossings lie (c₀+c₁+c₂)/sin 60° apart along a strip (c the centreline's
+// Limits: the innermost strips' centerlines must stay at least a third of a strip width on the grid
+// side of the centroid. Their crossings lie (c₀+c₁+c₂)/sin 60° apart along a strip (c the centerline's
 // distance from the centroid), and the lap notches there are w/sin 60° across; at c = w/3 they just
 // touch. So inset + edgeInset ≤ clear − 11w/6, clear being the centroid's distance to the grid strip's inner face.
 const STACK_SIDES = [1, 0, 2]; // sides top → bottom

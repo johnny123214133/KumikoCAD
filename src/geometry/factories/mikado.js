@@ -3,7 +3,7 @@ import { definePattern, makeStrip, endCut, endJoint, lineIntersect, triLapCuts, 
 // Mikado: three strips, each a line through the centroid parallel to one
 // edge, spanning between the OTHER two edges. Boundary ends are 'miter'.
 //
-// Centre joint — a three-strip lap ('triLap'). The strips cross at the
+// Center joint — a three-strip lap ('triLap'). The strips cross at the
 // centroid at 60° and are stacked top / middle / bottom (s0 / s1 / s2, per
 // the joint's member roles). With the front faces flush, each strip keeps
 // one third of its thickness at the crossing and is notched away elsewhere:
@@ -14,7 +14,7 @@ import { definePattern, makeStrip, endCut, endJoint, lineIntersect, triLapCuts, 
 // a joint member's `role` ('role-top-3', ...) is the strip's place in the
 // stack — so the top strip carries a 'cut-bottom-3'.
 //
-// Every notch is centred on the centroid and, for strips of width w crossing
+// Every notch is centered on the centroid and, for strips of width w crossing
 // at 60°, runs √3·w (= w·cot 30°) along the strip — the full footprint of a
 // crossing strip on the one being cut. That is wider than the region where
 // all three overlap; in the leftover two-strip corners the bands simply sit

@@ -1,12 +1,12 @@
 import { definePattern, makeStrip, endCut, endJoint, normalize, inradius } from './_shared.js';
 import { STUB_LENGTH } from './tsunoAsanoha.js';
 
-// Urahana-kikko: Sakura A's three centre strips, shortened, each ending in a Y.
+// Urahana-kikko: Sakura A's three center strips, shortened, each ending in a Y.
 //
-// Three strips run from the centroid toward the cell corners, meeting at the centre in
+// Three strips run from the centroid toward the cell corners, meeting at the center in
 // the usual three-way taper, and stop `stubLength` out. At that free end the strip is
 // tapered the same way (120° taper), and two more strips start there with the same 120°
-// taper — three strips 120° apart, like the centre. The new two leave at ±60° to the
+// taper — three strips 120° apart, like the center. The new two leave at ±60° to the
 // spoke, which makes each exactly perpendicular to one of the two cell edges at the
 // corner, so they run straight to the grid strip and end in butt joints against it.
 //
@@ -34,12 +34,12 @@ export const buildUrahanaKikko = definePattern({
       const clear = inradius(cellWidth) - gridStripWidth / 2;
       return Math.max(SQRT3_2 * patternStripWidth, 2 * (clear - SQRT3_2 * patternStripWidth));
     },
-    description: 'Length of each strip running out from the centre of the cell (the Y at its end is what reaches the grid strips).',
+    description: 'Length of each strip running out from the center of the cell (the Y at its end is what reaches the grid strips).',
   }],
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'Three strips from the centre toward the corners, each ending in a Y of two strips that run to the grid strips and butt against them.',
+    description: 'Three strips from the center toward the corners, each ending in a Y of two strips that run to the grid strips and butt against them.',
     thumbnail: null,
   },
   build: ({ cell, params }) => {

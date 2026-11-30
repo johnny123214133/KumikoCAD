@@ -47,14 +47,14 @@ function legs(chord, curve) {
 }
 
 // Centerline sampler in the chord frame (x along the chord from 0 to `length`, y toward +left):
-// centre(t) and the unit tangent(t) for t in [0, 1]. t is piecewise-linear in the pieces' lengths.
+// center(t) and the unit tangent(t) for t in [0, 1]. t is piecewise-linear in the pieces' lengths.
 export function curveSampler(length, curve) {
   const h = curve.sagitta, lead = curve.lead > 0 ? curve.lead : 0;
   if (curve.startLead > 0 || curve.endLead > 0) {
     const { l1, e1, l2, e2, px, py, qx, qy, span, ux, uy } = legs(length, curve);
     const nx = -uy, ny = ux, total = l1 + l2 + arcLength(span, h), f1 = l1 / total, f2 = l2 / total;
     return {
-      centre: (t) => {
+      center: (t) => {
         if (f1 > 0 && t <= f1) return [(px * t) / f1, (py * t) / f1];
         if (f2 > 0 && t >= 1 - f2) { const s = (t - (1 - f2)) / f2; return [qx + (length - qx) * s, qy + (0 - qy) * s]; }
         const u = (t - f1) / (1 - f1 - f2), b = 4 * h * u * (1 - u);
@@ -70,7 +70,7 @@ export function curveSampler(length, curve) {
   }
   if (!lead) {
     return {
-      centre: (t) => [t * length, 4 * h * t * (1 - t)],
+      center: (t) => [t * length, 4 * h * t * (1 - t)],
       tangent: (t) => { const dx = length, dy = 4 * h * (1 - 2 * t), l = Math.hypot(dx, dy); return [dx / l, dy / l]; },
     };
   }
@@ -78,7 +78,7 @@ export function curveSampler(length, curve) {
   const a = lead * ca, rise = lead * sa;
   const f = lead / (2 * lead + arcLength(c, h));
   return {
-    centre: (t) => {
+    center: (t) => {
       if (t <= f) return [(a * t) / f, (rise * t) / f];
       if (t >= 1 - f) { const s = (t - (1 - f)) / f; return [a + c + a * s, rise * (1 - s)]; }
       const u = (t - f) / (1 - 2 * f);
@@ -185,14 +185,14 @@ export function curveFamily(at, lo, hi, samples = 240) {
 export function cutReachable(start, end, h, hw, { point, dir, atStart }) {
   const dx = end.x - start.x, dy = end.y - start.y, c = Math.hypot(dx, dy);
   const ux = dx / c, uy = dy / c, nx = -uy, ny = ux;
-  const { centre: lc, tangent: lt } = curveSampler(c, typeof h === 'object' ? h : { sagitta: h });
-  const centre = (t) => { const [x, y] = lc(t); return { x: start.x + ux * x + nx * y, y: start.y + uy * x + ny * y }; };
+  const { center: lc, tangent: lt } = curveSampler(c, typeof h === 'object' ? h : { sagitta: h });
+  const center = (t) => { const [x, y] = lc(t); return { x: start.x + ux * x + nx * y, y: start.y + uy * x + ny * y }; };
   const tan = (t) => { const [x, y] = lt(t); return { x: ux * x + nx * y, y: uy * x + ny * y }; };
   const f0 = (q) => dir.x * (q.y - point.y) - dir.y * (q.x - point.x);
-  const sgn = f0(centre(atStart ? 0.03 : 0.97)) >= 0 ? 1 : -1;
+  const sgn = f0(center(atStart ? 0.03 : 0.97)) >= 0 ? 1 : -1;
   const ext = 14 * hw + 1;
   for (const side of [-1, 1]) {
-    const edgeAt = (t) => { const p = centre(t), q = tan(t); return { x: p.x - side * hw * q.y, y: p.y + side * hw * q.x }; };
+    const edgeAt = (t) => { const p = center(t), q = tan(t); return { x: p.x - side * hw * q.y, y: p.y + side * hw * q.x }; };
     const t0 = atStart ? 0 : 1, q0 = tan(t0), e0 = edgeAt(t0);
     const sign = atStart ? -1 : 1;
     if (sgn * f0({ x: e0.x + sign * q0.x * ext, y: e0.y + sign * q0.y * ext }) >= 0) continue; // already clear of this line

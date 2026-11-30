@@ -8,29 +8,29 @@ import {
 // `w` describes: { item, items, work } = what is being selected there ("cell",
 // "cells", "panel") or ("strip", "strips", "pattern").
 
-// Which workspace(s) each tool applies to. Selection, Multi-select and Drag select
+// Which workspace(s) each tool applies to. Select, Multi Select and Drag Select
 // select cells in the panel editor (GridLayer.jsx) and strips in the pattern
-// editor (PatternStrips.jsx). Place Pattern is panel-editor only. Fill / paint
+// editor (PatternStrips.jsx). Place Pattern is panel-editor only. Fill / Paint
 // works in both. Snap to Gridpoint is panel-editor only.
 export const TOOLS = [
   {
-    id: 'selection', label: 'Selection', Icon: SelectionIcon, workspaces: ['pattern-editor', 'panel-editor'],
+    id: 'selection', label: 'Select', Icon: SelectionIcon, workspaces: ['pattern-editor', 'panel-editor'],
     help: (w) => [
       `Click a ${w.item} to select it; click it again to deselect it.`,
       `Click empty canvas, outside the ${w.work}, to clear the selection.`,
-      `Shift + click switches to Multi-select and adds the clicked ${w.item} to the selection.`,
+      `Shift + click switches to Multi Select and adds the clicked ${w.item} to the selection.`,
     ],
   },
   {
     id: 'place-pattern', label: 'Place Pattern', Icon: PlacePatternIcon, workspaces: ['panel-editor'],
     help: () => [
-      'Pick a pattern in the library, then click a cell to place it. Ctrl (Cmd on a Mac) + click any cell, with any tool but Snap to gridpoint, to put the current pattern into all the selected cells.',
+      'Pick a pattern in the library, then click a cell to place it. Ctrl (Cmd on a Mac) + click any cell, with any tool but Snap to Gridpoint, to put the current pattern into all the selected cells.',
       'Click and drag to paint the pattern into every cell the cursor passes through.',
       'You can also drag a pattern from the library onto the panel to place it in all the selected cells.',
     ],
   },
   {
-    id: 'multi-select', label: 'Multi-select', Icon: MultiSelectIcon, workspaces: ['pattern-editor', 'panel-editor'],
+    id: 'multi-select', label: 'Multi Select', Icon: MultiSelectIcon, workspaces: ['pattern-editor', 'panel-editor'],
     help: (w) => [
       `Click ${w.items} to add them to the selection or remove them from it.`,
       `Click and drag to draw a rectangle: every ${w.item} it touches becomes the selection.`,
@@ -39,7 +39,7 @@ export const TOOLS = [
     ],
   },
   {
-    id: 'drag-select', label: 'Drag select', Icon: DragSelectIcon, workspaces: ['pattern-editor', 'panel-editor'],
+    id: 'drag-select', label: 'Drag Select', Icon: DragSelectIcon, workspaces: ['pattern-editor', 'panel-editor'],
     help: (w) => [
       `Click and drag across ${w.items}: every ${w.item} the cursor passes through is selected, replacing the previous selection.`,
       'Shift + drag appends to the current selection instead.',
@@ -50,20 +50,20 @@ export const TOOLS = [
     id: 'inspect', label: 'Inspection', Icon: InspectIcon, workspaces: ['panel-editor'],
     help: () => [
       'Click a cell to open its pattern in the pattern editor. A painted cell opens its painted pattern.',
-      'Empty cells do nothing. Going back to the panel editor puts you on the Selection tool.',
+      'Empty cells do nothing. Going back to the panel editor puts you on the Select tool.',
     ],
   },
   {
-    id: 'fill-paint', label: 'Fill / paint', Icon: FillPaintIcon, workspaces: ['pattern-editor', 'panel-editor'],
+    id: 'fill-paint', label: 'Fill / Paint', Icon: FillPaintIcon, workspaces: ['pattern-editor', 'panel-editor'],
     help: (w) => [
-      'While this tool is active a Fill panel slides up at the bottom right of the canvas: choose a wood and a finish there. The cursor becomes a pouring paint bucket, in that colour, over anything you can paint.',
+      'While this tool is active a Fill / Paint panel slides up at the bottom right of the canvas: choose a wood and a finish there. The cursor becomes a pouring paint bucket, in that color, over anything you can paint.',
       w.item === 'cell'
         ? 'Click a cell, or click and drag across cells, to paint them. A painted cell holds the pattern of the same shape in that wood and finish: an existing one from the library, or a new custom pattern if there is none. Its rotation is kept. "Apply to selected patterns" paints all the selected cells.'
         : 'Click a strip, or click and drag across strips, to paint them. "Apply to selected strips" paints the selection; "Apply to whole pattern" paints every strip.',
     ],
   },
   {
-    id: 'snap-gridpoint', label: 'Snap to gridpoint', Icon: SnapGridpointIcon, workspaces: ['panel-editor'],
+    id: 'snap-gridpoint', label: 'Snap to Gridpoint', Icon: SnapGridpointIcon, workspaces: ['panel-editor'],
     help: () => [
       'A handle appears on every gridpoint of the panel.',
       'Click one to turn the cells around it so each cell\'s pattern points "up" at that point. Turn on the View orientation layer to see which way a pattern\'s "up" is.',
@@ -74,12 +74,12 @@ export const TOOLS = [
 // Switches sit beside the tools rather than in the tool group: they don't replace
 // the active tool.
 export const VALIDATION = {
-  id: 'validation', label: 'Highlighter/Validation', Icon: HighlighterIcon, workspaces: ['panel-editor'],
+  id: 'validation', label: 'Highlighter / Validation', Icon: HighlighterIcon, workspaces: ['panel-editor'],
   help: () => [
-    'Click Highlighter/Validation, then hover a cell: every cell with matching parameters is highlighted. Matching means the same pattern recipe — strip widths, wood, finish and parameters. Rotation is ignored; empty cells match each other.',
-    'Click a cell to pin the highlight. The other tools work again, and the highlight stays until you click Highlighter/Validation again.',
+    'Click Highlighter / Validation, then hover a cell: every cell with matching parameters is highlighted. Matching means the same pattern recipe — strip widths, wood, finish and parameters. Rotation is ignored; empty cells match each other.',
+    'Click a cell to pin the highlight. The other tools work again, and the highlight stays until you click Highlighter / Validation again.',
     'Shift + click pins the highlight and also adds the highlighted cells to the selection.',
-    'Turning Highlighter/Validation on or off never changes the selection. Choosing another tool before you click a cell cancels it.',
+    'Turning Highlighter / Validation on or off never changes the selection. Choosing another tool before you click a cell cancels it.',
   ],
 }
 
@@ -136,7 +136,7 @@ export const ACTIONS = [
     id: 'lock', label: 'Viewport lock', Icon: LockIcon, workspaces: ['pattern-editor', 'panel-editor'],
     help: () => [
       'Every tool locks the view so clicks and drags belong to the tool.',
-      'Unlock it to drag the canvas to pan and scroll to zoom. Clicking the lock also switches to the Selection tool.',
+      'Unlock it to drag the canvas to pan and scroll to zoom. Clicking the lock also switches to the Select tool.',
     ],
   },
   {
@@ -149,16 +149,16 @@ export const ACTIONS = [
     ],
   },
   {
-    id: 'theme', label: 'Colour theme', Icon: PaletteIcon, workspaces: ['pattern-editor', 'panel-editor', 'parts-list'],
+    id: 'theme', label: 'Color theme', Icon: PaletteIcon, workspaces: ['pattern-editor', 'panel-editor', 'parts-list'],
     help: () => [
-      'Opens the list of colour themes, light ones then dark ones. Click one to apply it straight away; click the palette again, press Escape, or click elsewhere to close the list.',
-      'A theme sets the colours of the whole interface and of what the canvas draws: validation highlights, joint dots, snap circles, the orientation arrow, the scale and the selection outline. Wood and finish colours are never changed. Your choice is remembered.',
+      'Opens the list of color themes, light ones then dark ones. Click one to apply it straight away; click the palette again, press Escape, or click elsewhere to close the list.',
+      'A theme sets the colors of the whole interface and of what the canvas draws: validation highlights, joint dots, snap circles, the orientation arrow, the scale and the selection outline. Wood and finish colors are never changed. Your choice is remembered.',
     ],
   },
 ]
 
 export const SELECTION_NOTE =
-  'The selection is shared: switching between Selection, Multi-select and Drag select keeps it, as does turning Highlighter/Validation on or off. Choosing any other tool clears it.'
+  'The selection is shared: switching between Select, Multi Select and Drag Select keeps it, as does turning Highlighter / Validation on or off. Choosing any other tool clears it.'
 
 export const WORKSPACE_WORDS = {
   'panel-editor': { title: 'Panel editor', item: 'cell', items: 'cells', work: 'panel' },

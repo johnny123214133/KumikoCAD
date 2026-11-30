@@ -35,7 +35,7 @@ function LengthParamInput({ def, valueMm, bounds, ratioNote, onCommit }) {
   const onBlur = () => { focused.current = false; setDraft(String(toDisplay(valueMm, unit))) }
 
   const hasMax = Number.isFinite(bounds.max)
-  // The arrows step by the def's own `step` (mm; default half a millimetre).
+  // The arrows step by the def's own `step` (mm; default half a millimeter).
   // A number input steps from its `min`, so a fractional minimum (a stub's
   // (√3/2)·w floor, say) would put every arrow-step off the grid; round the
   // attribute up to a whole step so 8 → 8.5 → 9. The store still clamps to the

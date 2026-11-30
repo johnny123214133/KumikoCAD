@@ -2,13 +2,13 @@ import { definePattern, makeStrip, endCut, endJoint, normalize, localCutAngle } 
 
 // Rindo-asanoha: Matsuba without its central strip. The two leaning strips are left to carry the
 // pattern alone, so with nothing between them to stop against they run on to the corner itself: each
-// centreline is aimed at the apex where the two grid strips' inner faces meet, from a point `inset` along the bottom grid strip from each bottom corner.
+// centerline is aimed at the apex where the two grid strips' inner faces meet, from a point `inset` along the bottom grid strip from each bottom corner.
 //
 // Ends:
 //   * at the bottom: cut flush with the grid strip's inner face (an oblique miter), as in Matsuba.
 //   * at the top: each strip stops against TWO faces at once — the cell's vertical axis, where the
 //     pair meet, and the grid strip's inner face on its own side — so the end is two straight cuts
-//     through the apex ('asymMiter'), exactly as Matsuba's leaning strips end against the centre strip.
+//     through the apex ('asymMiter'), exactly as Matsuba's leaning strips end against the center strip.
 export const buildRindoAsanoha = definePattern({
   id: 'builtin:rindo-asanoha-sixth',
   name: 'Rindo asanoha',
@@ -22,7 +22,7 @@ export const buildRindoAsanoha = definePattern({
     min: ({ patternStripWidth }) => patternStripWidth + 1,
     // The two strips must leave room between them at the bottom.
     max: ({ cellWidth, gridStripWidth, patternStripWidth }) => Math.max(patternStripWidth + 1, (cellWidth - gridStripWidth * Math.sqrt(3)) / 2 - patternStripWidth),
-    description: 'Distance from each bottom corner (where the grid strips\' inner faces meet) to where the strip\'s centreline reaches the bottom grid strip.',
+    description: 'Distance from each bottom corner (where the grid strips\' inner faces meet) to where the strip\'s centerline reaches the bottom grid strip.',
   }],
   meta: {
     difficulty: 'beginner',
@@ -40,7 +40,7 @@ export const buildRindoAsanoha = definePattern({
 
     [0.25, 0.75].forEach((frac, k) => {
       const id = `s${k}`;
-      // Where the centreline reaches the bottom grid strip's face: `inset` from the inner corner.
+      // Where the centerline reaches the bottom grid strip's face: `inset` from the inner corner.
       const start = { x: frac < 0.5 ? cell.inner.A.x + params.inset : cell.inner.B.x - params.inset, y: yBase };
       const side = frac < 0.5 ? -1 : 1; // -1 left of the axis, +1 right
       const gridFace = side < 0 ? [cell.inner.A, cell.inner.C] : [cell.inner.B, cell.inner.C];

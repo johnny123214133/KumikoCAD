@@ -35,7 +35,7 @@ export default function PieceDetails() {
     })
     .sort((a, b) => a.x - b.x)
   const notches = piece.cuts.filter((c) => c.role === 'notch')
-  // The cuts that make the ends (mitres, tapers, cuts against the border), listed with the rest; a square end is no cut.
+  // The cuts that make the ends (miters, tapers, cuts against the border), listed with the rest; a square end is no cut.
   const ENDS = { miter: 'Miter', miterHalfLap: 'Miter', taper: 'Taper', vNotch: 'V-notch end', butt: 'Butt cut at the border' }
   const ends = piece.cuts
     .filter((c) => (c.role === 'end' || c.role === 'border') && c.end && (Math.abs(c.angle - 90) > 0.05 || (c.notch && c.notch !== 'miter' && c.notch !== 'miterHalfLap')))
@@ -86,7 +86,7 @@ export default function PieceDetails() {
               ])}
             </tbody>
           </table>
-          <div className="text-muted mt-1" style={{ fontSize: 11 }}>Positions are along the centreline, measured from the start end.</div>
+          <div className="text-muted mt-1" style={{ fontSize: 11 }}>Positions are along the centerline, measured from the start end.</div>
         </div>
       )}
       {piece.missing?.length > 0 && (

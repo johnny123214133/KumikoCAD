@@ -17,12 +17,12 @@
 //
 // A piece also carries what a drawing of it needs: its plan `outline` (the shape seen from the
 // top, ends cut and all) and, for each lap cut, the `regions` it takes out (plan polygons from
-// laps.js). Both are in the piece's frame — x along its centreline from the start, y to its left,
+// laps.js). Both are in the piece's frame — x along its centerline from the start, y to its left,
 // z up — and turn with it when the identity picks the way it lies.
 //
 // A piece's `length` is the overall length — long point to long point — for a straight piece, the
 // number you mark on the stock. For a curved strip (a bent strip, see curve.js) it is the length of
-// the centreline, which is the number a strip is cut to before it is bent.
+// the centerline, which is the number a strip is cut to before it is bent.
 
 import { computeStripRenderData } from '../renderPattern.js';
 import { curveLength } from '../curve.js';
@@ -34,7 +34,7 @@ const SWAP_FACE = (role) => role.replace(/top|bottom/, (m) => (m === 'top' ? 'bo
 const flipAngle = (a) => num((180 - a) % 180, 1);
 const flipSide = (s) => (s === 'L' ? 'R' : s === 'R' ? 'L' : s);
 
-// The four ways a piece can lie, as transforms of its cut list (L = the piece's centreline length).
+// The four ways a piece can lie, as transforms of its cut list (L = the piece's centerline length).
 // Each is a half turn about one axis, re-described from its new start in the same frame (x along
 // the piece, y to its left, z up):
 //   about z (turned round on the bench): x -> L - x, ends swap, left <-> right; angles stay (a line
@@ -108,19 +108,19 @@ function canonical(cuts, L) {
 
 // `layers` (optional): a laminated piece's glued-up strips, left to right in the piece's frame, each
 // { width, material, finish }; `material`/`finishName` then describe its core.
-function finish({ width, thickness, material, finishName, centreline, length, curved, curveText, cuts, outline, missing, layers }) {
+function finish({ width, thickness, material, finishName, centerline, length, curved, curveText, cuts, outline, missing, layers }) {
   // The identity is the smallest description over the four ways the piece can lie; the piece
   // itself is kept lying the way it is built into the panel (front face up), so that its profiles
   // show its cut faces on the faces they are really cut into — a border strip lapped over the
   // grid is cut on its underside, whichever way round the identity happens to describe it.
-  const { text } = canonical(cuts, centreline);
+  const { text } = canonical(cuts, centerline);
   // (what is cut off is part of what the piece is: the same area of it, which no turn changes)
   const missingText = missing?.length ? `miss${num(missing.reduce((a, poly) => a + Math.abs(area(poly)), 0), 1)}` : '';
-  const asBuilt = sortCuts(cuts.map((c) => TURNS[0](c, centreline)));
+  const asBuilt = sortCuts(cuts.map((c) => TURNS[0](c, centerline)));
   return {
-    key: [num(width, 2), num(thickness, 2), material, finishName, num(centreline, 2), curveText, text, missingText, ...(layers ? [layers.map((l) => `${num(l.width, 2)}${l.material}${l.finish}`).join('+')] : [])].join('#'),
+    key: [num(width, 2), num(thickness, 2), material, finishName, num(centerline, 2), curveText, text, missingText, ...(layers ? [layers.map((l) => `${num(l.width, 2)}${l.material}${l.finish}`).join('+')] : [])].join('#'),
     width: num(width, 2), thickness: num(thickness, 2), material, finish: finishName,
-    length: num(length, 2), centreline: num(centreline, 2), curved, curveText, cuts: asBuilt,
+    length: num(length, 2), centerline: num(centerline, 2), curved, curveText, cuts: asBuilt,
     outline: outline ? normPoly(outline) : [],
     // (a strip cut off at the panel's edge: the part of it that isn't made, as plan polygons)
     missing: (missing ?? []).map(normPoly),
@@ -144,7 +144,7 @@ function notchSize(c, strip, ux, uy, width) {
 export function pieceFromStrip({ strip, joints, width, thickness, material, finish: finishName, lapRegions, layers }) {
   const dx = strip.end.x - strip.start.x, dy = strip.end.y - strip.start.y;
   const ux = Math.cos(strip.orientation), uy = Math.sin(strip.orientation);
-  // Overall length: the outline the renderer draws for this strip (its ends can be mitred, tapered,
+  // Overall length: the outline the renderer draws for this strip (its ends can be mitered, tapered,
   // notched), measured along the strip.
   const [shape] = computeStripRenderData({
     strips: [strip],
@@ -184,7 +184,7 @@ export function pieceFromStrip({ strip, joints, width, thickness, material, fini
   const missing = trim ? trim.missing.map((poly) => poly.map(moveX)) : [];
   const curveObj = strip.curve ? Object.fromEntries(Object.entries(strip.curve).map(([k, v]) => [k, num(v, 4)])) : null;
   const curveText = curveObj ? JSON.stringify(trim ? { ...curveObj, kept: num(trim.kept, 2) } : curveObj) : '';
-  return finish({ width, thickness, material, finishName, centreline: L, length, curved: !!strip.curve, curveText, cuts, outline, missing, layers });
+  return finish({ width, thickness, material, finishName, centerline: L, length, curved: !!strip.curve, curveText, cuts, outline, missing, layers });
 }
 
 // The mirror image of a piece: reflected across its own length (every angle becomes 180° minus
@@ -194,7 +194,7 @@ export function mirrorPiece(piece) {
   const cuts = piece.cuts.map((c) => ({ ...c, angle: flipAngle(c.angle), side: flipSide(c.side), ...(c.regions ? { regions: c.regions.map((r) => mapPoly(r, flipY)) } : {}), ...(c.seg ? { seg: c.seg.map(flipY) } : {}) }));
   return finish({
     width: piece.width, thickness: piece.thickness, material: piece.material, finishName: piece.finish,
-    centreline: piece.centreline, length: piece.length, curved: piece.curved, curveText: piece.curveText, cuts,
+    centerline: piece.centerline, length: piece.length, curved: piece.curved, curveText: piece.curveText, cuts,
     outline: piece.outline.map(flipY), missing: (piece.missing ?? []).map((poly) => poly.map(flipY)),
     layers: piece.layers ? [...piece.layers].reverse() : undefined, // (left becomes right)
   });

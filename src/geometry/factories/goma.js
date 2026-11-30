@@ -13,7 +13,7 @@ import { definePattern, buildLapTriangle, inradius } from './_shared.js';
 //
 // Upper bound: the three strips' inner faces meet at the centroid when
 // inset = inradius − gridStripWidth/2 − patternStripWidth. Past that the
-// strips would overlap each other (and neighbouring lap notches would
+// strips would overlap each other (and neighboring lap notches would
 // overlap along a strip), so the schema caps it there.
 //
 // Strip ends are mitered against the grid strip's inner face: they're

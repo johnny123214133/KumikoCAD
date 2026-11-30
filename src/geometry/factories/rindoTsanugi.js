@@ -1,7 +1,7 @@
 import { definePattern, makeStrip, endCut, endJoint, lineIntersect, normalize, localCutAngle } from './_shared.js';
 
 // Rindo-tsanugi: Rindo with one of its two crossing strips taken away, so a single strip runs at 45°
-// across the cell with its lower edge through a bottom grid corner and both ends mitred against the
+// across the cell with its lower edge through a bottom grid corner and both ends mitered against the
 // grid strips, as in Rindo. A keeps the strip rising from the left corner, B the one rising from the right.
 function defineTsanugi({ id, name, keep, description }) {
   return definePattern({
@@ -35,11 +35,11 @@ export const buildRindoTsanugiA = defineTsanugi({
   id: 'builtin:rindo-tsanugi-a-sixth',
   name: 'Rindo Tsanugi A',
   keep: 'left',
-  description: 'Rindo with the strip from the right corner taken away: one strip at 45° rising from the left bottom corner, its ends mitred against the grid strips.',
+  description: 'Rindo with the strip from the right corner taken away: one strip at 45° rising from the left bottom corner, its ends mitered against the grid strips.',
 });
 export const buildRindoTsanugiB = defineTsanugi({
   id: 'builtin:rindo-tsanugi-b-sixth',
   name: 'Rindo Tsanugi B',
   keep: 'right',
-  description: 'Rindo with the strip from the left corner taken away: one strip at 45° rising from the right bottom corner, its ends mitred against the grid strips.',
+  description: 'Rindo with the strip from the left corner taken away: one strip at 45° rising from the right bottom corner, its ends mitered against the grid strips.',
 });

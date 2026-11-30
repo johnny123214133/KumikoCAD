@@ -21,7 +21,7 @@ const useSelectionStore = create((set, get) => ({
   setSelectableStrips: (list) => set({ selectableStrips: list }),
   setSelectableSpaces: (list) => set({ selectableSpaces: list }),
 
-  // Selection tool: clicking the single already-selected item deselects it;
+  // Select tool: clicking the single already-selected item deselects it;
   // clicking anything else replaces the selection (this tool never holds
   // more than one item at a time).
   toggleStripSelection: (id) => set((s) => ({
@@ -31,10 +31,10 @@ const useSelectionStore = create((set, get) => ({
     selectedSpaceIds: (s.selectedSpaceIds.length === 1 && s.selectedSpaceIds[0] === id) ? [] : [id],
   })),
 
-  // Multi-select tool, individual click: toggles membership in the running
+  // Multi Select tool, individual click: toggles membership in the running
   // list — clicking an already-selected item removes just that item;
   // clicking anything else adds it. Named distinctly from
-  // toggleStripSelection/toggleSpaceSelection above (the Selection tool's
+  // toggleStripSelection/toggleSpaceSelection above (the Select tool's
   // single-item toggle) since the two are easy to confuse but behave
   // differently — this one only ever removes the ONE clicked item, never
   // the rest of the list.
@@ -49,7 +49,7 @@ const useSelectionStore = create((set, get) => ({
       : [...s.selectedSpaceIds, id],
   })),
 
-  // Multi-select tool, drag-rectangle release: REPLACES the current
+  // Multi Select tool, drag-rectangle release: REPLACES the current
   // selection (confirmed explicitly, not additive).
   setStripSelection: (ids) => set({ selectedStripIds: ids }),
   setSpaceSelection: (ids) => set({ selectedSpaceIds: ids }),
@@ -61,7 +61,7 @@ const useSelectionStore = create((set, get) => ({
   // Called on every tool change (see useAppStore's setActiveTool/
   // setWorkspace) — confirmed explicitly that switching tools always clears
   // the active selection, not just transitions specifically between
-  // Selection and Multi-select.
+  // Select and Multi Select.
   clearSelection: () => set({ selectedStripIds: [], selectedSpaceIds: [] }),
 }));
 

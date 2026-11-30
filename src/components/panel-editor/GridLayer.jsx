@@ -25,12 +25,12 @@ import { stripEdgeColor } from '../../theme/themeRuntime.js'
 const flip = (p) => ({ x: p.x, y: -p.y })
 const BLANK_PATTERN_ID = 'builtin:blank'
 
-// The Validation tool's cue on a cell that matches the one hovered/pinned is a faint
+// The Highlighter / Validation tool's cue on a cell that matches the one hovered/pinned is a faint
 // tint over the cell's face (the theme's canvas.highlightFill). Deliberately light — it
 // has to sit under the selected cell's border and the pattern's own strips without
 // competing with either.
 
-// Memoized: hovering with the Validation tool changes which cells are highlighted
+// Memoized: hovering with the Highlighter / Validation tool changes which cells are highlighted
 // on almost every mouse move, and only those cells' props change (onCellClick and
 // onHover are stable), so only they re-render rather than the whole grid.
 const Cell = React.memo(function Cell({ space, pattern, xform, cellWidth, gridStripWidth, patternStripWidth, patternParams, rasterSizePx, onCellClick, onHover, onMove, hoverable, interactive, selected, highlighted, selectedBorderColor, highlightFill, showOrientation }) {
@@ -52,7 +52,7 @@ const Cell = React.memo(function Cell({ space, pattern, xform, cellWidth, gridSt
     },
     [selected, highlighted, flippedVertices, gridStripWidth, space]
   )
-  // Cells listen while the active tool clicks them (Validation included: while it
+  // Cells listen while the active tool clicks them (Highlighter / Validation included: while it
   // is armed, hovering a cell shows its matches and clicking one pins them).
   const handleClick = interactive ? (e) => onCellClick(space.id, !!e?.evt?.shiftKey, !!(e?.evt?.ctrlKey || e?.evt?.metaKey)) : undefined
   // A 'half' space is a window onto a virtual full cell (see
@@ -116,7 +116,7 @@ const Cell = React.memo(function Cell({ space, pattern, xform, cellWidth, gridSt
           />
         </Group>
       </Group>
-      {/* Validation: a faint tint over the cell's face when it matches the hovered or
+      {/* Highlighter / Validation: a faint tint over the cell's face when it matches the hovered or
           pinned cell. A cell can be highlighted and selected at once — the tint sits
           under the selected border below, so both read. */}
       {highlighted && innerBorder.length > 0 && (
@@ -146,7 +146,7 @@ const Cell = React.memo(function Cell({ space, pattern, xform, cellWidth, gridSt
       )}
       {/* "View orientation" overlay: through the same placement as the image
           (so it turns and mirrors with it), but outside the clip — a half
-          space's centre is on the panel edge and the arrow shouldn't be cut
+          space's center is on the panel edge and the arrow shouldn't be cut
           in two. */}
       {showOrientation && (
         <Group x={placement.x} y={placement.y} rotation={placement.rotationDeg} scaleX={placement.scaleX} scaleY={placement.scaleY} listening={false}>
@@ -258,7 +258,7 @@ export default function GridLayer() {
   )
 
   // Publishes every space's ACTUAL triangle polygon (exact, from its own
-  // vertices) rather than its bounding box, for the multi-select tool's
+  // vertices) rather than its bounding box, for the Multi Select tool's
   // click-and-drag rectangle to hit-test against (geometry/rectSelect.js's
   // rectTouchesPolygon). Cells are less prone to the bbox-vs-actual-shape
   // gap than pattern-editor strips are (a triangle's bbox isn't nearly as
@@ -279,7 +279,7 @@ export default function GridLayer() {
     useSelectionStore.getState().setSelectableSpaces(items)
   }, [geometry.spaces])
 
-  // Validation armed: hovering shows a cell's matches, clicking pins them. Once a
+  // Highlighter / Validation armed: hovering shows a cell's matches, clicking pins them. Once a
   // cell is pinned the tool hands back the previous one, and hovering no longer
   // changes the highlight.
   const armed = activeTool === 'validation'
@@ -296,7 +296,7 @@ export default function GridLayer() {
     }
     if (activeTool === 'selection' || activeTool === 'multi-select') {
       if (wasDragGesture()) return // the end of a rectangle drag, not a click
-      // Shift + click on the Selection tool: on to Multi-select, adding this cell.
+      // Shift + click on the Select tool: on to Multi Select, adding this cell.
       if (shift && activeTool === 'selection') { selectTool('multi-select'); addSpacesToSelection([spaceId]) }
       else if (activeTool === 'selection') toggleSpaceSelection(spaceId)
       else toggleSpaceMultiSelection(spaceId)
@@ -310,7 +310,7 @@ export default function GridLayer() {
       useAppStore.getState().setWorkspace('pattern-editor')
     }
     else if (activeTool === 'fill-paint') paintCells([spaceId])
-    // other tools: no cell-click behavior (Drag select works on the stroke, see Viewport.jsx)
+    // other tools: no cell-click behavior (Drag Select works on the stroke, see Viewport.jsx)
   }
   // Cells get one stable click handler (so they can be memoized) that always calls
   // the latest handleCellClick.
@@ -318,7 +318,7 @@ export default function GridLayer() {
   clickRef.current = handleCellClick
   const onCellClick = useCallback((spaceId, shift, applyKey) => clickRef.current(spaceId, shift, applyKey), [])
 
-  // The cell under the cursor while Validation is armed or Inspection is active (local state:
+  // The cell under the cursor while Highlighter / Validation is armed or Inspection is active (local state:
   // it changes with every mouse move and nothing else needs it).
   const inspecting = activeTool === 'inspect'
   const [hoverId, setHoverId] = useState(null)
@@ -397,14 +397,14 @@ export default function GridLayer() {
     [snapActive, geometry]
   )
 
-  // The border: a closed band along its centreline (borderWidth wide); its inner face is half a grid
+  // The border: a closed band along its centerline (borderWidth wide); its inner face is half a grid
   // strip inside the nominal edge along the base edge and on it across it (geometry/grid/gridStrips.js, panelBorderRects).
   const borderRects = useMemo(
     () => panelBorderRects({ ...geometry.bounds, gridStripWidth, borderWidth, orientation }),
     [geometry.bounds, gridStripWidth, borderWidth, orientation]
   )
   const boundaryPoints = useMemo(() => {
-    const { x0, y0, x1, y1 } = borderRects.centre
+    const { x0, y0, x1, y1 } = borderRects.center
     return [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }].flatMap(c => { const f = flip(c); return [f.x, f.y] })
   }, [borderRects])
   const latticeClip = useMemo(() => {
@@ -447,7 +447,7 @@ export default function GridLayer() {
   // when the zoom changes.
   const theme = useTheme()
   const edgeColor = stripEdgeColor(strokeColor, darkenHex(strokeColor, 0.15))
-  // The selected-cell border: the theme's selection colour if it has one (cream on the dark
+  // The selected-cell border: the theme's selection color if it has one (cream on the dark
   // themes), else the same 0.35 darkening the pattern strips' selected border uses.
   const selectedBorderColor = theme.canvas.selection ?? darkenHex(strokeColor, 0.35)
   const flippedGridLines = useMemo(

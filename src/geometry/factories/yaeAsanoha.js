@@ -10,14 +10,14 @@ import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 // taper corner meets the grid strip, and runs across to the stub of one of the
 // other two main strips. Each main strip's stub is met this way by one
 // secondary from each of the other corners; the two meet on the stub's
-// centerline, mitred to each other, in an arrowhead that points back along the
+// centerline, mitered to each other, in an arrowhead that points back along the
 // stub. The stub ends in a V-notch to take it.
 //
 // Geometry, per stub i (main strip i, direction u_i from its corner through G):
 //   * a secondary's centerline runs from T, the corner of its own corner's main
 //     strip taper where it meets the grid strip (2·w/2 along the grid strip's
 //     inner face from the vertex), to X on stub i's centerline;
-//   * the mitred pair's outer point is the stub's centerline end E = G + stub·u_i
+//   * the mitered pair's outer point is the stub's centerline end E = G + stub·u_i
 //     — the V-notch point — so X lies w₂/(2·sin θ) beyond it, θ being the angle
 //     between the secondary and the stub's axis (the notch's half-angle). X
 //     depends on θ and θ on X, so X is found by iteration.
@@ -28,7 +28,7 @@ import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 // Parameters: secondaryStripWidth (as the yae-zakura patterns), then stubLength
 // (as Tsuno-asanoha; its maximum depends on the width). The stub can't be so long that the arrowhead's back
 // corners leave the inner triangle.
-// Three-strip lap at the centre, top → bottom: the vertical strip (s2, from the
+// Three-strip lap at the center, top → bottom: the vertical strip (s2, from the
 // top corner) over the other two.
 const TRI_STACK = ['s2', 's0', 's1'];
 
@@ -102,7 +102,7 @@ export const buildYaeAsanoha = definePattern({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'Tsuno-asanoha with six extra strips, two from each corner, that cross to the ends of the other strips and meet in pairs at mitred arrowheads sitting in V-notches in those strip ends.',
+    description: 'Tsuno-asanoha with six extra strips, two from each corner, that cross to the ends of the other strips and meet in pairs at mitered arrowheads sitting in V-notches in those strip ends.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {

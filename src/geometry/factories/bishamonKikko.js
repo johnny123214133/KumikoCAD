@@ -32,9 +32,9 @@ export function buildBishamonStrips(cell, rotationDeg) {
       const ahead = (x.x - G.x) * out.x + (x.y - G.y) * out.y;
       if (ahead > 0 && along >= -1e-6 && along <= e.len + 1e-6) { hit = x; edge = e; }
     }
-    const toCentre = { x: -out.x, y: -out.y };
+    const toCenter = { x: -out.x, y: -out.y };
     return makeStrip(`s${i}`, hit, { ...G }, [
-      endCut(`j${i + 1}`, hit, localCutAngle(toCentre, edge.d)),
+      endCut(`j${i + 1}`, hit, localCutAngle(toCenter, edge.d)),
       endCut('j0', G, 120),
     ]);
   });
@@ -60,11 +60,11 @@ export const buildBishamonKikkoA = defineBishamon({
   id: 'builtin:bishamon-kikko-a-sixth',
   name: 'Bishamon-kikko A',
   rotationDeg: -30,
-  description: 'Tsumiishi-kikko\'s three strips turned 30° clockwise about the centre, so each runs parallel to one edge and ends in a miter against another. They meet at the centre in a three-way taper.',
+  description: 'Tsumiishi-kikko\'s three strips turned 30° clockwise about the center, so each runs parallel to one edge and ends in a miter against another. They meet at the center in a three-way taper.',
 });
 export const buildBishamonKikkoB = defineBishamon({
   id: 'builtin:bishamon-kikko-b-sixth',
   name: 'Bishamon-kikko B',
   rotationDeg: 30,
-  description: 'Tsumiishi-kikko\'s three strips turned 30° counter-clockwise about the centre, so each runs parallel to one edge and ends in a miter against another. They meet at the centre in a three-way taper.',
+  description: 'Tsumiishi-kikko\'s three strips turned 30° counter-clockwise about the center, so each runs parallel to one edge and ends in a miter against another. They meet at the center in a three-way taper.',
 });

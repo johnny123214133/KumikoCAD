@@ -13,7 +13,7 @@ export const formatIn = (mm, decimals = 2) => `${mmToIn(mm).toFixed(decimals)} i
 export const toUnit = (mm, unit) => (unit === 'in' ? mmToIn(mm) : mm);
 export const fromUnit = (value, unit) => (unit === 'in' ? inToMm(value) : value);
 // "12.5 mm" / "0.4921 in" — inches get 4 decimals so a 1/16" step (0.0625) shows exactly.
-// A length of a metre or more also gets the larger units, "1053 mm (1 m, 5 cm, 3 mm)", and one of a foot
+// A length of a meter or more also gets the larger units, "1053 mm (1 m, 5 cm, 3 mm)", and one of a foot
 // or more "37.5 in (3 ft, 1.5 in)"; zero parts are left out.
 export function formatLength(mm, unit, decimals = unit === 'in' ? 4 : 2) {
   const round = (v) => Number(v.toFixed(decimals));
@@ -170,7 +170,7 @@ export function snapBorderWidthForUnit(mm, unit, gridStripWidth) {
 export const MIN_PANEL_DEPTH_MM = 10;
 export const DEFAULT_PANEL_DEPTH_MM = 12;
 export const MAX_PANEL_DEPTH_MM = 100;
-export const PANEL_DEPTH_MM_STEP = 1; // whole millimetres, or eighths of an inch
+export const PANEL_DEPTH_MM_STEP = 1; // whole millimeters, or eighths of an inch
 export const PANEL_DEPTH_IN_STEP = 1 / 8;
 export const clampPanelDepth = (depth) =>
   Math.min(Math.max(Number.isFinite(depth) ? depth : DEFAULT_PANEL_DEPTH_MM, MIN_PANEL_DEPTH_MM), MAX_PANEL_DEPTH_MM);

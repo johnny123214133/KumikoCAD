@@ -91,7 +91,7 @@ export function designMiterJig(params) {
 
   // lid position and the stop's thickness (all square to the ramp)
   const { yB, yT, bbT, tenonClear: cl } = K;
-  const yc = Dp >= 18 ? 0 : Dp >= 15 ? 9 - Dp / 2 : Dp / 2 - 6; // where the mortises are centred, from the middle of the slot
+  const yc = Dp >= 18 ? 0 : Dp >= 15 ? 9 - Dp / 2 : Dp / 2 - 6; // where the mortises are centered, from the middle of the slot
   const marginS = yc - yB + Dp / 2; // wall left between the mortise and the stop's face (negative: the mortise is in the stop)
   const Ty = Math.max(6, 12 - marginS);
   const gap = Dp >= SHIM_GAP_FROM ? SHIM_GAP : 0;
@@ -319,8 +319,8 @@ export function designMiterJig(params) {
   return {
     name, phi, width: w, depth: d, Dp, D, n, nMax, gap, tri, spec, warnings, drawing, label: labelOk ? { text: labelText, pixels: labelFits } : null,
     parts: {
-      body: { id: 'body', label: 'Body', pieces: bodyOut, flip: false, note: `Print with the dovetail groove down, as modelled.${mortiseInStop ? ` Its stop carries the lid's pocket for the jaw at ${n} strips.` : ''}` },
-      jaw: { id: 'jaw', label: 'Jaw', pieces: jawOut, flip: false, note: 'Print with its feet down, as modelled.' },
+      body: { id: 'body', label: 'Body', pieces: bodyOut, flip: false, note: `Print with the dovetail groove down, as modeled.${mortiseInStop ? ` Its stop carries the lid's pocket for the jaw at ${n} strips.` : ''}` },
+      jaw: { id: 'jaw', label: 'Jaw', pieces: jawOut, flip: false, note: 'Print with its feet down, as modeled.' },
       lid: { id: `lid-n${n}-d${Number(d.toFixed(1))}`, label: `Lid for ${n} strip${n === 1 ? '' : 's'}, ${Number(d.toFixed(1))} mm deep`, pieces: lidOut, flip: true, note: 'Print upside down (plate on the bed, tenons up).' },
     },
   };

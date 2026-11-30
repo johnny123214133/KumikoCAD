@@ -41,8 +41,8 @@ export const SECONDARY_STRIP_WIDTH = {
   kind: 'length',
   default: 2.0,
   min: MIN_STRIP_WIDTH_MM,
-  // Wider than ~15% of the cell and neighbouring secondaries start overlapping
-  // at their corners without their centrelines crossing, which no lap can join.
+  // Wider than ~15% of the cell and neighboring secondaries start overlapping
+  // at their corners without their centerlines crossing, which no lap can join.
   max: ({ cellWidth }) => Math.min(cellWidth * MAX_STRIP_WIDTH_FRACTION, cellWidth * 0.15),
   description: 'Width of the six secondary strips (the regular Strip width sets the three main strips).',
 };
@@ -51,7 +51,7 @@ const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y });
 const dot = (p, q) => p.x * q.x + p.y * q.y;
 const cross = (p, q) => p.x * q.y - p.y * q.x;
 
-// Both patterns share all of this; `kikko` switches the centre treatment (see
+// Both patterns share all of this; `kikko` switches the center treatment (see
 // yaeZakuraKikko below).
 function defineYaeZakura({ id, name, meta, kikko }) {
   return definePattern({
@@ -68,7 +68,7 @@ function defineYaeZakura({ id, name, meta, kikko }) {
       min: 0,
       max: ({ cellWidth, gridStripWidth, patternStripWidth, params }) => Math.max(
         0,
-        // Kikko: the main strips stop short of the centre, at the secondaries' arrowhead, so
+        // Kikko: the main strips stop short of the center, at the secondaries' arrowhead, so
         // the arrowhead must still clear their corner tapers: √3·inr − 1.25·w − w₂.
         SQRT3 * (inradius(cellWidth) - gridStripWidth / 2) - (kikko ? 1.25 : 1) * patternStripWidth - params.secondaryStripWidth,
       ),
@@ -217,8 +217,8 @@ function defineYaeZakura({ id, name, meta, kikko }) {
     if (kikko) {
       // Main strips stop at the arrowhead's outer point, in a V-notch whose
       // faces are the secondaries' leading edges.
-      const centre = joints.findIndex((j) => j.id === 'j0');
-      joints.splice(centre, 1);
+      const center = joints.findIndex((j) => j.id === 'j0');
+      joints.splice(center, 1);
       mainStrips = mains.map((m, j) => {
         const pair = secondaries.filter((sec) => sec.contactJ === j);
         const e = pair[0].e;
@@ -260,7 +260,7 @@ export const buildKawariYaeZakura = defineYaeZakura({
 // Yae-zakura kikko: as Kawari yae-zakura, but the three main strips no longer
 // meet at the centroid. Each ends short of it in a V-notch, where the two
 // secondary strips that would have butted its sides run on to meet each other
-// on its centerline instead, mitred into an arrowhead that sits in the notch.
+// on its centerline instead, mitered into an arrowhead that sits in the notch.
 export const buildYaeZakuraKikko = defineYaeZakura({
   id: 'builtin:yae-zakura-kikko-sixth',
   name: 'Yae-zakura kikko',
@@ -268,7 +268,7 @@ export const buildYaeZakuraKikko = defineYaeZakura({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'Like Kawari yae-zakura, but the three main strips stop short of the centre in V-notches. Pairs of secondary strips meet on each main strip\'s centerline with mitres, forming arrowheads that sit in the notches; elsewhere the secondaries cross in half-laps.',
+    description: 'Like Kawari yae-zakura, but the three main strips stop short of the center in V-notches. Pairs of secondary strips meet on each main strip\'s centerline with miters, forming arrowheads that sit in the notches; elsewhere the secondaries cross in half-laps.',
     thumbnail: null,
   },
 });

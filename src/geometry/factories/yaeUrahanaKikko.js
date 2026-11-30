@@ -7,10 +7,10 @@ import { definePattern, makeStrip, endCut, localCutAngle, normalize } from './_s
 // corners to its centroid, meeting there in a three-way taper — so every corner keeps
 // its strip (tapered at 30° into the cell corner) and the other two strips run from the
 // midpoints of the two sides touching that corner. At a midpoint two strips arrive, one
-// from each neighbouring corner's Asanoha, each at 30° to the edge and tapered at 30°
+// from each neighboring corner's Asanoha, each at 30° to the edge and tapered at 30°
 // as Asanoha's corner strips are, so one face of each point lies along the grid strip.
 // The point is an asymmetric taper: two cuts through the midpoint, one along the edge's
-// normal (flush against the neighbouring Asanoha's strip, which is the mirror image) and one
+// normal (flush against the neighboring Asanoha's strip, which is the mirror image) and one
 // along the edge itself (flush against the grid strip). The corner ends stay plain tapers.
 export const buildYaeUrahanaKikko = definePattern({
   id: 'builtin:yae-urahana-kikko-sixth',
@@ -18,7 +18,7 @@ export const buildYaeUrahanaKikko = definePattern({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'A half-size Asanoha in each of the three corners of the cell: nine strips, three-way tapers at the three small centres, 30° tapers at the cell corners and at the edge midpoints.',
+    description: 'A half-size Asanoha in each of the three corners of the cell: nine strips, three-way tapers at the three small centers, 30° tapers at the cell corners and at the edge midpoints.',
     thumbnail: null,
   },
   build: ({ cell }) => {
@@ -26,7 +26,7 @@ export const buildYaeUrahanaKikko = definePattern({
     const mid = (p, q) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
     const edgeKey = (a, b) => [a, b].sort().join('-'); // '0-1' (AB), '1-2' (BC), '0-2' (CA)
     const strips = [], joints = [];
-    // Joints: j0..j2 the three small centres; then corner ends and the shared midpoint joints.
+    // Joints: j0..j2 the three small centers; then corner ends and the shared midpoint joints.
     const midJoints = {};
     let nj = 3;
     P.forEach((corner, i) => {
@@ -54,7 +54,7 @@ export const buildYaeUrahanaKikko = definePattern({
         if (key !== null) {
           const d = normalize({ x: F.x - start.x, y: F.y - start.y });
           const e = normalize({ x: other.x - corner.x, y: other.y - corner.y }); // along the edge
-          startCuts[0] = endCut(jid, start, localCutAngle(d, { x: -e.y, y: e.x }));  // against the neighbour
+          startCuts[0] = endCut(jid, start, localCutAngle(d, { x: -e.y, y: e.x }));  // against the neighbor
           startCuts.push(endCut(jid, start, localCutAngle(d, e)));                   // against the grid strip
         }
         strips.push(makeStrip(id, start, { ...F }, [...startCuts, endCut(jc, F, 120)]));

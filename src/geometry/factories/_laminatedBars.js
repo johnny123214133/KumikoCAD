@@ -1,16 +1,16 @@
 import { makeStrip, endCut, endJoint, chordAtHeight, localCutAngle, normalize } from './_shared.js';
 import { MIN_STRIP_WIDTH_MM } from '../units.js';
 
-// The thick strips of Sakura-like patterns (one cutting off each corner, mitred against the grid
+// The thick strips of Sakura-like patterns (one cutting off each corner, mitered against the grid
 // strips), either as a single strip or as laminated stock: a core of width `wc` between two
 // `sec`-wide strips of the grid's own wood and finish, glued face to face. The layers are separate
-// strips here (side by side, mitred alike); `laminations` tells the Parts List which belong together
+// strips here (side by side, mitered alike); `laminations` tells the Parts List which belong together
 // (see panelParts.js).
 //
-// A V-notch for something resting against the bar's face toward the centre (a spoke, the triangle's
+// A V-notch for something resting against the bar's face toward the center (a spoke, the triangle's
 // tip, a pair of bent strips) is cut into the glued-up bar: through the whole inner strip — which,
 // unlaminated, is two strips either side of the notch, each ending along a notch face — and on into
-// the core. Its apex is `apexDist` from the centre (toward the bar's corner), its half-angle `halfAngle`.
+// the core. Its apex is `apexDist` from the center (toward the bar's corner), its half-angle `halfAngle`.
 
 export const LAMINATED_PARTS_NOTE = 'Each thick strip is laminated: glue its core between the two thin strips (cut from the grid\'s wood) face to face before cutting, then cut the miters and any V-notch through all three at once. They are listed as separate pieces because their wood and lengths differ.';
 
@@ -27,7 +27,7 @@ export const OUTER_STRIP_WIDTH = {
 
 const T = (deg) => Math.tan((deg * Math.PI) / 180);
 
-// One bar per entry of `degs` (rotation about the centre). Strip and joint numbers start at ids.s / ids.j.
+// One bar per entry of `degs` (rotation about the center). Strip and joint numbers start at ids.s / ids.j.
 // notch: null | { apexDist, halfAngle, joint?: (barIndex) => jointId }
 //   With no `joint`, each bar's notch gets a joint of its own; with one, the caller adds the core's
 //   member (`bars[i].core`, role 'notch') to its own joint.

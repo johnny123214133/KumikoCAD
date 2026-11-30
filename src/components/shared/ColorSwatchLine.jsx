@@ -6,7 +6,7 @@ import { darkenHex } from '../../geometry/color.js'
 const labelOf = (list, id) => list.find((o) => o.id === id)?.label ?? id
 const finishName = (id) => (id === 'natural' ? 'Unfinished' : labelOf(FINISH_OPTIONS, id))
 
-// The wood + finish colour grid. Hovering (or focusing) a swatch names the wood and
+// The wood + finish color grid. Hovering (or focusing) a swatch names the wood and
 // finish behind it; clicking calls onPick(wood, finish). `onCancel` adds a Cancel button.
 export function ColorPalette({ material, finish, onPick, onCancel }) {
   const [hover, setHover] = useState(null)
@@ -51,9 +51,9 @@ export function ColorPalette({ material, finish, onPick, onCancel }) {
   )
 }
 
-// The colour a wood + finish comes out as: a swatch (edged in a darker shade of
+// The color a wood + finish comes out as: a swatch (edged in a darker shade of
 // itself), a "Wood · Finish" caption and the hex value. Clicking the swatch opens the
-// palette: via `onOpen` when the caller shows it itself (the Fill / paint window),
+// palette: via `onOpen` when the caller shows it itself (the Fill / Paint window),
 // otherwise as an inline section that calls onPick(wood, finish).
 export default function ColorSwatchLine({ material, finish, className = 'mt-2', onPick, onOpen }) {
   const [open, setOpen] = useState(false)
@@ -63,7 +63,7 @@ export default function ColorSwatchLine({ material, finish, className = 'mt-2', 
   const body = (
     <>
       <div
-        aria-label="Resulting colour"
+        aria-label="Resulting color"
         data-color={color}
         style={{ width: 36, height: 36, borderRadius: 4, background: color, border: `2px solid ${darkenHex(color, 0.15)}`, flexShrink: 0 }}
       />
@@ -79,7 +79,7 @@ export default function ColorSwatchLine({ material, finish, className = 'mt-2', 
       <button
         type="button"
         className="d-flex align-items-center gap-2 btn btn-link p-0 text-decoration-none"
-        aria-label="Choose colour from palette"
+        aria-label="Choose color from palette"
         aria-expanded={onOpen ? undefined : open}
         title="Choose from the palette"
         onClick={() => (onOpen ? onOpen() : setOpen((o) => !o))}

@@ -75,7 +75,7 @@ function computeUnorderedStripRenderData(pattern) {
     const unitDy = Math.sin(strip.orientation);
 
     const notchOf = (jointId) => pattern.joints.find(j => j.id === jointId)?.notchType;
-    const localised = endCuts
+    const localized = endCuts
       .map(c => ({
         angle: c.angle,
         jointId: c.jointId,
@@ -88,8 +88,8 @@ function computeUnorderedStripRenderData(pattern) {
     // stripShape.js): those cuts are pulled out as a pair for whichever end
     // they sit nearer, and every other end cut works as before (first = start
     // end, last = end end).
-    const pairCuts = localised.filter(c => c.notchType === 'asymMiter');
-    const single = localised.filter(c => c.notchType !== 'asymMiter');
+    const pairCuts = localized.filter(c => c.notchType === 'asymMiter');
+    const single = localized.filter(c => c.notchType !== 'asymMiter');
     const asPair = (cs) => cs.map(c => ({ x: c.localX, angle: c.angle }));
     // Either end — or both — may be a pair.
     const startPair = pairCuts.filter(c => c.localX < length / 2);

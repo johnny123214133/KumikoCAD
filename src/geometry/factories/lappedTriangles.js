@@ -1,21 +1,21 @@
 import { definePattern, buildSpokes, renumber, addCrossLaps, inradius } from './_shared.js';
-import { buildMitredTriangle, triangleRadii } from './kurumaKikko.js';
+import { buildMiteredTriangle, triangleRadii } from './kurumaKikko.js';
 import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 import { MIN_STRIP_WIDTH_MM } from '../units.js';
 
 // Two sub-patterns laid over one another with half-laps wherever they cross.
-// Each is a mitred triangle (s0–s2, the pattern's strip width) plus three
+// Each is a mitered triangle (s0–s2, the pattern's strip width) plus three
 // spokes from the cell edge/corner to the centroid (s3–s5, the secondary strip
-// width), meeting at a taper at the centre. Each spoke crosses one side of the
+// width), meeting at a taper at the center. Each spoke crosses one side of the
 // triangle, at the side's midpoint and at 90°, so there are three half-laps.
 //
 //   Komachi-kikko    — Kikyo-asanoha's triangle (sides parallel to the cell
 //                      edges, `inset` from the grid strips) with
-//                      Tsumiishi-kikko's spokes (edge midpoint → centre, butt).
+//                      Tsumiishi-kikko's spokes (edge midpoint → center, butt).
 //   Ryuso-asanoha    — Mitsukude's triangle (corners pointing at the edge
 //                      midpoints, `inset` short of the grid strips there — 0
 //                      is Mitsukude itself) with Asanoha's spokes (corner →
-//                      centre, 30° taper).
+//                      center, 30° taper).
 //
 // Variant A has the triangle over the spokes at every lap; variant B the
 // spokes over the triangle. (At a lap the strip on top is notched from its
@@ -28,7 +28,7 @@ function defineLapped({ id, name, description, kind, triangleOnTop }) {
     paramDefs: [
       komachi ? SECONDARY_STRIP_WIDTH : {
         ...SECONDARY_STRIP_WIDTH,
-        // Mitsukude's hole is fixed by its strip width; the centre taper of the three
+        // Mitsukude's hole is fixed by its strip width; the center taper of the three
         // strips must fit in it with the laps clear of it: w₂ ≤ √3·(clear − 2w).
         max: (ctx) => Math.max(MIN_STRIP_WIDTH_MM, Math.min(
           SECONDARY_STRIP_WIDTH.max(ctx),
@@ -43,7 +43,7 @@ function defineLapped({ id, name, description, kind, triangleOnTop }) {
         default: 7.0,
         step: 0.5,
         min: 0,
-        // The triangle's hole must stay big enough for the centre taper where the
+        // The triangle's hole must stay big enough for the center taper where the
         // three strips meet (it reaches (√3/6)·w₂ along each strip) to clear the laps.
         max: ({ cellWidth, gridStripWidth, patternStripWidth, params }) => Math.max(0, inradius(cellWidth) - gridStripWidth / 2 - patternStripWidth - (Math.sqrt(3) / 6) * params.secondaryStripWidth),
         description: 'Gap between the inner triangle and the grid strips. Larger = smaller triangle.',
@@ -56,7 +56,7 @@ function defineLapped({ id, name, description, kind, triangleOnTop }) {
         step: 0.5,
         min: 0,
         // Mitsukude's triangle is this one with the tips touching the grid strips (inset 0).
-        // Its hole (inradius (clear − inset − 2w)/2) must still take the centre taper: ≥ (√3/6)·w₂.
+        // Its hole (inradius (clear − inset − 2w)/2) must still take the center taper: ≥ (√3/6)·w₂.
         max: ({ cellWidth, gridStripWidth, patternStripWidth, params }) => Math.max(0, inradius(cellWidth) - gridStripWidth / 2 - 2 * patternStripWidth - (Math.sqrt(3) / 3) * params.secondaryStripWidth),
         description: 'Gap between each triangle corner and the grid strip at the edge midpoint. Larger = smaller triangle.',
       },
@@ -68,14 +68,14 @@ function defineLapped({ id, name, description, kind, triangleOnTop }) {
       if (komachi) {
         const clear = cell.r - cell.gridStripWidth / 2;
         const rho = Math.max(clear - params.inset - w / 2, w / 2);
-        tri = buildMitredTriangle(cell, 2 * rho, 180);
+        tri = buildMiteredTriangle(cell, 2 * rho, 180);
         spokes = buildSpokes(cell, {
           outerPoints: [mid(cell.A, cell.B), mid(cell.B, cell.C), mid(cell.C, cell.A)].map((P) => cell.retract(P)),
           boundaryAngle: 90,
           boundaryNotch: 'butt',
         });
       } else {
-        tri = buildMitredTriangle(cell, triangleRadii(cell, params.inset, w).vertexRadius);
+        tri = buildMiteredTriangle(cell, triangleRadii(cell, params.inset, w).vertexRadius);
         spokes = buildSpokes(cell, {
           outerPoints: [cell.inner.A, cell.inner.B, cell.inner.C],
           boundaryAngle: 30,

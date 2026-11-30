@@ -1,4 +1,4 @@
-/* The editor bar (tabs + overlays) and the status bar. Colours come from the theme tokens. */
+/* The editor bar (tabs + overlays) and the status bar. Colors come from the theme tokens. */
 .kumiko-editorbar {
   background-color: var(--kumiko-panel);
   border-bottom: 1px solid var(--kumiko-border);

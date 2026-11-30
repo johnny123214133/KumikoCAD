@@ -100,7 +100,7 @@ export function jigPdf(plan, { paper = 'letter', unit = 'mm', title = 'Kumiko pa
     heading('V-notches: router carriers');
     const S = N.settings;
     line('Strips stand in a carrier in a row with the face to be notched flush with its top. A plunge router with a V-bit, its base on the carrier and its fence bar against a gauge block, travels along the row and cuts a groove through every strip, in passes. Where the notch is wider than the bit, a wedge of the notch\'s own angle wrapped in plain sandpaper is slid along the groove until the flanks are flush.', { size: 8.5, color: MUTED });
-    line(`Assumed: bit centre ${len(S.routerOffset)} from the face of your fence bar (measure yours), passes of at most ${len(S.passDepth)}, sandpaper ${len(S.paperThickness)} thick. Push the strips against the datum wall (the near side wall, at the carrier's fixed end).`, { size: 8.5, color: MUTED });
+    line(`Assumed: bit center ${len(S.routerOffset)} from the face of your fence bar (measure yours), passes of at most ${len(S.passDepth)}, sandpaper ${len(S.paperThickness)} thick. Push the strips against the datum wall (the near side wall, at the carrier's fixed end).`, { size: 8.5, color: MUTED });
     for (const c of N.carriers) {
       need(200);
       heading(`${c.id} · ${len(c.Ylen)} channel · ${len(c.t)} strips · up to ${c.nMax} + ${c.scrap} scrap each end · ${c.Dc} mm deep`);
@@ -118,7 +118,7 @@ export function jigPdf(plan, { paper = 'letter', unit = 'mm', title = 'Kumiko pa
       page.stroke('#2f6b3a').lineWidth(1.2).line(...px(dr.screw[0]), ...px(dr.screw[1]));
       page.text(...px([x0, yMin - 0.1]).map((v, i) => (i ? v + 3 : v)), 'datum wall (y = 0)', { size: 7, color: MUTED });
       y += bh + 14;
-      line(`Plan view${sc < 1 ? ` at ${Math.round(sc * 100)}%` : ' at 1:1'}. Orange: strips (butt against the fixed end at the left). Grey: the jaw; green: the M3 screw through the right-hand wall (its nut drops into the slot from above).`, { size: 8, color: MUTED });
+      line(`Plan view${sc < 1 ? ` at ${Math.round(sc * 100)}%` : ' at 1:1'}. Orange: strips (butt against the fixed end at the left). Gray: the jaw; green: the M3 screw through the right-hand wall (its nut drops into the slot from above).`, { size: 8, color: MUTED });
       line(`Screw: M3×${c.design.screwLength} mm and a nut. Print:`, { size: 9 });
       for (const g of notchPrintGroups(plan).filter((g) => g.group === c.id)) for (const it of g.items) line(`${it.label} ×${it.qty} — ${it.part.note}`, { indent: 10, size: 8.5 });
       for (const w of c.warnings) line(`Warning: ${w}`, { size: 8.5, color: '#b00020' });
@@ -131,7 +131,7 @@ export function jigPdf(plan, { paper = 'letter', unit = 'mm', title = 'Kumiko pa
           need(170); y += drawNotchSection(page, st, c, S.routerOffset, M, y, W - 2 * M, 150, len) + 2;
           line(`Section across the carrier, looking along the router's travel: the strips (orange) stand with their face flush with the carrier's top, the V-bit cuts the groove ${len(st.D)} deep ${len(st.yPos)} from the datum wall, and the router's base rests on the carrier with its fence bar against ${st.gauge ? `gauge ${st.gauge}` : 'the wall'}.${N.setups.length > DIAGRAMS_ALL ? ' The other setups of this carrier look the same with their own numbers.' : ''}`, { size: 8, color: MUTED });
         }
-        line(`${st.count} strips in ${st.runs} run${st.runs === 1 ? '' : 's'} of up to ${c.nMax}${st.filler ? ` (fill the last run's ${st.filler} empty place${st.filler === 1 ? '' : 's'} with scrap strips)` : ''}. Strips stand ${len(st.h)} tall${st.riser ? ` on riser ${st.riser.id} (${len(st.riser.hr)})` : ' on the floor'}, notch face up and flush with the top; bit centre ${len(st.yPos)} from the datum wall.`, { size: 9, indent: 10 });
+        line(`${st.count} strips in ${st.runs} run${st.runs === 1 ? '' : 's'} of up to ${c.nMax}${st.filler ? ` (fill the last run's ${st.filler} empty place${st.filler === 1 ? '' : 's'} with scrap strips)` : ''}. Strips stand ${len(st.h)} tall${st.riser ? ` on riser ${st.riser.id} (${len(st.riser.hr)})` : ' on the floor'}, notch face up and flush with the top; bit center ${len(st.yPos)} from the datum wall.`, { size: 9, indent: 10 });
         line(st.gauge ? `Fence: gauge ${st.gauge} (${len(st.G)} thick) between the fence bar and the ${st.fence === 'datum' ? 'datum-side' : 'far'} wall. ${st.bit}° V-bit, plunge in passes to ${st.passes.map((d) => len(d)).join(', ')}.` : 'Fence: no gauge possible with this router offset.', { size: 9, indent: 10 });
         if (st.wedge) line(`Then wedge ${st.wedge}: slide it along the groove, wing pressed on the carrier, until the sandpaper stops cutting.`, { size: 9, indent: 10 });
         for (const w of st.warnings.filter((w) => !w.startsWith('The wedge core'))) line(`Warning: ${w}`, { size: 8.5, color: '#b00020', indent: 10 });
@@ -179,7 +179,7 @@ export function jigPdf(plan, { paper = 'letter', unit = 'mm', title = 'Kumiko pa
   if (LP?.setups.length) {
     heading('Lap joints: router carriers');
     line('Strips lie flat in a carrier in a row, the face to be cut flush with its top. A straight bit in a plunge router, its base on the carrier and on support boards at both sides and its fence bar against a tilt gauge, travels along the row and cuts the groove through every strip, in shallow passes. A groove that crosses the strip at an angle is cut by the tilt gauge (the router follows the groove) and the stair (it staggers the strips to match): rest each strip\'s end on its step. The far stair (F) stands against the strips\' far ends and is pushed by its own M3 screw through the far wall, so the strips stay put; every strip in a run, scrap and filler too, is cut to the same length.', { size: 8.5, color: MUTED });
-    line(`Assumed: bit centre ${len(LP.settings.routerOffset)} from the face of your fence bar (measure yours). Order for each piece: mid-strip laps, mid-strip V-notches, end V-notches, miters, end laps.`, { size: 8.5, color: MUTED });
+    line(`Assumed: bit center ${len(LP.settings.routerOffset)} from the face of your fence bar (measure yours). Order for each piece: mid-strip laps, mid-strip V-notches, end V-notches, miters, end laps.`, { size: 8.5, color: MUTED });
     for (const c of LP.carriers) {
       need(120);
       heading(`${c.id} · ${len(c.Ylen)} channel · ${len(c.w)} strips · up to ${c.nMax} + ${c.scrap} scrap each end · ${len(c.Dc)} deep`);
@@ -221,7 +221,7 @@ export function jigPdf(plan, { paper = 'letter', unit = 'mm', title = 'Kumiko pa
     for (const { p, f } of feats) {
       need(24);
       const base = `${p.id} ×${p.qty}: `;
-      if (f.kind === 'lap') line(`${base}groove in the ${f.face} face, ${len(f.depth)} deep, from ${len(Math.max(0, f.x0))} to ${len(f.x1)} along${f.walls.length ? `; walls at ${f.walls.map((w) => `${Number(w.phi.toFixed(1))}° (crossing the centreline at ${len(w.x)})`).join(' and ')}` : ''}${f.partial ? '; does not run the full width' : ''}.`, { size: 9, indent: 10 });
+      if (f.kind === 'lap') line(`${base}groove in the ${f.face} face, ${len(f.depth)} deep, from ${len(Math.max(0, f.x0))} to ${len(f.x1)} along${f.walls.length ? `; walls at ${f.walls.map((w) => `${Number(w.phi.toFixed(1))}° (crossing the centerline at ${len(w.x)})`).join(' and ')}` : ''}${f.partial ? '; does not run the full width' : ''}.`, { size: 9, indent: 10 });
       else if (f.kind === 'notch') line(`${base}V-notch in the ${f.side === 'R' ? 'right' : 'left'} side at ${len(f.x)}, ${Number(f.angle.toFixed(1))}° included, opening ${len(f.open)} at the edge, apex ${len(f.reach)} in.`, { size: 9, indent: 10 });
       else if (f.kind === 'vNotchEnd') line(`${base}V-notch end (${f.end === 's' ? 'start' : 'finish'}): ${Number(f.angle.toFixed(1))}° faces, ${len(f.depth)} deep across the ${len(f.open)} width. Make it first; its two corners are what the stop later touches.`, { size: 9, indent: 10 });
       else if (f.kind === 'curved') line(`${base}bent strip: cut straight to its length, bend, then trim the ends to the angles in the parts list.`, { size: 9, indent: 10 });

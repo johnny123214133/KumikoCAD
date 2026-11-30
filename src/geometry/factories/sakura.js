@@ -5,7 +5,7 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '
 // Sakura: two sets of three strips of different widths.
 //
 // THICK strips (width = thickStripWidth): each is parallel to one cell edge,
-// on the far side of the centre from it — the centroid lies between a strip
+// on the far side of the center from it — the centroid lies between a strip
 // and the edge it's parallel to — so each sits near one corner, cutting it
 // off. Ends are mitered against the grid strips' inner faces (like Goma's).
 // Around a grid point the six cells' thick strips close into a hexagon.
@@ -32,7 +32,7 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '
 // thick strip's outer face. 0 puts the thick strip hard against the corner.
 //
 // Limits. Thick width: ≤ a third of the cell like every strip, and wide
-// enough room for spacing ≥ 0. Spacing: the neighbouring thick strips' end
+// enough room for spacing ≥ 0. Spacing: the neighboring thick strips' end
 // faces both land on the same grid strip face and touch when
 //   cornerSpacing = (√3·W − 3·g − 4·w) / 4      (W cell, g grid strip, w thick)
 // — the upper bound, so the thick strips never overlap each other.
@@ -102,7 +102,7 @@ function defineSakura({ id, name, notch, laminated = false, description }) {
     const innerFace = outerFace.map((f) => f - wBar);
 
     // Thin spokes: s0..s2, from the middle of each thick strip's inner face
-    // to the centre (spoke 0 toward corner C, 1 toward A, 2 toward B).
+    // to the center (spoke 0 toward corner C, 1 toward A, 2 toward B).
     // Sakura A: each spoke ends (at its outer end) in a 60° point whose tip sits (√3/2)·w
     // inside the thick strip, at the apex of the notch cut for it.
     // How deep the notch is from the bar's inner face; laminated, never less than going through the inner
@@ -138,14 +138,14 @@ export const buildSakuraB = defineSakura({
   id: 'builtin:sakura-sixth',
   name: 'Sakura B',
   notch: false,
-  description: 'Three thick strips, each parallel to a cell edge and set near the opposite corner, plus three thin spokes from the centre that butt against the middle of each thick strip.',
+  description: 'Three thick strips, each parallel to a cell edge and set near the opposite corner, plus three thin spokes from the center that butt against the middle of each thick strip.',
 });
 
 export const buildSakuraA = defineSakura({
   id: 'builtin:sakura-a-sixth',
   name: 'Sakura A',
   notch: true,
-  description: 'Three thick strips, each parallel to a cell edge and set near the opposite corner, plus three thin spokes from the centre that end in a 60° point fitted into a V-notch in the middle of each thick strip.',
+  description: 'Three thick strips, each parallel to a cell edge and set near the opposite corner, plus three thin spokes from the center that end in a 60° point fitted into a V-notch in the middle of each thick strip.',
 });
 export const buildSakuraBVariant = defineSakura({
   id: 'builtin:sakura-variant-sixth',

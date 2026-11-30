@@ -141,7 +141,7 @@ export function endJoint(id, position, stripId, notchType) {
 // midpoints, 90° butt) differ only in these three arguments. `outerPoints`
 // are the strips' FINAL outer ends — callers whose spokes run to the grid
 // strips pass cell.retract(...)ed points; Sakura's stop at its thick strips
-// instead. Strip i ends at joint j(i+1); all strips meet at the centre joint
+// instead. Strip i ends at joint j(i+1); all strips meet at the center joint
 // j0 (taper).
 export function buildSpokes(cell, { outerPoints, boundaryAngle, boundaryNotch }) {
   const strips = outerPoints.map((start, i) => {
@@ -243,12 +243,12 @@ export function addCrossLaps(topStrips, bottomStrips, firstJointNumber) {
 // edge (cell coordinates, A at y = 0): below the centroid gives Goma's
 // upright small triangle, above it the inverted triangle (corners pointing at
 // the edge midpoints). s1/s2 are s0 rotated 120°/240° about the centroid, and
-// every strip is run out to the grid strips' inner faces with 60°/120° mitres
+// every strip is run out to the grid strips' inner faces with 60°/120° miters
 // — so past each crossing the strips carry on to the border.
 //
 // The three crossings sit at the pairwise centerline intersections. Joint ids:
 // j0 = s0×s1, j1 = s0×s2, j2 = s1×s2 (half-laps), then j(3+2i)/j(4+2i) are
-// strip i's start/end mitres.
+// strip i's start/end miters.
 //
 // `stackOrder` lists the strips top → bottom. A plain total order — each strip
 // is over or under every other, never the cyclic weave — and the cut roles and

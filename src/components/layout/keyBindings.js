@@ -28,13 +28,13 @@ const layer = (n, key, label, workspaces) => ({
 })
 
 export const KEY_BINDINGS = [
-  { id: 'selection', key: 's', keys: 'S', group: 'Tools', label: 'Selection tool', workspaces: BOTH, run: tool('selection') },
+  { id: 'selection', key: 's', keys: 'S', group: 'Tools', label: 'Select tool', workspaces: BOTH, run: tool('selection') },
   { id: 'place-pattern', key: 'p', keys: 'P', group: 'Tools', label: 'Place Pattern tool', workspaces: PANEL, run: tool('place-pattern') },
-  { id: 'multi-select', key: 'm', keys: 'M', group: 'Tools', label: 'Multi-select tool', workspaces: BOTH, run: tool('multi-select') },
-  { id: 'drag-select', key: 'd', keys: 'D', group: 'Tools', label: 'Drag select tool', workspaces: BOTH, run: tool('drag-select') },
+  { id: 'multi-select', key: 'm', keys: 'M', group: 'Tools', label: 'Multi Select tool', workspaces: BOTH, run: tool('multi-select') },
+  { id: 'drag-select', key: 'd', keys: 'D', group: 'Tools', label: 'Drag Select tool', workspaces: BOTH, run: tool('drag-select') },
   { id: 'inspect', key: 'i', keys: 'I', group: 'Tools', label: 'Inspection tool', workspaces: PANEL, run: tool('inspect') },
-  { id: 'fill-paint', key: 'f', keys: 'F', group: 'Tools', label: 'Fill / paint tool', workspaces: BOTH, run: tool('fill-paint') },
-  { id: 'snap-gridpoint', key: 'a', keys: 'A', group: 'Tools', label: 'Snap to gridpoint tool', workspaces: PANEL, run: tool('snap-gridpoint') },
+  { id: 'fill-paint', key: 'f', keys: 'F', group: 'Tools', label: 'Fill / Paint tool', workspaces: BOTH, run: tool('fill-paint') },
+  { id: 'snap-gridpoint', key: 'a', keys: 'A', group: 'Tools', label: 'Snap to Gridpoint tool', workspaces: PANEL, run: tool('snap-gridpoint') },
   {
     id: 'rotate-cw', key: 'r', keys: 'R', group: 'Cells', label: 'Rotate the selected patterns clockwise', workspaces: PANEL,
     run: () => useGridStore.getState().rotateSpaces(useSelectionStore.getState().selectedSpaceIds, -1),
@@ -57,16 +57,16 @@ export const KEY_BINDINGS = [
   },
   { id: 'tile-selection', key: 't', keys: 'T', group: 'Selection', label: 'Tile the selection across the panel: the copies of the selected cells are added to the selection', workspaces: PANEL, run: () => tileSelectionAction() },
   { id: 'tile-patterns', key: 't', shift: true, keys: 'Shift + T', group: 'Cells', label: 'Tile the patterns of the selected cells across the panel (one step; the selection stays)', workspaces: PANEL, run: () => tilePatternsAction() },
-  { id: 'validation', key: 'v', keys: 'V', group: 'Cells', label: 'Turn Highlighter/Validation on or off', workspaces: PANEL, run: () => useAppStore.getState().toggleValidation() },
+  { id: 'validation', key: 'v', keys: 'V', group: 'Cells', label: 'Turn Highlighter / Validation on or off', workspaces: PANEL, run: () => useAppStore.getState().toggleValidation() },
   // Not a key press: handled by the cells' click handler (GridLayer.jsx).
-  { id: 'apply-pattern', keys: 'Ctrl / Cmd + click', group: 'Cells', label: 'Click a cell to apply the current pattern to the selected cells, with any tool but Snap to gridpoint', workspaces: PANEL },
+  { id: 'apply-pattern', keys: 'Ctrl / Cmd + click', group: 'Cells', label: 'Click a cell to apply the current pattern to the selected cells, with any tool but Snap to Gridpoint', workspaces: PANEL },
   { id: 'zoom-fit', key: 'z', keys: 'Z', group: 'View', label: 'Zoom to fit', workspaces: ALL, run: () => cameraApi()?.zoomToFit() },
   // The Parts List's 3D view: slide the camera sideways and raise or lower it (the point it looks at moves with it). Held keys repeat.
   ...[['arrowleft', 'Left arrow', 'Slide the camera left (3D view)', -1, 0], ['arrowright', 'Right arrow', 'Slide the camera right (3D view)', 1, 0], ['arrowup', 'Up arrow', 'Raise the camera (3D view)', 0, 1], ['arrowdown', 'Down arrow', 'Lower the camera (3D view)', 0, -1]]
     .map(([key, keys, label, dx, dy]) => ({ id: `cam-${key}`, key, keys, group: 'View', label, workspaces: ['parts-list'], repeat: true, run: () => cameraApi()?.slide?.(dx, dy) })),
   { id: 'focus-pick', key: 'f', keys: 'F', group: 'View', label: 'Set the 3D focal point: then click the piece to look at that spot (Esc or a click on empty canvas cancels)', workspaces: ['parts-list'], run: () => { const a = useAppStore.getState(); if (a.partsView === '3d') a.setFocusPick(!a.focusPick) } },
   { id: 'view-3d', key: 'x', keys: 'X', group: 'View', label: 'Switch the Parts List between the 2D profiles and the 3D view', workspaces: ['parts-list'], run: () => { const a = useAppStore.getState(); a.setPartsView(a.partsView === '3d' ? '2d' : '3d') } },
-  { id: 'lock', key: 'l', keys: 'L', group: 'View', label: 'Lock or unlock the camera (from Multi-select, switches to the Selection tool first)', workspaces: BOTH, run: () => useAppStore.getState().toggleViewportLock() },
+  { id: 'lock', key: 'l', keys: 'L', group: 'View', label: 'Lock or unlock the camera (from Multi Select, switches to the Select tool first)', workspaces: BOTH, run: () => useAppStore.getState().toggleViewportLock() },
   { id: 'overview', key: 'o', keys: 'O', group: 'View', label: 'Show or hide the overview window', workspaces: ALL, run: () => useAppStore.getState().toggleOverview() },
   { id: 'left-panel', code: 'BracketLeft', keys: '[', group: 'View', label: 'Show or hide the left panel', workspaces: ALL, run: () => { const a = useAppStore.getState(); a.setLeftPanelOpen(!a.leftPanelOpen) } },
   { id: 'right-panel', code: 'BracketRight', keys: ']', group: 'View', label: 'Show or hide the right panel', workspaces: ALL, run: () => { const a = useAppStore.getState(); a.setRightPanelOpen(!a.rightPanelOpen) } },
@@ -77,10 +77,10 @@ export const KEY_BINDINGS = [
   { id: 'project-save', keys: 'Ctrl / Cmd + S', group: 'Project', label: 'Save the project', workspaces: ALL },
   { id: 'project-save-as', keys: 'Ctrl / Cmd + Shift + S', group: 'Project', label: 'Save the project under a new name or in a new place (Save As)', workspaces: ALL },
   // Handled in handleKeyDown too (Ctrl/Cmd), and not while typing in a field, where it selects the text.
-  { id: 'select-all-cells', keys: 'Ctrl / Cmd + A', group: 'Selection', label: 'Select every cell (switches to Multi-select unless Drag select is active)', workspaces: PANEL },
+  { id: 'select-all-cells', keys: 'Ctrl / Cmd + A', group: 'Selection', label: 'Select every cell (switches to Multi Select unless Drag Select is active)', workspaces: PANEL },
   { id: 'invert-cells', keys: 'Ctrl / Cmd + Shift + A', group: 'Selection', label: 'Invert the selection: select the cells that are not selected and deselect the rest', workspaces: PANEL },
   { id: 'invert-strips', keys: 'Ctrl / Cmd + Shift + A', group: 'Selection', label: 'Invert the selection: select the strips that are not selected and deselect the rest', workspaces: ['pattern-editor'] },
-  { id: 'select-all-strips', keys: 'Ctrl / Cmd + A', group: 'Selection', label: 'Select every strip of the pattern (switches to Multi-select unless Drag select is active)', workspaces: ['pattern-editor'] },
+  { id: 'select-all-strips', keys: 'Ctrl / Cmd + A', group: 'Selection', label: 'Select every strip of the pattern (switches to Multi Select unless Drag Select is active)', workspaces: ['pattern-editor'] },
   { id: 'project-open', keys: 'Ctrl / Cmd + O', group: 'Project', label: 'Open a project file', workspaces: ALL },
   { id: 'help', key: 'h', keys: 'H', group: 'View', label: 'Open or close Help', workspaces: ALL, run: () => useAppStore.getState().toggleHelp() },
   layer(1, 'centerlines', 'Centerlines', ['pattern-editor']),
@@ -96,9 +96,9 @@ export const KEY_BINDINGS = [
 ]
 
 // Replaces the selection with `pick(allIds, selectedIds)` in the current editor (strips in the
-// Pattern editor, cells in the Panel editor). The Selection tool holds one item and the tools that
-// clear the selection when chosen can't keep one, so those switch to Multi-select first;
-// Multi-select, Drag select and Highlighter/Validation stay as they are.
+// Pattern editor, cells in the Panel editor). The Select tool holds one item and the tools that
+// clear the selection when chosen can't keep one, so those switch to Multi Select first;
+// Multi Select, Drag Select and Highlighter / Validation stay as they are.
 // Returns whether it acted (false in the Parts List, or with nothing to select).
 function reselect(pick) {
   const app = useAppStore.getState()

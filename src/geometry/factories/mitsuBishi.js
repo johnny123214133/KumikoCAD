@@ -7,7 +7,7 @@ import { MIN_STRIP_WIDTH_MM } from '../units.js';
 //
 // Each diamond is one strip along a corner's bisector, from the corner to the
 // centroid, pointed at both ends (30° half-angle: the 60° tip fits the 60° corner at
-// one end and meets the other two diamonds' tips at the centre). Its width is whatever
+// one end and meets the other two diamonds' tips at the center). Its width is whatever
 // makes the two tapers meet in the middle, with no straight run between them: a
 // rhombus of side W_in/3 — W_in being the inner triangle's side, since the diamond's
 // two sides lie flush along the grid strips — i.e. width = 2·clear/√3, where clear is
@@ -20,7 +20,7 @@ export const buildMitsuBishi = definePattern({
   meta: {
     difficulty: 'beginner',
     tags: ['six-fold', 'traditional'],
-    description: 'Three diamonds, one in each cell corner, their points meeting at the centre of the cell. Each is a single strip pointed at both ends; its size is set by the cell, not by the strip width.',
+    description: 'Three diamonds, one in each cell corner, their points meeting at the center of the cell. Each is a single strip pointed at both ends; its size is set by the cell, not by the strip width.',
     thumbnail: null,
   },
   build: ({ cell }) => {
@@ -49,7 +49,7 @@ export const buildMitsuBishi = definePattern({
 //     bar ends in a 60° point, as the plain diamond does);
 //   side A / side B — the layers run parallel to one of the two cell sides the corner joins (A: the
 //     side toward the next corner, B: the one toward the previous), the bar `clear` wide, both ends
-//     mitred 60° parallel to the other side — a parallelogram, which is the diamond.
+//     mitered 60° parallel to the other side — a parallelogram, which is the diamond.
 const SQRT3 = Math.sqrt(3);
 const T30 = Math.tan(Math.PI / 6);
 export const MITSU_PARTS_NOTE = 'Each diamond is laminated: glue its core between the two thin strips (cut from the grid\'s wood) face to face before cutting, then cut the ends through all three at once. They are listed as separate pieces because their wood and lengths differ.';
@@ -75,8 +75,8 @@ function defineMitsuVariant({ id, name, mode, description }) {
       const corners = [cell.inner.A, cell.inner.B, cell.inner.C];
       const strips = [], joints = [], stripWidths = {}, gridMatched = [], laminations = [];
       let ns = 0, nj = 0;
-      const centre = mode === 'median' ? { id: `j${nj++}`, position: { ...G }, members: [], notchType: 'taper' } : null;
-      if (centre) joints.push(centre);
+      const center = mode === 'median' ? { id: `j${nj++}`, position: { ...G }, members: [], notchType: 'taper' } : null;
+      if (center) joints.push(center);
       const layers = [{ e: -(bar / 2 - sec / 2), width: sec, grid: true }, { e: 0, width: bar - 2 * sec, grid: false }, { e: bar / 2 - sec / 2, width: sec, grid: true }];
 
       corners.forEach((P, i) => {
@@ -94,12 +94,12 @@ function defineMitsuVariant({ id, name, mode, description }) {
             // the diamond's sides through the two tips: ±30° to the axis
             const dirP = { x: Math.cos(Math.PI / 6) * u.x + side * Math.sin(Math.PI / 6) * n.x, y: Math.cos(Math.PI / 6) * u.y + side * Math.sin(Math.PI / 6) * n.y };
             const dirG = { x: -Math.cos(Math.PI / 6) * u.x + side * Math.sin(Math.PI / 6) * n.x, y: -Math.cos(Math.PI / 6) * u.y + side * Math.sin(Math.PI / 6) * n.y };
-            const jS = `j${nj++}`, jE = core ? centre.id : `j${nj++}`;
+            const jS = `j${nj++}`, jE = core ? center.id : `j${nj++}`;
             strips.push(makeStrip(id, a, b, core
               ? [endCut(jS, a, 30), endCut(jE, b, 150)]
               : [endCut(jS, a, localCutAngle(u, dirP)), endCut(jE, b, localCutAngle(u, dirG))]));
             joints.push(endJoint(jS, a, id, core ? 'taper' : 'miter'));
-            if (core) centre.members.push({ stripId: id, role: 'end' }); else joints.push(endJoint(jE, b, id, 'miter'));
+            if (core) center.members.push({ stripId: id, role: 'end' }); else joints.push(endJoint(jE, b, id, 'miter'));
             stripWidths[id] = layer.width; if (layer.grid) gridMatched.push(id);
             ids.push(id);
           });
@@ -140,11 +140,11 @@ export const buildMitsuBishiVariantA = defineMitsuVariant({
   id: 'builtin:mitsu-bishi-variant-a-sixth',
   name: 'Mitsu-bishi (Laminated A)',
   mode: 'sideA',
-  description: 'Mitsu-bishi with each diamond laminated, its layers parallel to the cell side toward the next corner and mitred at both ends. The outer strips are in the grid\'s wood.',
+  description: 'Mitsu-bishi with each diamond laminated, its layers parallel to the cell side toward the next corner and mitered at both ends. The outer strips are in the grid\'s wood.',
 });
 export const buildMitsuBishiVariantB = defineMitsuVariant({
   id: 'builtin:mitsu-bishi-variant-b-sixth',
   name: 'Mitsu-bishi (Laminated B)',
   mode: 'sideB',
-  description: 'Mitsu-bishi with each diamond laminated, its layers parallel to the cell side toward the previous corner and mitred at both ends. The outer strips are in the grid\'s wood.',
+  description: 'Mitsu-bishi with each diamond laminated, its layers parallel to the cell side toward the previous corner and mitered at both ends. The outer strips are in the grid\'s wood.',
 });

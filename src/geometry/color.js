@@ -3,7 +3,7 @@
 // material (strip colors will vary once real wood/finish color mappings
 // exist — see the request that prompted this: "we'll revisit it when we
 // add the color mappings for all the wood and finish types").
-// WCAG relative luminance (0..1) and contrast ratio (1..21) of hex colours.
+// WCAG relative luminance (0..1) and contrast ratio (1..21) of hex colors.
 export function luminance(hex) {
   const h = hex.replace('#', '');
   const f = (i) => { const c = parseInt(h.substring(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -24,7 +24,7 @@ export function darkenHex(hex, amount = 0.35) {
   return `#${toHex(r * (1 - amount))}${toHex(g * (1 - amount))}${toHex(b * (1 - amount))}`;
 }
 
-// The colour moved `amount` of the way toward white: a lighter tone of the same wood.
+// The color moved `amount` of the way toward white: a lighter tone of the same wood.
 export function lightenHex(hex, amount = 0.5) {
   const h = hex.replace('#', '');
   const channel = (i) => parseInt(h.substring(i, i + 2), 16);

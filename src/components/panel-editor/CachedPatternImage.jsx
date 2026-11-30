@@ -17,7 +17,7 @@ export default function CachedPatternImage({ pattern, cellWidth, gridStripWidth,
   // image cache's current one). It reads the pattern's own patternParams — the `patternParams` prop is the
   // same object (GridLayer passes pattern.patternParams) and stays in the deps
   // purely so a change to it re-runs the lookup.
-  const themeId = useTheme().id // the selected variant carries the theme's border colour
+  const themeId = useTheme().id // the selected variant carries the theme's border color
   const { canvas, worldX, worldY, worldSize } = useMemo(
     () => getPanelCellImage(pattern, { cellWidth, gridStripWidth, patternStripWidth, selected, sizePx }),
     // eslint-disable-next-line react-hooks/exhaustive-deps

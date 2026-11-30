@@ -930,7 +930,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "A small mitred triangle in the middle of the cell, its corners pointing at the edge midpoints; six secondary strips run from the cell corners and stop against the triangle's sides, their outer edges meeting its outer corners.",
+    "description": "A small mitered triangle in the middle of the cell, its corners pointing at the edge midpoints; six secondary strips run from the cell corners and stop against the triangle's sides, their outer edges meeting its outer corners.",
     "thumbnail": null
   }
 }

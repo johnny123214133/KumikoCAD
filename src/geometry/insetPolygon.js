@@ -1,5 +1,5 @@
 // A convex polygon moved inward by `d` along every edge (flat [x, y, x, y, ...]
-// in and out). Each edge's line is shifted toward the inside and neighbouring
+// in and out). Each edge's line is shifted toward the inside and neighboring
 // lines are intersected, so corners stay sharp (miter). Used for a cell's inner
 // border: the cell's outline pulled in by half a grid strip, i.e. the face where
 // the grid strip meets the cell. Returns the input unchanged if `d` is 0 or the

@@ -665,7 +665,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "Three thick strips cut off the corners, each with a V-notch in its inner face, and an inner triangle of three mitred strips whose corners point at the cell's corners, each resting in a notch.",
+    "description": "Three thick strips cut off the corners, each with a V-notch in its inner face, and an inner triangle of three mitered strips whose corners point at the cell's corners, each resting in a notch.",
     "thumbnail": null
   }
 }

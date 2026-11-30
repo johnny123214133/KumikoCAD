@@ -1,9 +1,9 @@
 import { definePattern } from './_shared.js';
 import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminatedBars.js';
-import { buildMitredTriangle } from './kurumaKikko.js';
+import { buildMiteredTriangle } from './kurumaKikko.js';
 import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '../units.js';
 
-// Kaza-guruma: Sakura A with its three thin spokes replaced by an inner triangle of three mitred
+// Kaza-guruma: Sakura A with its three thin spokes replaced by an inner triangle of three mitered
 // strips (as in Kikyo-asanoha) whose corners point at the cell's corners. Each corner keeps its thick
 // strip — cutting off the corner, `cornerSpacing` from the corner's inner apex — and the triangle's
 // 60° point rests in a 60° V-notch cut into the thick strip's inner face. The triangle is sized so
@@ -22,7 +22,7 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '
 // far face.
 //
 // Limits: as Sakura's, for the whole width of the bar — the bar must clear the notch, and the
-// neighbouring bars' ends must not touch on the grid strip:
+// neighboring bars' ends must not touch on the grid strip:
 //   cornerSpacing ≤ (√3·W − 3·g − 4·barWidth) / 4.
 const SQRT3 = Math.sqrt(3);
 
@@ -73,7 +73,7 @@ function defineKaza({ id, name, laminated, description }) {
         kind: 'length',
         step: 0.5,
         default: 5.0,
-        // the ends of the range, moved in to the nearest half millimetre
+        // the ends of the range, moved in to the nearest half millimeter
         min: (ctx) => Math.ceil(insetFor(ctx, tRange(ctx).hi) * 2 - 1e-9) / 2,
         max: (ctx) => Math.max(Math.ceil(insetFor(ctx, tRange(ctx).hi) * 2 - 1e-9) / 2, Math.floor(insetFor(ctx, tRange(ctx).lo) * 2 + 1e-9) / 2),
         description: 'Gap between the inner triangle and the grid strips. Larger = a smaller triangle and shallower notches.',
@@ -86,7 +86,7 @@ function defineKaza({ id, name, laminated, description }) {
       const clear = cell.r - cell.gridStripWidth / 2;
       const tip = 2 * (clear - params.inset);   // the triangle's tips = the notches' apexes
       const rho = Math.max((tip - w) / 2, w / 2);
-      const tri = buildMitredTriangle(cell, 2 * rho, 180);
+      const tri = buildMiteredTriangle(cell, 2 * rho, 180);
       const bars = buildBars(cell, { outerFace, wc, sec, notch: { apexDist: tip, halfAngle: 30 }, ids: { s: 3, j: 3 } });
       return {
         strips: [...tri.strips, ...bars.strips],
@@ -103,7 +103,7 @@ export const buildKazaGurumaA = defineKaza({
   id: 'builtin:kaza-guruma-a-sixth',
   name: 'Kaza-guruma',
   laminated: false,
-  description: 'Three thick strips cut off the corners, each with a V-notch in its inner face, and an inner triangle of three mitred strips whose corners point at the cell\'s corners, each resting in a notch.',
+  description: 'Three thick strips cut off the corners, each with a V-notch in its inner face, and an inner triangle of three mitered strips whose corners point at the cell\'s corners, each resting in a notch.',
 });
 
 export const buildKazaGurumaB = defineKaza({

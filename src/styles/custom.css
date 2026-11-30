@@ -4,13 +4,13 @@ html, body, #root {
   overflow: hidden;
 }
 
-/* --- Colour themes ------------------------------------------------------ */
+/* --- Color themes ------------------------------------------------------ */
 /* The values below are only the first-paint defaults (the Washi theme). The real ones
    are written onto <html> by theme/applyTheme.js whenever the theme changes — see
    theme/themes.js for the tokens and what each is for. Everything here reads them, so
    a new theme needs no CSS. Bootstrap's own variables are set there too; the rules
    below also restyle its components directly, because older Bootstrap 5 releases hard-code
-   their colours instead of reading variables. */
+   their colors instead of reading variables. */
 :root {
   --kumiko-bg: #EFEBE2;
   --kumiko-panel: #FAF8F3;
@@ -78,7 +78,7 @@ hr { color: var(--kumiko-border); border-color: var(--kumiko-border); opacity: 1
   color: var(--kumiko-panel);
 }
 
-/* The other Bootstrap button colours that appear in the app (Save as New Pattern is
+/* The other Bootstrap button colors that appear in the app (Save as New Pattern is
    .btn-primary, Save changes .btn-outline-primary) follow the accent as well. */
 .btn-primary, .btn-primary:focus, .btn-primary:active {
   background-color: var(--kumiko-accent);

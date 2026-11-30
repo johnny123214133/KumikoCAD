@@ -240,7 +240,7 @@ export default function PieceView3D() {
 
     if (layers.showScale) {
       const off = Math.max(size * 0.06, 4), tick = off * 0.35
-      const colour = new THREE.Color(canvas.scale ?? '#888888')
+      const color = new THREE.Color(canvas.scale ?? '#888888')
       const segs = []
       const dim = (a, b, ta, tb, value) => { // a line from a to b, a tick at each end (along ta / tb), and its number
         segs.push(a, b, a, a.clone().add(ta), b, b.clone().add(tb))
@@ -255,7 +255,7 @@ export default function PieceView3D() {
       dim(P(x1 + off, y0, 0), P(x1 + off, y1, 0), P(-tick, 0, 0), P(-tick, 0, 0), y1 - y0)
       dim(P(x0 - off, y0, 0), P(x0 - off, y0, t), P(tick, 0, 0), P(tick, 0, 0), t)
       const g = new THREE.BufferGeometry().setFromPoints(segs)
-      ov.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: colour, depthTest: false })))
+      ov.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: color, depthTest: false })))
     }
     return () => { s.scene.remove(ov); ov.traverse((o) => { o.geometry?.dispose?.() }); for (const l of s.labels) l.el.remove(); s.labels = []; s.hits = [] }
   }, [piece, dots, layers.jointDots, layers.showScale, unit, canvas, bg])

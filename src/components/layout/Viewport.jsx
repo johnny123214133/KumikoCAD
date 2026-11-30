@@ -288,7 +288,7 @@ export default function Viewport() {
     return () => setViewportApi(null)
   }, [zoomToFit, panTo, zoomBy, setViewportApi])
 
-  // Multi-select's click-and-drag rectangle selection. One corner anchors
+  // Multi Select's click-and-drag rectangle selection. One corner anchors
   // at mousedown, the opposite corner follows the cursor, and releasing
   // REPLACES the current selection with whatever overlaps the rectangle
   // (touch-select — see geometry/rectSelect.js for where a future contain-
@@ -331,8 +331,8 @@ export default function Viewport() {
     if (!pointer) return
     const inPanel = workspace === 'panel-editor'
     const select = useSelectionStore.getState
-    // Drag select selects cells (strips in the pattern editor). A plain stroke
-    // replaces the old selection (as Multi-select's rectangle does) — so pressing
+    // Drag Select selects cells (strips in the pattern editor). A plain stroke
+    // replaces the old selection (as Multi Select's rectangle does) — so pressing
     // on empty canvas, where it reaches nothing, clears it; with shift held the
     // stroke appends to the selection instead.
     if (tool === 'drag-select' && !e.evt?.shiftKey) select().clearSelection()
@@ -341,7 +341,7 @@ export default function Viewport() {
       // Place Pattern: the active pattern goes into the cells.
       ? (ids) => useGridStore.getState().setSpacesPattern(ids, usePatternStore.getState().activePatternId)
       : tool === 'fill-paint'
-        // Fill / paint: the brush's wood and finish go onto the cells (or strips).
+        // Fill / Paint: the brush's wood and finish go onto the cells (or strips).
         ? (ids) => {
             if (inPanel) return paintCells(ids)
             const { paintMaterial, paintFinish } = useGridStore.getState()
@@ -364,9 +364,9 @@ export default function Viewport() {
     stroke.start(toKonvaLocal(stage, pointer))
   }
 
-  // Selection and Multi-select: a plain click on empty canvas — outside the
+  // Select and Multi Select: a plain click on empty canvas — outside the
   // panel / the pattern — clears the selection. The press is remembered here and
-  // judged on release, so a drag (a pan, or Multi-select's rectangle) isn't a click.
+  // judged on release, so a drag (a pan, or Multi Select's rectangle) isn't a click.
   const pressRef = useRef(null) // { screenX, screenY, outside } | null
   const isOutsideWork = (world) => {
     if (workspace === 'panel-editor') {
@@ -382,8 +382,8 @@ export default function Viewport() {
     // Ctrl / Cmd + click on the panel applies the current pattern to the selection (GridLayer):
     // it isn't the start of a stroke, a drag rectangle or a click on empty canvas.
     if (workspace === 'panel-editor' && (e.evt?.ctrlKey || e.evt?.metaKey)) return
-    // Fill / paint: a click that is not on a cell or strip (where the bucket cursor is not showing)
-    // hands the canvas back to the Selection tool instead of painting nothing.
+    // Fill / Paint: a click that is not on a cell or strip (where the bucket cursor is not showing)
+    // hands the canvas back to the Select tool instead of painting nothing.
     if (activeTool === 'fill-paint' && viewportLocked) {
       const stage = e.target.getStage()
       const over = e.target !== stage && e.target.listening?.() !== false
@@ -404,9 +404,9 @@ export default function Viewport() {
     setDragRectState({ x1: world.x, y1: world.y, x2: world.x, y2: world.y })
   }
 
-  // Fill / paint: over a cell or strip the cursor is a pouring paint bucket in the
-  // brush's colour. Over empty canvas it is the normal arrow.
-  // Leaving Fill / paint, or the canvas, puts the cursor back.
+  // Fill / Paint: over a cell or strip the cursor is a pouring paint bucket in the
+  // brush's color. Over empty canvas it is the normal arrow.
+  // Leaving Fill / Paint, or the canvas, puts the cursor back.
   useEffect(() => {
     if (activeTool === 'fill-paint' && viewportLocked) return undefined
     const c = stageRef.current?.container?.()

@@ -17,7 +17,7 @@ import { designCarrier, designWedge, CARRIER, GAUGE_LEN } from './notchJig.js';
 
 export const BITS = [60, 90, 120];
 export const NOTCH_DEFAULTS = {
-  routerOffset: 50, // mm from the bit's centre to the face of the router's fence bar (measure yours)
+  routerOffset: 50, // mm from the bit's center to the face of the router's fence bar (measure yours)
   passDepth: 2, // deepest cut of one pass
   paperThickness: 0.25, // sandpaper
   rowMax: 10, // strips in a row

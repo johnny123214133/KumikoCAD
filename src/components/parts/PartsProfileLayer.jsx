@@ -154,7 +154,7 @@ export default function PartsProfileLayer() {
 
       {activeLayers.showScale && <ScaleOverlay axes={scaleAxes} />}
 
-      {activeLayers.jointDots && dots.flatMap((d) => Object.entries(layout.centreY).map(([name, y], i) => (
+      {activeLayers.jointDots && dots.flatMap((d) => Object.entries(layout.centerY).map(([name, y], i) => (
         <Circle
           key={`${d.x}-${i}`}
           x={name === 'sideLeft' ? layout.x0 * 2 + layout.length - d.x : d.x}

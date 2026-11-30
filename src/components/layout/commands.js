@@ -71,7 +71,7 @@ export function buildCommands(workspace) {
       for (const [id, title, dx, dy, kw] of [['left', 'Slide the camera left', -1, 0, 'truck move'], ['right', 'Slide the camera right', 1, 0, 'truck move'], ['up', 'Raise the camera', 0, 1, 'elevate pedestal move'], ['down', 'Lower the camera', 0, -1, 'elevate pedestal move']]) {
         add({ id: `cam-${id}`, title: `${title} (3D view)`, section: 'View', keys: keyFor(`cam-arrow${id}`), keywords: `${kw} camera`, run: () => { if (app().partsView !== '3d') app().setPartsView('3d'); setTimeout(() => cameraApi()?.slide?.(dx, dy), 0) } })
       }
-      add({ id: 'focus-pick', title: 'Set the focal point (3D view)', section: 'View', keys: keyFor('focus-pick'), keywords: 'pivot orbit centre center look at target', run: () => { if (app().partsView !== '3d') app().setPartsView('3d'); app().setFocusPick(true) } })
+      add({ id: 'focus-pick', title: 'Set the focal point (3D view)', section: 'View', keys: keyFor('focus-pick'), keywords: 'pivot orbit center center look at target', run: () => { if (app().partsView !== '3d') app().setPartsView('3d'); app().setFocusPick(true) } })
       add({ id: 'light-reset', title: 'Reset the 3D light (to the upper left of the camera)', section: 'View', keywords: 'lighting sun shadow', run: () => app().setLightPos({ x: -0.45, y: 0.6 }) })
       add({ id: 'light-head', title: 'Put the 3D light at the camera (a headlight)', section: 'View', keywords: 'lighting flat even', run: () => app().setLightPos({ x: 0, y: 0 }) })
     }
@@ -82,7 +82,7 @@ export function buildCommands(workspace) {
   add({ id: 'right-panel', title: 'Show or hide the right panel', section: 'View', keys: ']', keywords: 'sidebar inspector properties', run: () => app().setRightPanelOpen(!app().rightPanelOpen) })
   add({ id: 'chrome', title: 'Hide or show all panels and the overview', section: 'View', keys: '\\', keywords: 'clean canvas', run: () => app().toggleAllChrome() })
   add({ id: 'help', title: 'Open or close Help', section: 'View', keys: keyFor('help'), keywords: 'shortcuts how to', run: () => app().toggleHelp() })
-  add({ id: 'unit-mm', title: 'Show lengths in millimetres', section: 'View', keywords: 'metric units mm', run: () => setUnit('mm') })
+  add({ id: 'unit-mm', title: 'Show lengths in millimeters', section: 'View', keywords: 'metric units mm', run: () => setUnit('mm') })
   add({ id: 'unit-in', title: 'Show lengths in inches', section: 'View', keywords: 'imperial units in', run: () => setUnit('in') })
 
   for (const o of overlaysFor(workspace)) {
@@ -90,7 +90,7 @@ export function buildCommands(workspace) {
   }
 
   for (const t of THEMES) {
-    add({ id: `theme-${t.id}`, title: `Theme: ${t.name}`, section: 'Themes', keywords: `colour color ${t.mode} ${t.blurb ?? ''}`, run: () => useThemeStore.getState().setTheme(t.id) })
+    add({ id: `theme-${t.id}`, title: `Theme: ${t.name}`, section: 'Themes', keywords: `color color ${t.mode} ${t.blurb ?? ''}`, run: () => useThemeStore.getState().setTheme(t.id) })
   }
   return list
 }

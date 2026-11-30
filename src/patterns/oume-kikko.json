@@ -510,7 +510,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "Six identical strips forming a regular hexagon, mitred at the corners, with every other side flush against a grid strip.",
+    "description": "Six identical strips forming a regular hexagon, mitered at the corners, with every other side flush against a grid strip.",
     "thumbnail": null
   }
 }

@@ -299,7 +299,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "Three diamonds, one in each cell corner, their points meeting at the centre of the cell. Each is a single strip pointed at both ends; its size is set by the cell, not by the strip width.",
+    "description": "Three diamonds, one in each cell corner, their points meeting at the center of the cell. Each is a single strip pointed at both ends; its size is set by the cell, not by the strip width.",
     "thumbnail": null
   }
 }

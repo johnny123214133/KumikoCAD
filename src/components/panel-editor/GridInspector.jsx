@@ -113,7 +113,7 @@ export default function GridInspector() {
         />
 
         <div className="mb-3">
-          <FieldLabel label="Border corners" tip="How the border strips meet at the panel's corners: mitred at 45°, or half-lapped with the strips parallel to the cell's base edge on top. A corner that lands on a grid vertex also joins the grid strip running into it." />
+          <FieldLabel label="Border corners" tip="How the border strips meet at the panel's corners: mitered at 45°, or half-lapped with the strips parallel to the cell's base edge on top. A corner that lands on a grid vertex also joins the grid strip running into it." />
           <div className="btn-group btn-group-sm w-100" role="group">
             <button type="button" className={`btn ${borderCorner === 'miter' ? 'btn-dark' : 'btn-outline-secondary'}`}
               onClick={() => setBorderCorner('miter')}>Mitered</button>

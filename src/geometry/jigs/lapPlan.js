@@ -2,7 +2,7 @@
 //
 // THE METHOD. Strips lie flat in a carrier (the notch carrier's family: jaw screw, scrap strips at both ends of the row) in a
 // row, their cut face up and flush with the carrier's top. A straight bit in a plunge router, its fence bar against a gauge,
-// travels along the row and cuts the groove through all of them at once, in passes of at most a few tenths of a millimetre
+// travels along the row and cuts the groove through all of them at once, in passes of at most a few tenths of a millimeter
 // deep. A groove that crosses the strip at an angle is cut by tilting the router's line of travel to the groove and
 // staggering the strips along it (the stair), so every strip is the same distance from the groove.
 //
@@ -20,7 +20,7 @@ import { designCarrier, CARRIER } from './notchJig.js';
 import { FAR_BACK } from './lapJig.js';
 
 export const LAP_DEFAULTS = {
-  routerOffset: 80, // bit centre to the fence bar's face: bigger than the notches' because the channel is as long as a strip. MEASURE yours
+  routerOffset: 80, // bit center to the fence bar's face: bigger than the notches' because the channel is as long as a strip. MEASURE yours
   rowMax: 12,
   ylenMax: 174, // (the far stair's back adds FAR_BACK to the channel)
   minGauge: 1.5,
@@ -152,13 +152,13 @@ export function planLaps(plan, opts = {}) {
       const loA = g.nu[0] - ovLo, hiA = g.nu[1] + ovHi, cover = g.nu[1] - g.nu[0];
       const B = Math.max(S.minBit, Math.floor((hiA - loA) * 2 + 0.1) / 2);
       const nOff = Math.max(1, Math.ceil((cover - 0.05) / B - 1e-6)); // (a few hundredths of a mm of rounding noise is not a second pass)
-      let centres;
-      if (nOff === 1 && hiA - loA < B - 1e-9) centres = [g.openHi ? g.nu[0] + B / 2 : g.nu[1] - B / 2]; // a sliver clipped by the strip's end: the bit overhangs the open side, in air
-      else if (nOff === 1) { const mid = (g.nu[0] + g.nu[1]) / 2; centres = [Math.min(Math.max(mid, loA + B / 2), hiA - B / 2)]; }
-      else centres = Array.from({ length: nOff }, (_, i) => loA + B / 2 + (hiA - loA - B) * i / (nOff - 1));
-      // distance from the datum to each pass's line, along the strip's axis, where the line crosses the strip's centreline
+      let centers;
+      if (nOff === 1 && hiA - loA < B - 1e-9) centers = [g.openHi ? g.nu[0] + B / 2 : g.nu[1] - B / 2]; // a sliver clipped by the strip's end: the bit overhangs the open side, in air
+      else if (nOff === 1) { const mid = (g.nu[0] + g.nu[1]) / 2; centers = [Math.min(Math.max(mid, loA + B / 2), hiA - B / 2)]; }
+      else centers = Array.from({ length: nOff }, (_, i) => loA + B / 2 + (hiA - loA - B) * i / (nOff - 1));
+      // distance from the datum to each pass's line, along the strip's axis, where the line crosses the strip's centerline
       const aOf = (nu) => sx * (nu * g.k - xdat);
-      const a = centres.map((nu) => round(aOf(nu), 3));
+      const a = centers.map((nu) => round(aOf(nu), 3));
       Object.assign(op, { sx, sy, xdat, k: g.k, m, B, b: round(b, 3), a, nOff, datum, depthPass: depthPerPass(B), dPasses: null, g });
       const n = Math.max(1, Math.ceil(op.depth / op.depthPass - 1e-9));
       op.dPasses = Array.from({ length: n }, (_, p) => round(op.depth * (p + 1) / n, 2));

@@ -1,7 +1,7 @@
 import { definePattern, makeStrip, endCut, endJoint, localCutAngle } from './_shared.js';
 
 // Oume-kikko: six identical strips forming a regular hexagon around the
-// centroid, mitred at the corners. Alternate sides lie flush against the grid
+// centroid, mitered at the corners. Alternate sides lie flush against the grid
 // strips (their outer faces on the grid strips' inner faces); the sides between
 // them face the cell corners. A regular hexagon whose apothem equals the cell's
 // clear inradius is exactly the cell with its corners truncated by a third, so
@@ -15,7 +15,7 @@ export const buildOumeKikko = definePattern({
   meta: {
     difficulty: 'intermediate',
     tags: ['six-fold', 'traditional'],
-    description: 'Six identical strips forming a regular hexagon, mitred at the corners, with every other side flush against a grid strip.',
+    description: 'Six identical strips forming a regular hexagon, mitered at the corners, with every other side flush against a grid strip.',
     thumbnail: null,
   },
   build: ({ cell, patternStripWidth: w }) => {

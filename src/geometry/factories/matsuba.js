@@ -6,18 +6,18 @@ import { definePattern, makeStrip, endCut, endJoint, lineIntersect, normalize, l
 // toward the first.
 //
 // Where the leaning strips aim: each centerline runs from its point on AB
-// through the corner where the centre strip meets the grid strip on that
-// side — the centre strip's tapered corner, on its side face where it
+// through the corner where the center strip meets the grid strip on that
+// side — the center strip's tapered corner, on its side face where it
 // touches the grid strip's inner face. That corner sits (stripWidth/2) off the
 // altitude, so the lean depends on the strip width (a wider strip leans less)
 // and on the grid strip width, not on a fixed angle.
 //
 // Ends:
 //   * at AB: every strip is cut flush with the grid strip's inner face — a
-//     90° butt for the centre strip, an oblique miter for the leaning ones.
-//   * at the top: the centre strip tapers to the apex where the two grid
+//     90° butt for the center strip, an oblique miter for the leaning ones.
+//   * at the top: the center strip tapers to the apex where the two grid
 //     strips' inner faces meet (30° each side). Each leaning strip stops
-//     against TWO faces at once — the centre strip's side face and the grid
+//     against TWO faces at once — the center strip's side face and the grid
 //     strip's inner face — so its end is two straight cuts meeting in a point,
 //     one flush with each face. The cuts aren't mirror images of each other
 //     (one runs along the vertical face, the other along the 30° grid face), so
@@ -25,7 +25,7 @@ import { definePattern, makeStrip, endCut, endJoint, lineIntersect, normalize, l
 //     point is the corner the centerline is aimed at, so it sits on the
 //     strip's own centerline and nothing is left open in that corner.
 //
-// Fit: the leaning strips clear the centre strip at AB only while the strip is
+// Fit: the leaning strips clear the center strip at AB only while the strip is
 // narrow enough (about stripWidth < 0.245 × cellWidth); wider than that
 // they'd overlap it.
 export const buildMatsuba = definePattern({
@@ -63,8 +63,8 @@ export const buildMatsuba = definePattern({
     [0.25, 0.75].forEach((frac, k) => {
       const id = `s${1 + k}`;
       const baseNominal = { x: A.x + W * frac, y: A.y };
-      const side = Math.sign(baseNominal.x - midX); // -1 left of the centre strip, +1 right
-      // The corner where the centre strip's side face meets the grid strip's
+      const side = Math.sign(baseNominal.x - midX); // -1 left of the center strip, +1 right
+      // The corner where the center strip's side face meets the grid strip's
       // inner face (this strip's side): the point the centerline passes through.
       const gridFace = side < 0 ? [cell.inner.A, cell.inner.C] : [cell.inner.B, cell.inner.C];
       const gridDir = { x: gridFace[1].x - gridFace[0].x, y: gridFace[1].y - gridFace[0].y };
@@ -73,7 +73,7 @@ export const buildMatsuba = definePattern({
       // Where this centerline meets the AB face.
       const start = lineIntersect(baseNominal, d, { x: 0, y: yBase }, horizontal);
 
-      // Two cuts at the top end, both through `top`: one along the centre
+      // Two cuts at the top end, both through `top`: one along the center
       // strip's side face (vertical), one along the grid strip's inner face.
       const jBase = `j${2 + 2 * k}`, jTop = `j${3 + 2 * k}`;
       strips.push(makeStrip(id, start, top, [

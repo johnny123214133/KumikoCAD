@@ -36,7 +36,7 @@ export const buildSeiunKikko = definePattern({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'Goma with a tapered strip running from each cell corner toward the centre, its point resting in the corner formed by Goma\'s two strips there.',
+    description: 'Goma with a tapered strip running from each cell corner toward the center, its point resting in the corner formed by Goma\'s two strips there.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {
@@ -47,7 +47,7 @@ export const buildSeiunKikko = definePattern({
     const strips = base.strips.map((s) => ({ ...s })), joints = base.joints.map((j) => ({ ...j }));
     const { G } = cell;
     [cell.inner.A, cell.inner.B, cell.inner.C].forEach((P, i) => {
-      const v = normalize({ x: G.x - P.x, y: G.y - P.y }); // corner → centre
+      const v = normalize({ x: G.x - P.x, y: G.y - P.y }); // corner → center
       const tip = { x: P.x + 2 * params.inset * v.x, y: P.y + 2 * params.inset * v.y };
       const id = `s${3 + i}`, jP = `j${9 + 2 * i}`, jT = `j${10 + 2 * i}`;
       strips.push(makeStrip(id, P, tip, [endCut(jP, P, 30), endCut(jT, tip, 150)]));

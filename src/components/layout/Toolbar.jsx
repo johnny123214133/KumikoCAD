@@ -65,9 +65,9 @@ export default function Toolbar() {
         <ProjectName />
         <FileMenu />
 
-        {hasTools && <div className="vr d-none d-sm-block" style={{ height: '1.5rem' }} />}
+        {hasTools && <div className="vr d-none d-sm-block align-self-center" style={{ height: '1.5rem' }} />}
 
-        {/* Tools, the Highlighter/Validation switch and the rotate actions, as one group. */}
+        {/* Tools, the Highlighter / Validation switch and the rotate actions, as one group. */}
         {hasTools && (
           <div className="btn-group btn-group-sm" role="group" aria-label="Tools">
             {/* Only the tools that work in this editor are shown. */}
@@ -87,7 +87,7 @@ export default function Toolbar() {
                 </button>
               )
             })}
-            {/* Validation is a switch, not a tool in the list above. Clicking it makes it the
+            {/* Highlighter / Validation is a switch, not a tool in the list above. Clicking it makes it the
                 only active tool until a cell is clicked (that pins the highlight and hands the
                 previous tool back); the highlight then stays while it is lit, whatever tool is
                 used, until it is clicked again. It never changes the selection. */}
@@ -96,11 +96,11 @@ export default function Toolbar() {
                 type="button"
                 className={`btn ${validationOn ? 'btn-dark' : 'btn-outline-secondary'}`}
                 title={!validationOn
-                  ? 'Highlighter/Validation (V) — highlight the cells that match the one under the cursor'
+                  ? 'Highlighter / Validation (V) — highlight the cells that match the one under the cursor'
                   : validationPinned
-                    ? 'Highlighter/Validation on — matching cells stay highlighted. Click to turn off.'
-                    : 'Highlighter/Validation — hover a cell to see its matches, click a cell to keep them highlighted. Click to cancel.'}
-                aria-label="Highlighter/Validation"
+                    ? 'Highlighter / Validation on — matching cells stay highlighted. Click to turn off.'
+                    : 'Highlighter / Validation — hover a cell to see its matches, click a cell to keep them highlighted. Click to cancel.'}
+                aria-label="Highlighter / Validation"
                 aria-pressed={validationOn}
                 onClick={toggleValidation}
               >
@@ -137,7 +137,7 @@ export default function Toolbar() {
               {canvas && <button
                 type="button"
                 className={`btn ${viewportLocked ? 'btn-dark' : 'btn-outline-secondary'}`}
-                title={activeTool === 'multi-select' ? 'Viewport locked while Multi-select is active' : (viewportLocked ? 'Viewport locked — click to unlock (L)' : 'Viewport unlocked — click to lock (L)')}
+                title={activeTool === 'multi-select' ? 'Viewport locked while Multi Select is active' : (viewportLocked ? 'Viewport locked — click to unlock (L)' : 'Viewport unlocked — click to lock (L)')}
                 aria-label="Toggle viewport lock"
                 aria-pressed={viewportLocked}
                 disabled={activeTool === 'multi-select'}
@@ -158,7 +158,7 @@ export default function Toolbar() {
             </div>
           )}
 
-          <div className="vr d-none d-sm-block" style={{ height: '1.5rem' }} />
+          <div className="vr d-none d-sm-block align-self-center" style={{ height: '1.5rem' }} />
 
           <button
             type="button"
@@ -169,7 +169,7 @@ export default function Toolbar() {
           >
             <SearchIcon />
           </button>
-          {/* Colour theme: opens the list of themes; the choice applies at once. */}
+          {/* Color theme: opens the list of themes; the choice applies at once. */}
           <ThemePicker />
           {/* Help replaces the right panel's content with the tool guide until it is
               toggled off (or the guide's Close button is used). */}
@@ -184,7 +184,7 @@ export default function Toolbar() {
             <HelpIcon />
           </button>
 
-          <div className="vr d-none d-sm-block" style={{ height: '1.5rem' }} />
+          <div className="vr d-none d-sm-block align-self-center" style={{ height: '1.5rem' }} />
 
           <button
             type="button"

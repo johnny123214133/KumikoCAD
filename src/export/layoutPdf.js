@@ -4,7 +4,7 @@
 //
 //  • An overview sheet first: the panel on one page with the grid of sheets and their numbers.
 //  • Every sheet has a margin that the printer can reach, its number, and on each side the number of
-//    the sheet that joins there. Neighbouring sheets overlap by `overlap` mm (tinted on the sheet), with
+//    the sheet that joins there. Neighboring sheets overlap by `overlap` mm (tinted on the sheet), with
 //    registration crosses that land on each other when the sheets are aligned.
 //  • A 50 mm bar on every sheet to check the print scale against a ruler.
 //
@@ -83,7 +83,7 @@ export function layoutPdf(outlines, { paper = 'letter', title = 'Kumiko panel', 
     const lines = [
       ['Print at 100% (“Actual size”) — never “Fit to page” — so the drawing is true to size.', true],
       [`${N} ${N === 1 ? 'sheet' : 'sheets'} of ${size.label}, ${t.nx} across × ${t.ny} down, numbered left to right, top to bottom. The panel is ${fmt(outlines.width, unit)} × ${fmt(outlines.height, unit)}.`],
-      [`Each sheet has a ${fmt(t.margin, unit)} margin; the number of the sheet that joins a side is written in that margin. Neighbouring sheets overlap by ${fmt(t.overlap, unit)} (the grey band): lay them so the + marks fall on each other, then tape or trim along them.`],
+      [`Each sheet has a ${fmt(t.margin, unit)} margin; the number of the sheet that joins a side is written in that margin. Neighboring sheets overlap by ${fmt(t.overlap, unit)} (the gray band): lay them so the + marks fall on each other, then tape or trim along them.`],
       ['Before you build from it: measure the 50 mm bar at the bottom of a sheet. If it is not 50 mm, the print was scaled.'],
     ];
     for (const [text, bold] of lines) {
@@ -101,7 +101,7 @@ export function layoutPdf(outlines, { paper = 'letter', title = 'Kumiko panel', 
     const Y = (y) => M + mm(y + t.pad - sh.y);
     const cw = mm(t.cw), ch = mm(t.ch), ov = mm(t.overlap);
 
-    // the overlap with each neighbour, tinted
+    // the overlap with each neighbor, tinted
     page.fill(TINT);
     if (left !== null) page.rect(M, M, ov, ch, { fill: true, stroke: false });
     if (right !== null) page.rect(M + cw - ov, M, ov, ch, { fill: true, stroke: false });
@@ -121,7 +121,7 @@ export function layoutPdf(outlines, { paper = 'letter', title = 'Kumiko panel', 
     }
     page.restore();
 
-    // registration crosses: the corners of this sheet's area, and where each neighbour's corners land on it
+    // registration crosses: the corners of this sheet's area, and where each neighbor's corners land on it
     const xs = [0, cw, ...(right !== null ? [cw - ov] : []), ...(left !== null ? [ov] : [])];
     const ys = [0, ch, ...(down !== null ? [ch - ov] : []), ...(up !== null ? [ov] : [])];
     page.stroke('#000000').lineWidth(0.5).dash(0);
@@ -138,7 +138,7 @@ export function layoutPdf(outlines, { paper = 'letter', title = 'Kumiko panel', 
     const join = (cx, cy, dir, n) => {
       if (n === null) return;
       const label = `p. ${n}`, w = textWidth(label, 8.5, true), tri = 5;
-      // an arrow toward the neighbour, and its number
+      // an arrow toward the neighbor, and its number
       const pts = { left: [[0, 0], [tri, -tri], [tri, tri]], right: [[0, 0], [-tri, -tri], [-tri, tri]], up: [[0, 0], [-tri, tri], [tri, tri]], down: [[0, 0], [-tri, -tri], [tri, -tri]] }[dir];
       const total = w + tri + 3;
       const ax = dir === 'left' ? cx - total / 2 : dir === 'right' ? cx + total / 2 : cx - total / 2 + (dir === 'up' || dir === 'down' ? tri : 0);

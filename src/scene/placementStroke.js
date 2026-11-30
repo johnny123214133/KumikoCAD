@@ -62,7 +62,7 @@ export function cellsAtPoint(cells, x, y) {
 // A sampling step fine enough for the thinnest shape in the list: half its
 // width, estimated as 2 * area / perimeter (exact for a thin strip's width, and
 // no larger than the inradius for anything else). Pattern strips are a couple of
-// millimetres wide, so they need far finer sampling than a panel's cells.
+// millimeters wide, so they need far finer sampling than a panel's cells.
 const steps = new WeakMap();
 export function sampleStepFor(cells) {
   let s = steps.get(cells);

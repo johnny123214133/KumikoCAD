@@ -31,10 +31,10 @@ const toFlippedPoints = (pts) => pts.flatMap(v => { const f = flip(v); return [f
 // needed for this case.
 //
 // The band gets the same thin, slightly darker edge the pattern strips have
-// (renderPattern.js: edgeColor = the fill darkened 0.15, a stroke centred on the
-// strip's outline). Here that is two passes along the same path: the edge colour
-// at the strip's width plus the edge width, then the fill colour over it at the
-// width minus the edge width — which leaves the edge centred on the strip's two
+// (renderPattern.js: edgeColor = the fill darkened 0.15, a stroke centered on the
+// strip's outline). Here that is two passes along the same path: the edge color
+// at the strip's width plus the edge width, then the fill color over it at the
+// width minus the edge width — which leaves the edge centered on the strip's two
 // nominal faces and the miter corners correct, like the strips' own outline.
 // The edge is one screen pixel wide at every zoom, like the strips' own.
 //
@@ -56,7 +56,7 @@ export default function GridBorderStrip({ pattern, gridStripWidth, wireframe }) 
   const finish = useGridStore(s => s.finish)
   const strokeColor = `rgba(${getGridStripColorRgb(material, finish)})`
   const fillColor = getGridStripColor(material, finish)
-  useTheme() // the edge colour depends on the theme
+  useTheme() // the edge color depends on the theme
   const edgeColor = stripEdgeColor(fillColor, darkenHex(fillColor, 0.15))
   const { A, B, C } = pattern.vertices
   const G = useMemo(() => centroidOf(A, B, C), [A, B, C])

@@ -6,7 +6,7 @@
 // face down to `depth`, or into the bottom face up to `depth`. The plan is split into columns at every
 // x where an edge starts, ends or crosses another; inside a column every edge is a straight line from
 // one side to the other, so the material there, at each height, is a few trapezoids, and each of those
-// stood up between two heights is a prism. (Neighbouring prisms share faces that nobody can see.)
+// stood up between two heights is a prism. (Neighboring prisms share faces that nobody can see.)
 
 import { lapsOf } from './profiles.js';
 
@@ -71,7 +71,7 @@ export function solidOf(outline, thickness, pockets) {
 
   const zs = [...new Set([0, thickness, ...pockets.flatMap((p) => [p.z0, p.z1])])].filter((z) => z >= -EPS && z <= thickness + EPS).sort((a, b) => a - b).filter((z, i, arr) => i === 0 || z - arr[i - 1] > EPS);
 
-  // Quads, kept until the end so that two that coincide (the faces where neighbouring prisms touch,
+  // Quads, kept until the end so that two that coincide (the faces where neighboring prisms touch,
   // which face opposite ways and are inside the solid) can be dropped.
   const quads = new Map();
   let volume = 0;

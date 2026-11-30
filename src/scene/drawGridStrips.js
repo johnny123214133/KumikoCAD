@@ -2,8 +2,8 @@
 // like the pattern strips' (those are Konva shapes with strokeScaleEnabled off).
 //
 // The strips are real-width bands, so their border can't be a plain constant-width
-// stroke: it is made in two passes — the whole lattice in the edge colour at
-// (strip width + edge), then in the fill colour at (strip width - edge) on top —
+// stroke: it is made in two passes — the whole lattice in the edge color at
+// (strip width + edge), then in the fill color at (strip width - edge) on top —
 // which leaves an edge-wide outline along the outside of the whole lattice and
 // none across a junction. `edge` is in world units, so it has to follow the zoom;
 // this runs inside a Konva Shape's sceneFunc, i.e. at draw time, so it always
@@ -20,7 +20,7 @@ export function gridEdgeWidth(scale, stripWidth) {
 }
 
 // ctx: a CanvasRenderingContext2D already in world units.
-//   boundary: flat [x, y, x, y, ...] closed polygon (or empty) — the border's CENTRELINE
+//   boundary: flat [x, y, x, y, ...] closed polygon (or empty) — the border's CENTERLINE
 //   boundaryWidth: the border's width (defaults to the strip width)
 //   segments: [[x1, y1, x2, y2], ...] open interior lines
 //   joints:   [{ x, y }] where 2+ segments meet (round patches fill the gaps)

@@ -1,7 +1,7 @@
-// Every piece of the panel as a plan outline in panel millimetres, for the 1:1 layout printout. Pure.
+// Every piece of the panel as a plan outline in panel millimeters, for the 1:1 layout printout. Pure.
 //
 // Coordinates are the page's: origin at the panel's top-left corner, x right, y DOWN, in mm.
-//   border, grid strips   their pieces' outlines (with the mitres, laps' ends and the trimming at the panel's edge)
+//   border, grid strips   their pieces' outlines (with the miters, laps' ends and the trimming at the panel's edge)
 //   pattern strips        each cell's pattern strips placed in the cell like the canvas does; a half cell at the panel's
 //                         edge shows its pattern through the cell's own window, so those outlines carry a `clip`
 // Returns { width, height, shapes: [{ kind: 'border' | 'grid' | 'pattern', pts: [[x, y], ...], clip?: [[x, y], ...] }] }

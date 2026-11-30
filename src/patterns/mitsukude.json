@@ -393,7 +393,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "Three strips forming a triangle in the middle of the cell, its corners pointing at the edge midpoints. Each strip ends in a point whose two cuts meet the neighbouring strip and the grid strip.",
+    "description": "Three strips forming a triangle in the middle of the cell, its corners pointing at the edge midpoints. Each strip ends in a point whose two cuts meet the neighboring strip and the grid strip.",
     "thumbnail": null
   }
 }

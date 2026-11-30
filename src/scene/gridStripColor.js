@@ -3,13 +3,13 @@
 // (GridBorderStrip.jsx), kept as one function so the two stay in sync by
 // construction rather than by remembering to update both by hand.
 //
-// The grid's colour comes from the same wood × finish model the pattern strips
+// The grid's color comes from the same wood × finish model the pattern strips
 // use (geometry/woodFinishColors.js's getMaterialColor, driven by useGridStore's
 // material/finish — the Wood/Finish selectors in GridInspector.jsx), with NO
 // grid-specific adjustment: a grid strip of a given wood and finish is exactly
-// the colour a pattern strip of that wood and finish is. (It used to be
+// the color a pattern strip of that wood and finish is. (It used to be
 // darkened a little to read as distinct from the pattern strips; that meant the
-// grid never drew from the shared colour library's actual values.) Deliberately
+// grid never drew from the shared color library's actual values.) Deliberately
 // a plain function of (material, finish) rather than reading useGridStore
 // itself — callers already subscribe to material/finish to re-render on
 // change, so they pass the values through.

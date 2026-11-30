@@ -3,17 +3,17 @@ import { STUB_LENGTH } from './tsunoAsanoha.js';
 import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 import { arrowhead } from './yaeAsanoha.js';
 
-// Futae-asanoha: Yae-asanoha with the corner-to-centre strips taken away,
+// Futae-asanoha: Yae-asanoha with the corner-to-center strips taken away,
 // leaving only the stubs of the Tsuno-asanoha it is built around.
 //
 // Three stubs radiate from the centroid, each pointing at the middle of the
-// edge opposite a corner. They meet at the centre in a symmetrical three-way
+// edge opposite a corner. They meet at the center in a symmetrical three-way
 // taper (as Asanoha's strips do) and end, at `stubLength`, in the same V-notch
 // as Yae-asanoha's. Two secondary strips meet in an arrowhead in each notch
 // and run out to the two cell corners on that stub's edge. They aim straight
 // at the physical corner (where the grid strips' inner faces meet): each is
 // cut flush with the grid strip it runs along and with its twin from the
-// neighbouring stub, along the corner's bisector, so the pair closes the corner.
+// neighboring stub, along the corner's bisector, so the pair closes the corner.
 const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y });
 
 // Stub length is feasible while the arrowhead (and the notch) stay inside the cell.
@@ -44,7 +44,7 @@ export const buildFutaeAsanoha = definePattern({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'Three short stubs meeting at the centre in a taper, each ending in a V-notch that holds the arrowhead of two secondary strips running out to the cell corners.',
+    description: 'Three short stubs meeting at the center in a taper, each ending in a V-notch that holds the arrowhead of two secondary strips running out to the cell corners.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {

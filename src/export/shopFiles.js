@@ -1,5 +1,5 @@
 // The lap-joint carriers and the laminating jigs as files: every printed part as STL and 3MF, the schedules as CSV,
-// and notes for the router. Millimetres. See geometry/jigs/lapPlan.js and laminatePlan.js.
+// and notes for the router. Millimeters. See geometry/jigs/lapPlan.js and laminatePlan.js.
 
 import { printPose } from '../geometry/jigs/miterJig.js';
 import { designStair, designFarStair, designTiltGauge } from '../geometry/jigs/lapJig.js';
@@ -81,7 +81,7 @@ export function lapNotes(plan) {
   L.push('The FAR STAIR (the stair\'s ID with an F) is its mirror image: it stands against the strips\' far ends and an M3 screw through the carrier\'s far wall, along the channel, pushes it up against them. The strips are then held between the two stairs as well as squeezed by the jaw, and cannot creep along the channel while the bit cuts. Every strip in a run, scrap and filler strips included, must be cut to the SAME length (given for each setup), or the far stair will not touch them all. Tighten the far screw before the tilt gauge goes on: where the gauge stands against that wall it has a pocket for the screw head.');
   L.push('Order of work, for each piece: mid-strip laps (measured from the square end of the blank) → mid-strip V-notches → end V-notches → miters → end laps (measured from the finished end: its extreme point rests on the stair).', '');
   L.push('Settings the plan assumes:');
-  L.push(`  - Router: bit centre to the face of your fence bar = ${S.routerOffset} mm. MEASURE THIS; every gauge depends on it. Laps need a longer reach than the notches because the channel is as long as a strip.`);
+  L.push(`  - Router: bit center to the face of your fence bar = ${S.routerOffset} mm. MEASURE THIS; every gauge depends on it. Laps need a longer reach than the notches because the channel is as long as a strip.`);
   L.push('  - Plunge depth: set the bit from the carrier\'s top: depth below the carrier top = the "drop" in the schedule (0.1 mm) + the pass depth.');
   L.push('  - Bits are straight (flat-bottomed) bits. Deepest pass: 0.5 mm for bits under 2 mm, 1 mm under 4 mm, 1.5 mm above. Small bits break if forced; go slowly.', '');
   L.push('You supply: a plunge router with the straight bits listed below, a fence bar, support boards, M3 screws and nuts for the jaws and for the far stairs (far screws needed: ' + [...new Set(l.setups.map((s) => s.farScrew.length))].sort((a, b) => a - b).map((n) => `M3×${n}`).join(', ') + '; socket-head screws, so the head sits in its counterbore), scrap strips of the same width and thickness and the same length as the strips in the run (' + `${CARRIER.scrap ?? 6} mm of scrap at each end of the row, the bit plunges and lifts in them).`, '');

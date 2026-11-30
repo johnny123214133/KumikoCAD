@@ -91,7 +91,7 @@ function clipConvex(subject, clip) {
   }
   return out;
 }
-// A simple polygon cut into convex parts: ear-clipped into triangles, then neighbours merged back
+// A simple polygon cut into convex parts: ear-clipped into triangles, then neighbors merged back
 // together while the result stays convex (Hertel–Mehlhorn). [[x, y]] -> [[[x, y]]].
 const cross3 = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
 function convexParts(polygon) {
@@ -116,7 +116,7 @@ function convexParts(polygon) {
     idx = idx.filter((_, m) => m !== k);
   }
   if (idx.length === 3 && Math.abs(cross3(base[idx[0]], base[idx[1]], base[idx[2]])) > 1e-9) tris.push(idx);
-  // Merge neighbours across a shared edge while the union is convex.
+  // Merge neighbors across a shared edge while the union is convex.
   let parts = tris;
   const convexIdx = (loop) => loop.every((m, i) => cross3(base[m], base[loop[(i + 1) % loop.length]], base[loop[(i + 2) % loop.length]]) >= -1e-9);
   let merged = true;

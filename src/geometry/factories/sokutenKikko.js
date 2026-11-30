@@ -7,7 +7,7 @@ import { definePattern, buildLapTriangle, inradius, makeStrip, endCut, endJoint,
 // Each corner strip joins the two Goma strips that end nearest that corner, border to border:
 // it runs between the two points where those strips' centerlines meet the border (the grid
 // strips' inner faces), and so is parallel to the opposite edge. At each of those points the
-// corner strip and the Goma strip cross at 60° in a half-lap whose centre is ON the border —
+// corner strip and the Goma strip cross at 60° in a half-lap whose center is ON the border —
 // so the border's miter cut takes away half the lap, leaving a half-lap notch at the end of
 // each. The corner strips are the top strip of those laps. All strips share the regular strip width.
 const INSET_DEFAULT_MM = 6.0;
@@ -30,7 +30,7 @@ export const buildSokutenKikko = definePattern({
   meta: {
     difficulty: 'intermediate',
     tags: ['six-fold', 'traditional'],
-    description: 'Goma\'s three strips, set further in, with three corner strips each running from one border to another and lapping over the Goma strips where those meet the border. The lap is centred on the border, so the miter cut halves it.',
+    description: 'Goma\'s three strips, set further in, with three corner strips each running from one border to another and lapping over the Goma strips where those meet the border. The lap is centered on the border, so the miter cut halves it.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {

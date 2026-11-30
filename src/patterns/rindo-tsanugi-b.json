@@ -135,7 +135,7 @@
       "six-fold",
       "traditional"
     ],
-    "description": "Rindo with the strip from the left corner taken away: one strip at 45° rising from the right bottom corner, its ends mitred against the grid strips.",
+    "description": "Rindo with the strip from the left corner taken away: one strip at 45° rising from the right bottom corner, its ends mitered against the grid strips.",
     "thumbnail": null
   }
 }

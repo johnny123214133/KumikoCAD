@@ -1,5 +1,5 @@
 // A small drawing of the panel that marks where a kind of piece is used: the cells, grid strips and border
-// strips that make it are coloured, the rest of the panel is faint. Drawn into a PDF page (pdfWriter.js).
+// strips that make it are colored, the rest of the panel is faint. Drawn into a PDF page (pdfWriter.js).
 
 const FAINT = '#c4c4c4', HOT = '#d9480f', HOT_FILL = '#f7c6ad', FRAME = '#8a8a8a';
 
@@ -28,7 +28,7 @@ export function drawUsageDiagram(page, diagram, used, x, y, maxW, maxH) {
     const poly = diagram.cells[id];
     if (poly) page.polygon(poly.map(([px, py]) => [X(px), Y(py)]), { fill: true, stroke: false });
   }
-  // the strips: all faint, those that use the piece in colour (never thinner than a line you can see)
+  // the strips: all faint, those that use the piece in color (never thinner than a line you can see)
   const hot = new Set(used.stripIds);
   page.dash(0);
   for (const pass of [false, true]) {

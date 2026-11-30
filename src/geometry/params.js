@@ -177,7 +177,7 @@ export function resolveParamState(paramDefs, patternParams, ctx) {
     const raw = readLengthMm(stored, fallback);
     let v = Math.min(Math.max(raw, b.min), b.max);
     // A default (nothing stored for this param) sits on the param's own step grid — a whole or
-    // half millimetre — rather than at whatever a fraction of the range or a clamp gave. The
+    // half millimeter — rather than at whatever a fraction of the range or a clamp gave. The
     // snapped value stays inside the range (a range narrower than a step is left as it is).
     if (stored == null) {
       const step = def.step ?? 0.5;
@@ -200,7 +200,7 @@ export function toPatternParams(resolvedMm) {
 }
 
 // Stable string for cache keys / duplicate-recipe comparison. Sorted by key;
-// values normalised to mm so { 6, 'mm' } and a bare 6 compare equal.
+// values normalized to mm so { 6, 'mm' } and a bare 6 compare equal.
 export function paramsKey(patternParams) {
   return Object.entries(patternParams || {})
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

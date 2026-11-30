@@ -1,14 +1,14 @@
 import { definePattern, makeStrip, endCut, endJoint, normalize, inradius, localCutAngle, lineIntersect } from './_shared.js';
-import { buildMitredTriangle } from './kurumaKikko.js';
+import { buildMiteredTriangle } from './kurumaKikko.js';
 import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 import { OUTER_STRIP_WIDTH } from './_laminatedBars.js';
 import { DEFAULT_PATTERN_STRIP_WIDTH_MM, MIN_STRIP_WIDTH_MM } from '../units.js';
 
 // Kawari Urahana Kikko: Kikyo-asanoha with a laminated chevron laid into each corner.
 //
-// The triangle of three mitred strips and the three secondary strips are Kikyo-asanoha's (the
+// The triangle of three mitered strips and the three secondary strips are Kikyo-asanoha's (the
 // inset is a little larger by default). In every corner two LEGS meet on the corner's bisector in a
-// 30° miter: a V whose point faces the cell's centre and whose mouth opens into the corner. Each leg
+// 30° miter: a V whose point faces the cell's center and whose mouth opens into the corner. Each leg
 // is parallel to the grid strip on the far side of the corner (so it makes 30° with the bisector,
 // and the V's included angle is the corner's own 60°) and runs out until it ends against the grid
 // strip's inner face on its own side, cut flush with it like Goma's strips.
@@ -19,7 +19,7 @@ import { DEFAULT_PATTERN_STRIP_WIDTH_MM, MIN_STRIP_WIDTH_MM } from '../units.js'
 // 2 + thickStripWidth wide. The three layers' miters all lie on the bisector.
 //
 // `cornerSpacing` is the clear gap along the bisector from the corner's inner apex to the V's nearest
-// point (the mouth-side face's vertex). The V's far point, facing the centre, is 2·(set width) farther
+// point (the mouth-side face's vertex). The V's far point, facing the center, is 2·(set width) farther
 // along (each face moves by the set width, the vertex by width/sin 30°).
 //
 // The secondary strips, which in Kikyo-asanoha taper into the corner, now start at that far point: the
@@ -87,14 +87,14 @@ function defineUrahana({ id, name, laminated, description }) {
     const { cornerSpacing: sp, thickStripWidth: wc, secondaryStripWidth: w2 } = params;
     const clear = cell.r - cell.gridStripWidth / 2;
     const rho = Math.max(clear - params.inset - w / 2, w / 2);
-    const { strips, joints } = buildMitredTriangle(cell, 2 * rho, 180);
+    const { strips, joints } = buildMiteredTriangle(cell, 2 * rho, 180);
     const stripWidths = {};
     const gridMatched = [];
     const laminations = [];
 
     const corners = [cell.inner.A, cell.inner.B, cell.inner.C];
     const setWidth = setOf(params);
-    // Layers from the mouth side inward: centreline offset (perpendicular to the leg) and width.
+    // Layers from the mouth side inward: centerline offset (perpendicular to the leg) and width.
     const thin = outerOf(params);
     const layers = laminated ? [
       { e: thin / 2, width: thin, grid: true },

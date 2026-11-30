@@ -11,7 +11,7 @@
 //           band of constant width, and only the screw's reach changes with the strips' length.
 //   TILT GAUGE  a wedge between the router's fence bar and the carrier's wall. Its fence face is tilted like the groove, so
 //           the router travels along the groove's own line.
-// Millimetres. The plan is in lapPlan.js.
+// Millimeters. The plan is in lapPlan.js.
 
 import { CARRIER } from './notchJig.js';
 import { GLYPH, clipLin, polyArea } from './miterJig.js';
@@ -87,7 +87,7 @@ export function designTiltGauge({ gS, gE, len, H, label, relief = null }) {
     pieces.add(clipLin(clipLin(clipLin(trap, -1, 0, -xa), 1, 0, xb), 0, -1, -d), 0, H);
   } else pieces.add(trap, 0, H);
   const gm = Math.min(gS, gE);
-  let labelled = false;
+  let labeled = false;
   if (okText(text)) { // recess the ID into the wall side (the straight face), 0.6 mm
     const px = [0.9, 0.8, 0.7, 0.6].find((v) => (4 * text.length - 1) * v <= len - 4 && 5 * v <= H - 2);
     if (px) {
@@ -115,10 +115,10 @@ export function designTiltGauge({ gS, gE, len, H, label, relief = null }) {
         }
         for (const q of cur) out.add(q.poly, q.z0, q.z1);
       }
-      pieces = out; labelled = true;
+      pieces = out; labeled = true;
     }
   }
-  return { part: { id: 'tiltgauge', label: 'Tilt gauge', pieces, flip: false, note: `${r2(len)} mm long, ${r2(H)} mm tall, ${r2(gS)} thick at the start of the row and ${r2(gE)} at the far end. Straight face against the carrier's wall (start of the row on the same side as the carrier's fixed end), fence bar on the tilted face. Low infill is fine.${relief ? ' It has a pocket in its straight face for the far screw\'s head: line it up with that screw.' : ''}` }, labelled, thinnest: gm };
+  return { part: { id: 'tiltgauge', label: 'Tilt gauge', pieces, flip: false, note: `${r2(len)} mm long, ${r2(H)} mm tall, ${r2(gS)} thick at the start of the row and ${r2(gE)} at the far end. Straight face against the carrier's wall (start of the row on the same side as the carrier's fixed end), fence bar on the tilted face. Low infill is fine.${relief ? ' It has a pocket in its straight face for the far screw\'s head: line it up with that screw.' : ''}` }, labeled, thinnest: gm };
 }
 
 export { CARRIER };

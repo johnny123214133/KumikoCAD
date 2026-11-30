@@ -26,7 +26,7 @@ export const buildWarigikuKikko = definePattern({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'Mikado with a tapered strip running from each cell corner toward the centre, its point resting in the wedge the Mikado strips leave there.',
+    description: 'Mikado with a tapered strip running from each cell corner toward the center, its point resting in the wedge the Mikado strips leave there.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {

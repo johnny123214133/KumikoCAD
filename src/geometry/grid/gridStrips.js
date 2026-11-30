@@ -7,7 +7,7 @@
 //
 // Coordinates are the panel's: Y up, mm, origin at the panel's own bottom-left nominal corner —
 // the same frame as computeGridGeometry. The "nominal edge" is the rectangle
-// [0, width] x [0, height]; the lattice (and every grid strip's centreline) is laid out on it.
+// [0, width] x [0, height]; the lattice (and every grid strip's centerline) is laid out on it.
 //
 // ── Grid strips ───────────────────────────────────────────────────────────────────────────
 // Every lattice line is one strip, boundary to boundary (the lines that lie ON the nominal
@@ -23,20 +23,20 @@
 // Four strips, bottom / right / top / left. The two that run along the cell's base edge (the
 // horizontal ones in the horizontal orientation) have their INNER face half a grid strip width
 // inside the nominal edge, whatever the border width; the rest of the border (border width - half a
-// grid strip) lies outside it, so their centreline is `(borderWidth - gridStripWidth) / 2` outside
+// grid strip) lies outside it, so their centerline is `(borderWidth - gridStripWidth) / 2` outside
 // the nominal edge. The two across it (the vertical ones) have their inner face ON the nominal
 // edge — the line that bisects the half cells there, so those are exact halves — and the whole
-// border lies outside it, centreline `borderWidth / 2` out. (The panel is wider by a grid strip
+// border lies outside it, centerline `borderWidth / 2` out. (The panel is wider by a grid strip
 // width than it used to be.)
 //
 // The corners are the user's choice (`borderCorner`):
-//   'miter'   45° mitres, the two strips meeting at the corner of their centrelines.
+//   'miter'   45° miters, the two strips meeting at the corner of their centerlines.
 //   'halfLap' a half lap: both strips run out to the outer corner with square ends and are
 //             notched half their thickness over the corner square; the strips parallel to the
 //             cell's base edge are on top.
 // A panel corner that lands on a lattice vertex ("gridpoint": a 30° half cell) has a grid strip
 // running into it, and that strip joins the corner too:
-//   'miter'   the mitred border pair sits on top and the grid strip passes under them, in a
+//   'miter'   the mitered border pair sits on top and the grid strip passes under them, in a
 //             half lap ('miterHalfLap': two border members on top, the grid strip below);
 //   'halfLap' the half lap becomes a three-strip lap ('triLap'): the base-edge-parallel
 //             border strip on top, the other border strip in the middle, the grid strip below.
@@ -49,7 +49,7 @@
 // the same point of the border (the border strip always takes the top role):
 //   a strip perpendicular to the border (with or without the two diagonals that meet it there; this
 //       is the border across the cell's base edge, whose inner face is ON the nominal edge): the
-//       perpendicular strip runs on into the border to its centreline and is half lapped to it (half
+//       perpendicular strip runs on into the border to its centerline and is half lapped to it (half
 //       its thickness removed from its top face, the border half from its bottom face), and the two
 //       diagonals stop in the right-angle corner between that strip and the border's inner face, each
 //       end cut as an asymmetric miter: one cut flush with the border's inner face, one flush with
@@ -73,8 +73,8 @@ const keyOf = (p) => `${(p.x + 0).toFixed(3)},${(p.y + 0).toFixed(3)}`;
 const pt = (x, y) => ({ x, y });
 
 // The panel border's three rectangles: the nominal edge pushed in/out. `inner` is the face the
-// patterns and grid strips meet, `outer` the outside of the frame, `centre` the border strips'
-// centrelines (what the mitres meet on).
+// patterns and grid strips meet, `outer` the outside of the frame, `center` the border strips'
+// centerlines (what the miters meet on).
 //
 // The sides that run along the cell's base edge (set 0) have their inner face half a grid strip
 // inside the nominal edge; the sides across it (the vertical ones in the horizontal orientation)
@@ -84,7 +84,7 @@ export function panelBorderRects({ width, height, gridStripWidth, borderWidth, o
   const innerOut = (alongBase) => (alongBase ? -gridStripWidth / 2 : 0); // how far the inner face is outside the nominal edge
   const ox = innerOut(!horizontalOnTop), oy = innerOut(horizontalOnTop); // left/right sides, bottom/top sides
   const rect = (k) => ({ x0: -(ox + k * borderWidth), y0: -(oy + k * borderWidth), x1: width + ox + k * borderWidth, y1: height + oy + k * borderWidth });
-  return { inner: rect(0), centre: rect(0.5), outer: rect(1) };
+  return { inner: rect(0), center: rect(0.5), outer: rect(1) };
 }
 
 // ── Lattice lines -> whole grid strips ──────────────────────────────────────────────────────
@@ -249,9 +249,9 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
   const gridById = new Map(gridStrips.map((s) => [s.id, s]));
 
   // ── Border strips
-  const P = { // centreline corners
-    bl: pt(rects.centre.x0, rects.centre.y0), br: pt(rects.centre.x1, rects.centre.y0),
-    tr: pt(rects.centre.x1, rects.centre.y1), tl: pt(rects.centre.x0, rects.centre.y1),
+  const P = { // centerline corners
+    bl: pt(rects.center.x0, rects.center.y0), br: pt(rects.center.x1, rects.center.y0),
+    tr: pt(rects.center.x1, rects.center.y1), tl: pt(rects.center.x0, rects.center.y1),
   };
   // side -> [start corner, end corner] (horizontal sides run left to right, vertical ones upward)
   const SIDES = [['bottom', 'bl', 'br'], ['right', 'br', 'tr'], ['top', 'tl', 'tr'], ['left', 'bl', 'tl']];
@@ -271,8 +271,8 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
 
   // corner name -> its two sides (horizontal first)
   const cornerSides = { bl: ['bottom', 'left'], br: ['bottom', 'right'], tr: ['top', 'right'], tl: ['top', 'left'] };
-  // Direction of the mitre line (the corner's bisector) at each corner.
-  const mitreDir = { bl: pt(1, 1), br: pt(-1, 1), tr: pt(1, 1), tl: pt(1, -1) };
+  // Direction of the miter line (the corner's bisector) at each corner.
+  const miterDir = { bl: pt(1, 1), br: pt(-1, 1), tr: pt(1, 1), tl: pt(1, -1) };
   const squareEnd = (strip, atStart) => {
     const p = atStart ? strip.start : strip.end;
     const id = addJoint(p, [{ stripId: strip.id, role: 'end' }], 'miter');
@@ -287,15 +287,15 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
     const top = topRole(hSide) ? h : v, other = top === h ? v : h;
 
     if (borderCorner === 'miter') {
-      // both strips end on the mitre line through the centreline corner
+      // both strips end on the miter line through the centerline corner
       const members = gridStrip
         ? [{ stripId: top.id, role: 'role-top-2' }, { stripId: other.id, role: 'role-top-2' }, { stripId: gridStrip.id, role: 'role-bottom-2' }]
         : [{ stripId: h.id, role: 'end' }, { stripId: v.id, role: 'end' }];
       const jointId = addJoint(at, members, gridStrip ? 'miterHalfLap' : 'miter');
       for (const strip of [h, v]) {
         const sd = dirOfSide(strip.side);
-        const angle = localCutAngle(sd, mitreDir[corner]);
-        // a strip starting at this corner is cut with the mitre line as is; the one ending here the same
+        const angle = localCutAngle(sd, miterDir[corner]);
+        // a strip starting at this corner is cut with the miter line as is; the one ending here the same
         strip.cuts.push(endCut(jointId, at, angle));
         if (gridStrip) strip.cuts.push(...lapCuts('top-2', jointId, at, 90));
       }
@@ -346,9 +346,9 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
   }
   const dot = (u, v) => u.x * v.x + u.y * v.y;
   const forward = (strip) => pt(Math.cos(strip.orientation), Math.sin(strip.orientation));
-  const centreOn = (side, p) => (isHorizontal(side)
-    ? pt(p.x, side === 'bottom' ? rects.centre.y0 : rects.centre.y1)
-    : pt(side === 'left' ? rects.centre.x0 : rects.centre.x1, p.y));
+  const centerOn = (side, p) => (isHorizontal(side)
+    ? pt(p.x, side === 'bottom' ? rects.center.y0 : rects.center.y1)
+    : pt(side === 'left' ? rects.center.x0 : rects.center.x1, p.y));
   const setEnd = ({ strip, atStart }, p) => { strip[atStart ? 'start' : 'end'] = pt(p.x, p.y); };
   const endJoint = ({ strip }, p, angle) => {
     const id = addJoint(p, [{ stripId: strip.id, role: 'end' }], 'miter');
@@ -357,21 +357,21 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
   for (const { side, point, items } of endsAt.values()) {
     const border = borderOf[side];
     const bdir = dirOfSide(side), into = INTO[side];
-    const centre = centreOn(side, point);
+    const center = centerOn(side, point);
     const dirIn = (it) => { const f = forward(it.strip); return it.atStart ? f : pt(-f.x, -f.y); }; // from the border into the panel
     const perps = items.filter((it) => Math.abs(dot(dirIn(it), bdir)) < 1e-6);
     const obliques = items.filter((it) => !perps.includes(it));
 
     if (perps.length) {
       // Across the base edge (the border's inner face is ON the nominal edge, see the header): the
-      // perpendicular strip runs on into the border as far as its centreline and is half lapped to it —
-      // the border on top, its cut at the centreline, the strip's end square.
+      // perpendicular strip runs on into the border as far as its centerline and is half lapped to it —
+      // the border on top, its cut at the centerline, the strip's end square.
       for (const it of perps) {
-        const end = pt(centre.x, centre.y);
+        const end = pt(center.x, center.y);
         endJoint(it, end, 90);
         setEnd(it, end);
         const id = addJoint(end, [{ stripId: border.id, role: 'role-top-2' }, { stripId: it.strip.id, role: 'role-bottom-2' }], 'halfLap');
-        border.cuts.push(...lapCuts('top-2', id, centre, 90));
+        border.cuts.push(...lapCuts('top-2', id, center, 90));
         it.strip.cuts.push(...lapCuts('bottom-2', id, end, 90));
       }
       // the diagonals: stop in the right-angle corner between the perpendicular strip and the border's
@@ -389,7 +389,7 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
       const ordered = [...obliques].sort((m, n) => m.strip.set - n.strip.set);
       const slots = ordered.map((_, i) => (i === 0 ? 'middle-3' : 'bottom-3'));
       const id = addJoint(point, [{ stripId: border.id, role: memberRole('top-3') }, ...ordered.map((it, i) => ({ stripId: it.strip.id, role: memberRole(slots[i]) }))], 'triLap');
-      border.cuts.push(...lapCuts('top-3', id, centre, localCutAngle(bdir, forward(ordered[0].strip))));
+      border.cuts.push(...lapCuts('top-3', id, center, localCutAngle(bdir, forward(ordered[0].strip))));
       ordered.forEach((it, i) => {
         endJoint(it, point, localCutAngle(forward(it.strip), bdir));
         it.strip.cuts.push(...lapCuts(slots[i], id, point, localCutAngle(forward(it.strip), bdir)));
@@ -399,7 +399,7 @@ export function computePanelStrips({ cols, rows, cellWidth, orientation = 'horiz
         const angle = localCutAngle(forward(it.strip), bdir);
         endJoint(it, point, angle);
         const id = addJoint(point, [{ stripId: border.id, role: 'role-top-2' }, { stripId: it.strip.id, role: 'role-bottom-2' }], 'halfLap');
-        border.cuts.push(...lapCuts('top-2', id, centre, localCutAngle(bdir, forward(it.strip))));
+        border.cuts.push(...lapCuts('top-2', id, center, localCutAngle(bdir, forward(it.strip))));
         it.strip.cuts.push(...lapCuts('bottom-2', id, point, angle));
       }
     }

@@ -3,8 +3,8 @@ import useThemeStore from '../../store/useThemeStore.js'
 import { THEMES } from '../../theme/themes.js'
 import { PaletteIcon } from './icons.jsx'
 
-// The toolbar's colour-theme selector: a button that opens a small menu of every theme,
-// light ones then dark ones, each with a swatch of its colours. Picking one applies it
+// The toolbar's color-theme selector: a button that opens a small menu of every theme,
+// light ones then dark ones, each with a swatch of its colors. Picking one applies it
 // at once and the menu stays open, so themes can be compared on the real canvas; it
 // closes on Escape, on a click outside, or on the button again.
 const WIDTH = 264
@@ -78,8 +78,8 @@ export default function ThemePicker() {
         ref={anchorRef}
         type="button"
         className={`btn btn-sm ${open ? 'btn-dark' : 'btn-outline-secondary'}`}
-        title={`Colour theme — ${current?.name ?? ''}`}
-        aria-label="Colour theme"
+        title={`Color theme — ${current?.name ?? ''}`}
+        aria-label="Color theme"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(o => !o)}
@@ -90,7 +90,7 @@ export default function ThemePicker() {
         <div
           ref={menuRef}
           role="dialog"
-          aria-label="Colour theme"
+          aria-label="Color theme"
           className="card shadow-sm p-2"
           style={{ position: 'fixed', top: rect.bottom + 4, left: Math.max(8, Math.min(rect.right - WIDTH, window.innerWidth - WIDTH - 8)), width: WIDTH, zIndex: 1000 }}
         >

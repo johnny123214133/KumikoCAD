@@ -4,7 +4,7 @@
 // Toolbar's selectTool) and Toolbar.jsx (the toolbar buttons' own
 // selectTool). This used to be a Toolbar.jsx-only constant, duplicated by
 // value into useAppStore's initial state and setWorkspace — which is
-// exactly how "Selection should lock the viewport" ended up applied
+// exactly how "Select should lock the viewport" ended up applied
 // inconsistently: TOOL_LOCK.selection was updated to true in one place, but
 // the two other spots that separately hardcoded activeTool:'selection' each
 // had their own hardcoded viewportLocked value that nothing kept in sync.

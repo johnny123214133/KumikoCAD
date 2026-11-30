@@ -1,8 +1,8 @@
 import { definePattern, makeStrip, endCut, endJoint, normalize, localCutAngle, lineIntersect, cellContext } from './_shared.js';
-import { buildMitredTriangle, triangleRadii } from './kurumaKikko.js';
+import { buildMiteredTriangle, triangleRadii } from './kurumaKikko.js';
 import { SECONDARY_STRIP_WIDTH } from './kawariYaeZakura.js';
 
-// Kawari-asanoha: Futae-asanoha with a small mitred triangle in the middle
+// Kawari-asanoha: Futae-asanoha with a small mitered triangle in the middle
 // instead of the three stubs. The triangle is turned like Mitsukude's — its
 // corners point at the midpoints of the cell's edges. Two secondary strips run
 // from the two cell corners on each edge toward the triangle corner pointing
@@ -81,19 +81,19 @@ export const buildKawariAsanoha = definePattern({
   meta: {
     difficulty: 'advanced',
     tags: ['six-fold', 'traditional'],
-    description: 'A small mitred triangle in the middle of the cell, its corners pointing at the edge midpoints; six secondary strips run from the cell corners and stop against the triangle\'s sides, their outer edges meeting its outer corners.',
+    description: 'A small mitered triangle in the middle of the cell, its corners pointing at the edge midpoints; six secondary strips run from the cell corners and stop against the triangle\'s sides, their outer edges meeting its outer corners.',
     thumbnail: null,
   },
   build: ({ cell, params, patternStripWidth: w }) => {
     const { G } = cell;
     const w2 = params.secondaryStripWidth, hw2 = w2 / 2;
     const { rho } = triangleRadii(cell, params.inset, w);
-    const { strips, joints } = buildMitredTriangle(cell, 2 * rho, 0);
+    const { strips, joints } = buildMiteredTriangle(cell, 2 * rho, 0);
     const P = [cell.inner.A, cell.inner.B, cell.inner.C];
     let nj = 3;
     P.forEach((_, i) => {
       const j = (i + 1) % 3, k = (i + 2) % 3;
-      const u = normalize(sub(G, P[i])); // from corner i through the centre: toward the opposite edge
+      const u = normalize(sub(G, P[i])); // from corner i through the center: toward the opposite edge
       const Q = { x: G.x + (2 * rho + w) * u.x, y: G.y + (2 * rho + w) * u.y }; // the triangle's outer corner
       [j, k].forEach((c) => {
         const other = c === j ? k : j;

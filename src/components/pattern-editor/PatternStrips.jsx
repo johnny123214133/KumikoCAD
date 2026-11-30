@@ -54,7 +54,7 @@ function StripBody({ data, wireframe, selected, onClick }) {
 }
 
 export default function PatternStrips({ pattern, wireframe = false }) {
-  useThemeStore(s => s.themeId) // computeStripRenderData's selected border colour comes from the theme
+  useThemeStore(s => s.themeId) // computeStripRenderData's selected border color comes from the theme
   const stripData = computeStripRenderData(pattern)
   const activeTool = useAppStore(s => s.activeTool)
   const selectedStripIds = useSelectionStore(s => s.selectedStripIds)
@@ -64,7 +64,7 @@ export default function PatternStrips({ pattern, wireframe = false }) {
   const handleClick = (stripId, shift) => {
     if (activeTool === 'selection' || activeTool === 'multi-select') {
       if (wasDragGesture()) return // the end of a rectangle drag, not a click
-      // Shift + click on the Selection tool: on to Multi-select, adding this strip.
+      // Shift + click on the Select tool: on to Multi Select, adding this strip.
       if (shift && activeTool === 'selection') {
         useAppStore.getState().selectTool('multi-select')
         useSelectionStore.getState().addStripsToSelection([stripId])

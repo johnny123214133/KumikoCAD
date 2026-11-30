@@ -1,9 +1,9 @@
 // The miter jigs as files: every part as a binary STL (and each jig's parts together as a 3MF) for 3D printing,
 // the dimensions of the sled's dovetail rail for whoever makes the sled, notes for the printer, and the
-// sanding schedule as CSV. All in millimetres.
+// sanding schedule as CSV. All in millimeters.
 //
 // The meshes are SOLID. Hollow parts with an interior structure come from the slicer (shells + infill), which
-// does it better than a modelled cavity would; the notes give the settings. See geometry/jigs/miterJig.js.
+// does it better than a modeled cavity would; the notes give the settings. See geometry/jigs/miterJig.js.
 
 import { designMiterJig, printPose, DOVETAIL_DEFAULTS } from '../geometry/jigs/miterJig.js';
 import { meshFromPieces, meshStats } from '../geometry/jigs/solidMesh.js';
@@ -83,11 +83,11 @@ export function sledSheet(plan, { dovetail } = {}) {
 export function printingNotes(plan) {
   const L = [];
   L.push('PRINTING THE MITER JIGS', '=======================', '');
-  L.push('Every part is a solid mesh in millimetres, already orientated to print without supports.', '');
+  L.push('Every part is a solid mesh in millimeters, already oriented to print without supports.', '');
   L.push('Orientation (as supplied in the STL/3MF):');
   L.push('  - Body: floor down. The dovetail groove is on the bed and its flanks undercut self-supportingly; the groove ceiling bridges about 15 mm.');
   L.push('  - Jaw: feet down.');
-  L.push('  - Lid: plate down, tenons up (the lid is modelled upside down for this).', '');
+  L.push('  - Lid: plate down, tenons up (the lid is modeled upside down for this).', '');
   L.push('Every part carries its jig\'s ID recessed 0.6 mm (e.g. "J12"): on the back of the body\'s stop, on the jaw\'s outer face and on top of the lid. A jig is just angle, strip width, strip depth and stop depth; which pieces it makes, and in what order, is in the plan, not on the jig.', '');
   L.push('Hollow with interior structure: the slicer does this, not the mesh. Suggested starting settings (PLA/PETG, 0.2 mm layers):');
   L.push('  - 3–4 perimeters (walls) — the strength comes mostly from these and the top/bottom skins');

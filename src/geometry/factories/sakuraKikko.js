@@ -4,10 +4,10 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
 // Sakura-kikko: Sakura A's two sets of three strips, rearranged as in Asanoha.
 //
 // MAIN strips (the regular strip width): three spokes from the centroid, each running all the way out
-// to its cell corner and tapering there like Asanoha's (30° at the corner, 120° at the centre).
+// to its cell corner and tapering there like Asanoha's (30° at the corner, 120° at the center).
 //
 // SECONDARY strips (secondaryStripWidth — by default the main strips' width): Sakura's three strips,
-// each parallel to one cell edge on the far side of the centre from it, cutting off a corner and mitred
+// each parallel to one cell edge on the far side of the center from it, cutting off a corner and mitered
 // against the grid strips. Each now crosses its corner's main strip at 90° in a half-lap instead of
 // holding the spoke in a V-notch.
 //
@@ -16,7 +16,7 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM } from '../units.js';
 //
 // cornerSpacing: the clear gap, along the altitude, from the corner's inner apex to the secondary
 // strip's outer face. At least (√3/2)·w, so the crossing falls where the main strip's taper has
-// reached its full width; at most where the neighbouring secondary strips' ends touch on the grid strip.
+// reached its full width; at most where the neighboring secondary strips' ends touch on the grid strip.
 const SQRT3 = Math.sqrt(3);
 
 function defineSakuraKikko({ id, name, mainOnTop, description }) {
@@ -56,7 +56,7 @@ function defineSakuraKikko({ id, name, mainOnTop, description }) {
       const outerFace = (2 * cell.r - cell.gridStripWidth) - params.cornerSpacing; // from G toward the corner
       const centerline = outerFace - w2 / 2;
 
-      // Main strips s0..s2: corner → centre (spoke 0 toward C, 1 toward A, 2 toward B).
+      // Main strips s0..s2: corner → center (spoke 0 toward C, 1 toward A, 2 toward B).
       const spokes = buildSpokes(cell, {
         outerPoints: [0, 120, 240].map((deg) => cell.rotate(cell.inner.C, deg)),
         boundaryAngle: 30,
@@ -90,12 +90,12 @@ export const buildSakuraKikkoA = defineSakuraKikko({
   id: 'builtin:sakura-kikko-a-sixth',
   name: 'Sakura-kikko A',
   mainOnTop: true,
-  description: 'Three main strips run from the centre to the corners, tapering there like Asanoha; three secondary strips cut off the corners. Each main strip crosses its secondary strip at a half-lap, the main strips on top.',
+  description: 'Three main strips run from the center to the corners, tapering there like Asanoha; three secondary strips cut off the corners. Each main strip crosses its secondary strip at a half-lap, the main strips on top.',
 });
 
 export const buildSakuraKikkoB = defineSakuraKikko({
   id: 'builtin:sakura-kikko-b-sixth',
   name: 'Sakura-kikko B',
   mainOnTop: false,
-  description: 'Three main strips run from the centre to the corners, tapering there like Asanoha; three secondary strips cut off the corners. Each main strip crosses its secondary strip at a half-lap, the secondary strips on top.',
+  description: 'Three main strips run from the center to the corners, tapering there like Asanoha; three secondary strips cut off the corners. Each main strip crosses its secondary strip at a half-lap, the secondary strips on top.',
 });

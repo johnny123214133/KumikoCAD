@@ -6,7 +6,7 @@ import { lengthLedParams } from './_lengthLed.js';
 import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminatedBars.js';
 
 // Sakura-shippo: Sakura A's three thick strips (one cutting off each corner, each with a V-notch
-// in its face toward the centre) and Shippo's three bent strips. The bent strips run from notch
+// in its face toward the center) and Shippo's three bent strips. The bent strips run from notch
 // to notch, two arriving at every notch side by side — Shippo's corner geometry with the grid
 // corner replaced by the notch.
 //
@@ -14,7 +14,7 @@ import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminated
 // to the sides of the triangle through the three apexes. So the bent strips are Shippo's with
 // that triangle for the cell: each leaves an apex at angle θ to the notch face on its side
 // (bending through θ at each end, a parabola — see shippo.js and curve.js), is cut along that
-// face, and past θ = 30° keeps running straight, side by side with its neighbour, before it bends.
+// face, and past θ = 30° keeps running straight, side by side with its neighbor, before it bends.
 //
 // The strips leave a notch side by side, flush against each other (θ = 30°), so the notch is
 // as deep as they need: each strip's outer edge meets the notch face 2w from the apex, so the
@@ -34,10 +34,10 @@ const T30 = Math.tan(rad(30));
 // the inner one and leave the core 1 mm).
 export function sakuraShippoShape(cell, w, thick, spacing, lead, sec = 0) {
   const clear = cell.r - cell.gridStripWidth / 2;
-  const innerFace = 2 * clear - spacing - thick;          // thick strip's face toward the centre, from G
+  const innerFace = 2 * clear - spacing - thick;          // thick strip's face toward the center, from G
   const Lq = 2 * w;                                        // notch face the strip's end lies along (strips side by side)
   const D = Lq * Math.cos(rad(30));                        // notch depth
-  const rho = innerFace + D;                               // centre → apex
+  const rho = innerFace + D;                               // center → apex
   const out = { ok: false, L: 0, rho, D, Lq, innerFace };
   if (!(innerFace > 0) || !(D <= thick - sec - MIN_NOTCH_WEB_MM) || !(D >= sec + MIN_NOTCH_WEB_MM) || !(Lq / 2 + 1 <= (spacing + thick) * T30)) return out;
   const b = bowShape(SQRT3 * rho, rho / 2, w, THETA_MAX + lead);
@@ -135,7 +135,7 @@ export const buildSakuraShippo = defineSakuraShippo({
   id: 'builtin:sakura-shippo-sixth',
   name: 'Sakura-shippo',
   laminated: false,
-  description: 'Three thick strips cutting off the corners, each with a V-notch toward the centre, joined by three thin bent strips running notch to notch — two meeting side by side in every notch. Thin strip width defaults to and is capped at 3 mm.',
+  description: 'Three thick strips cutting off the corners, each with a V-notch toward the center, joined by three thin bent strips running notch to notch — two meeting side by side in every notch. Thin strip width defaults to and is capped at 3 mm.',
 });
 
 export const buildSakuraShippoVariant = defineSakuraShippo({

@@ -13,8 +13,8 @@ import useSlide, { SLIDE_MS, prefersReducedMotion } from './useSlide.js'
 import { keyFor } from './keyBindings.js'
 
 // Controls floating over the bottom-right of the canvas, clear of the right panel whatever its
-// width: always the zoom buttons, and above them the Fill panel, which slides up into view
-// while the Fill / paint tool is active and back down when it isn't (the same motion as the
+// width: always the zoom buttons, and above them the Fill / Paint panel, which slides up into view
+// while the Fill / Paint tool is active and back down when it isn't (the same motion as the
 // overview window in the bottom-left corner).
 const ZOOM_STEP = 1.25
 const MARGIN = 12
@@ -106,7 +106,7 @@ function ZoomCluster({ right, workspace }) {
   )
 }
 
-// The wood and finish the Fill / paint tool applies, a swatch of the result, and the
+// The wood and finish the Fill / Paint tool applies, a swatch of the result, and the
 // "apply to selected" buttons (actions on the selection — they leave the tool and the
 // selection as they are).
 function FillPanel({ right, workspace }) {
@@ -141,7 +141,7 @@ function FillPanel({ right, workspace }) {
     <div
       data-fill-panel
       role="region"
-      aria-label="Fill / paint"
+      aria-label="Fill / Paint"
       className="p-2"
       style={{
         position: 'absolute', bottom: MARGIN + CLUSTER_H + 8, right, width: 240, zIndex: 4,
@@ -152,7 +152,7 @@ function FillPanel({ right, workspace }) {
         ...cardStyle(ui),
       }}
     >
-      <div className="fw-semibold small text-uppercase text-muted mb-2" style={{ letterSpacing: '0.05em', fontSize: 11 }}>Fill / paint</div>
+      <div className="fw-semibold small text-uppercase text-muted mb-2" style={{ letterSpacing: '0.05em', fontSize: 11 }}>Fill / Paint</div>
       {picking ? (
         <ColorPalette
           material={paintMaterial}

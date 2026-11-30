@@ -10,7 +10,7 @@ import { computeStripRenderData } from '../../geometry/renderPattern.js'
 import { curveSampler } from '../../geometry/curve.js'
 import { useTheme } from '../../store/useThemeStore.js'
 
-// The joint dots' colour for each notch type comes from the theme (canvas.joints).
+// The joint dots' color for each notch type comes from the theme (canvas.joints).
 const FALLBACK_DOT = '#aaaaaa'
 
 // Names shown in the joint-dot tooltip.
@@ -82,7 +82,7 @@ export default function PatternLayer({ pattern, activeLayers }) {
   // same Konva-flipped world space it's actually drawn in — reusing
   // computeStripRenderData (geometry/renderPattern.js), the same source of
   // truth PatternStrips.jsx renders from, so this is exactly the shape on
-  // screen, not an approximation of it. Multi-select's click-and-drag
+  // screen, not an approximation of it. Multi Select's click-and-drag
   // rectangle hit-tests against this (see Viewport.jsx, geometry/
   // rectSelect.js's rectTouchesPolygon).
   //
@@ -160,9 +160,9 @@ export default function PatternLayer({ pattern, activeLayers }) {
           const dx = s.end.x - s.start.x, dy = s.end.y - s.start.y, c = Math.hypot(dx, dy)
           const nx = -dy / c, ny = dx / c
           pts = []
-          const { centre } = curveSampler(c, s.curve), ux = dx / c, uy = dy / c
+          const { center } = curveSampler(c, s.curve), ux = dx / c, uy = dy / c
           for (let i = 0; i <= 64; i++) {
-            const [lx, ly] = centre(i / 64)
+            const [lx, ly] = center(i / 64)
             const q = flip({ x: s.start.x + ux * lx + nx * ly, y: s.start.y + uy * lx + ny * ly })
             pts.push(q.x, q.y)
           }

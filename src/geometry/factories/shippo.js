@@ -2,7 +2,7 @@ import { definePattern, makeStrip, endCut, endJoint, localCutAngle, dist, cellCo
 import { arcLength, curveTangents, curveFamily, cutReachable } from '../curve.js';
 
 // Shippo: three strips, each bent into a shallow bow along one side of the cell. Every
-// strip runs from one corner to the next and bulges toward the centre. Each thin strip (≤ 3 mm,
+// strip runs from one corner to the next and bulges toward the center. Each thin strip (≤ 3 mm,
 // so it can be bent) bends as a parabola rather than a circular arc (see curve.js).
 //
 // At a corner the two strips arriving there lie side by side, their inner edges meeting at
@@ -16,11 +16,11 @@ import { arcLength, curveTangents, curveFamily, cutReachable } from '../curve.js
 // θ stops at 30°, where the two strips at a corner run parallel along the corner's bisector,
 // flush against each other (and the cut on the strip's end is at 30° to its length, the most
 // it ever is). A still longer strip keeps that: it runs straight along the bisector, side by
-// side with its neighbour, for a lead ℓ, and only then bends — so it is a straight section,
+// side with its neighbor, for a lead ℓ, and only then bends — so it is a straight section,
 // one parabola (leaving the lead at 30° to the chord), and another straight section.
 export const THETA_MIN = 8, THETA_MAX = 30;
-export const LEAD_MAX = 60;               // the lead's upper bound (mm); clearance at the centre stops it sooner
-const CLEARANCE = 1.2;                    // bows stay this many strip widths from the centre
+export const LEAD_MAX = 60;               // the lead's upper bound (mm); clearance at the center stops it sooner
+const CLEARANCE = 1.2;                    // bows stay this many strip widths from the center
 const T30 = Math.tan(Math.PI / 6), C30 = Math.cos(Math.PI / 6), S30 = 0.5;
 
 // The family parameter p: a bend θ (degrees) up to 30, then 30 + the lead in mm. The shape

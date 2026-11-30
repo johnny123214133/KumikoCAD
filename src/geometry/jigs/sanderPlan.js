@@ -9,7 +9,7 @@
 // ONE FACE AT A TIME. Each end of a piece is one or two flat faces (endFaces.js). Every face is one
 // sanding operation, and every operation has:
 //   φ         the angle: the acute angle between the face and the strip. A face at 120° and one at 60° are the
-//             same jig, the strip turned over (so mitres, tapers and their mirror images need very few jigs).
+//             same jig, the strip turned over (so miters, tapers and their mirror images need very few jigs).
 //   D, Dp     how far the strip's back extends behind the face where it rests on the stop: along the strip (D)
 //             and square to the ramp (Dp = D·sin φ). The stop is a plane parallel to the ramp, so the strip
 //             rests on whichever of its corners is farthest behind the face, not the farthest point along x.
@@ -55,11 +55,11 @@ const RAD = Math.PI / 180;
  * op: { pieceId, qty, pass, end, face (index in its end), faces (in its end), phi, bottomUp, D, Dp, jig, shim, stage, rests: 'face' | 'corner' }
  */
 export function planSanding(items, { margin = DEFAULT_MARGIN_MM } = {}) {
-  const analysed = items.map((item, i) => ({ id: `P${i + 1}`, item, piece: item.piece, qty: item.qty, shape: endFacesOf(item.piece) }));
+  const analyzed = items.map((item, i) => ({ id: `P${i + 1}`, item, piece: item.piece, qty: item.qty, shape: endFacesOf(item.piece) }));
 
   // how often each angle is wanted, to pick the end to do first
   const wanted = new Map();
-  for (const a of analysed) {
+  for (const a of analyzed) {
     if (!a.shape.ok) continue;
     for (const end of ['s', 'e']) for (const f of a.shape.ends[end]) wanted.set(key1(f.phi), (wanted.get(key1(f.phi)) ?? 0) + a.qty);
   }
@@ -68,7 +68,7 @@ export function planSanding(items, { margin = DEFAULT_MARGIN_MM } = {}) {
   const pieces = [];
   const allOps = [];
   const stock = new Map();
-  for (const a of analysed) {
+  for (const a of analyzed) {
     const { piece, qty, shape } = a;
     const out = { id: a.id, piece, qty, from: a.item.from ?? null, status: 'sanded', blank: null, first: null, ops: [], features: [] };
     pieces.push(out);
@@ -202,7 +202,7 @@ export function simulatePiece(entry, margin = DEFAULT_MARGIN_MM, jigs = null) {
     const Dp = jig ? jig.Dp - op.shim : op.Dp; // the stop's distance less the shim, square to the ramp
     const D = Dp / Math.sin(op.phi * RAD);
     const stop = Math.min(...poly.map((p) => sx * p[0] - cot * sy * p[1]));
-    const x0 = stop + D; // where the ramp crosses the centreline, in the held frame
+    const x0 = stop + D; // where the ramp crosses the centerline, in the held frame
     poly = clipHalfPlane(poly, (p) => x0 + cot * (sy * p[1]) - sx * p[0]);
   }
   return poly;

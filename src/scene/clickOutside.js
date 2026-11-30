@@ -1,5 +1,5 @@
-// "Did that click land outside the panel / the pattern?" — used by the Selection and
-// Multi-select tools, where a click on empty canvas clears the selection.
+// "Did that click land outside the panel / the pattern?" — used by the Select and
+// Multi Select tools, where a click on empty canvas clears the selection.
 //
 // Pure (no React/Konva) so it can be tested on its own. Points are in the
 // coordinates the pointer is in (Konva-local, i.e. y already flipped).

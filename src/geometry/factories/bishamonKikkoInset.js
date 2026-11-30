@@ -2,7 +2,7 @@ import { definePattern, makeStrip, endCut, endJoint, lineIntersect, localCutAngl
 import { buildBishamonStrips } from './bishamonKikko.js';
 
 // Bishamon-kikko Inset: Bishamon-kikko's three strips, each still parallel to one cell edge, but
-// moved further from that edge so they no longer meet at the centre. Their three centerlines
+// moved further from that edge so they no longer meet at the center. Their three centerlines
 // then form a small triangle (pointing at the edge midpoints) around the centroid. Each strip
 // runs in from the border, miter-cut flush with the grid strip, passes through one corner of that
 // triangle, runs along one of its sides, and ends in a miter against the next strip's face at the
@@ -29,7 +29,7 @@ const defineInset = ({ id, name, rotationDeg, description }) => definePattern({
       const d = r + Math.max(0, r - g / 2 - w) / 2; // the triangle's circumradius 2(d − r) plus the strip's width stays inside
       return Math.max(0, d - g / 2 - w / 2);
     },
-    description: 'Gap between each strip and the grid strip it runs parallel to. The smallest value is Bishamon-kikko itself; larger ones open its centre into a triangle.',
+    description: 'Gap between each strip and the grid strip it runs parallel to. The smallest value is Bishamon-kikko itself; larger ones open its center into a triangle.',
   }],
   meta: { difficulty: 'intermediate', tags: ['six-fold', 'traditional'], description, thumbnail: null },
   build: ({ cell, params, patternStripWidth: w }) => {
@@ -45,7 +45,7 @@ const defineInset = ({ id, name, rotationDeg, description }) => definePattern({
     // Each strip's line: through G, parallel to one edge, moved off it (away from that edge) by `shift`.
     const lines = [270, 30, 150].map((deg) => {
       const rad = (((deg + rotationDeg) % 360) * Math.PI) / 180;
-      const out = { x: Math.cos(rad), y: Math.sin(rad) }; // from the centre toward the border
+      const out = { x: Math.cos(rad), y: Math.sin(rad) }; // from the center toward the border
       const par = edges.find((e) => Math.abs(out.x * e.d.y - out.y * e.d.x) < 1e-9);
       let nIn = { x: -par.d.y, y: par.d.x };
       if ((G.x - par.p.x) * nIn.x + (G.y - par.p.y) * nIn.y < 0) nIn = { x: -nIn.x, y: -nIn.y };
@@ -87,11 +87,11 @@ export const buildBishamonKikkoInsetA = defineInset({
   id: 'builtin:bishamon-kikko-inset-a-sixth',
   name: 'Bishamon-kikko Inset A',
   rotationDeg: -30,
-  description: 'Bishamon-kikko A\'s strips moved away from the edges they run parallel to, so they close into a small triangle around the centre instead of meeting at it. The smallest inset is Bishamon-kikko A.',
+  description: 'Bishamon-kikko A\'s strips moved away from the edges they run parallel to, so they close into a small triangle around the center instead of meeting at it. The smallest inset is Bishamon-kikko A.',
 });
 export const buildBishamonKikkoInsetB = defineInset({
   id: 'builtin:bishamon-kikko-inset-b-sixth',
   name: 'Bishamon-kikko Inset B',
   rotationDeg: 30,
-  description: 'Bishamon-kikko B\'s strips moved away from the edges they run parallel to, so they close into a small triangle around the centre instead of meeting at it. The smallest inset is Bishamon-kikko B.',
+  description: 'Bishamon-kikko B\'s strips moved away from the edges they run parallel to, so they close into a small triangle around the center instead of meeting at it. The smallest inset is Bishamon-kikko B.',
 });

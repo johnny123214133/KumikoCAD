@@ -3,9 +3,9 @@ import { THEMES, DEFAULT_THEME_ID, themeById } from '../theme/themes.js';
 import { setCurrentTheme } from '../theme/themeRuntime.js';
 import { applyThemeToDocument } from '../theme/applyTheme.js';
 
-// Which colour theme is in use. Persisted, so it survives reloads. The initial theme is
+// Which color theme is in use. Persisted, so it survives reloads. The initial theme is
 // applied as this module loads — before the first render — so the page never flashes the
-// wrong colours.
+// wrong colors.
 const STORAGE_KEY = 'kumiko_theme';
 
 function loadThemeId() {

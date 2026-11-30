@@ -117,7 +117,7 @@ export default function Inspector() {
   const widthUnit = useAppStore(s => s.gridUnit)
   const [draftWidth, setDraftWidth] = useState(String(effectiveWidthMm))
   // Material/finish are genuinely live, AND scoped to the current selection:
-  // with one or more strips selected (Selection/Multi-select tool), the
+  // with one or more strips selected (Select / Multi Select tool), the
   // Wood/Finish selectors read and write THOSE strips' own override
   // (getEffectiveStripMaterial/Finish, setStripsMaterial/Finish) instead of
   // the whole pattern's — that's usePatternStore's applyStripColorOverrides

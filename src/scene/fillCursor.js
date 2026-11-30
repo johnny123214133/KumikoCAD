@@ -1,5 +1,5 @@
-// The Fill / paint tool's cursor over a cell or strip: a paint bucket tipped to pour,
-// the paint it pours in the brush's colour. Drawn as an SVG data URI (the browser
+// The Fill / Paint tool's cursor over a cell or strip: a paint bucket tipped to pour,
+// the paint it pours in the brush's color. Drawn as an SVG data URI (the browser
 // scales nothing, so it is drawn at 32 x 32); the hotspot is where the stream lands, at
 // the bottom left. A pale outline under the dark one keeps it readable on any canvas.
 // Falls back to the crosshair where cursor images aren't supported.

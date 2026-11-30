@@ -23,7 +23,7 @@ export function stlBytes(mesh, name = 'part') {
 const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 const num = (x) => (Math.round(x * 1e4) / 1e4).toString();
 
-/** objects: [{ name, mesh }] -> Uint8Array (3MF, millimetres; each object is laid out on its own build item, spaced along X) */
+/** objects: [{ name, mesh }] -> Uint8Array (3MF, millimeters; each object is laid out on its own build item, spaced along X) */
 export function threeMfBytes(objects, title = 'Miter jig') {
   const items = [], defs = [];
   let x = 0;

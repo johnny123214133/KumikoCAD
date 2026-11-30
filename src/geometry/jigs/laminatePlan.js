@@ -14,7 +14,7 @@
 //   GLUE CARRIER   (K#) the strips lie on edge in a row, their ends against the datum wall, the jaw squeezing the stacks together.
 //   PLANING CARRIER (PL#) the stacks lie flat in a row, the face to plane up, standing out of the carrier's top by the excess. A
 //                  router with a large straight or surfacing bit, its base on the carrier and support boards, planes them flush.
-// Millimetres.
+// Millimeters.
 
 import { designCarrier } from './notchJig.js';
 

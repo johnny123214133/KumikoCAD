@@ -2,7 +2,7 @@ import { definePattern, makeStrip, endCut, endJoint, inradius, buildLapTriangle 
 
 // Kuruma-kikko: a triangle of three strips in the middle of the cell, turned
 // so its corners point at the midpoints of the cell's edges (each side is
-// parallel to a cell edge, on the far side of the centre from it — the
+// parallel to a cell edge, on the far side of the center from it — the
 // centroid lies between a side and the edge it's parallel to).
 //
 // Base pattern: the strips meet at mitered corners (they do not cross), and a
@@ -48,7 +48,7 @@ export function triangleRadii(cell, inset, w) {
 // The closed triangle: three strips meeting at mitered corners (they do not
 // cross), `vertexRadius` being the distance from the centroid to each
 // centerline corner. Shared by Kuruma-kikko (+ spokes) and Mitsukude.
-export function buildMitredTriangle(cell, vertexRadius, rotation = 0) {
+export function buildMiteredTriangle(cell, vertexRadius, rotation = 0) {
   const { G } = cell;
   const polar = (deg, rad) => ({
     x: G.x + rad * Math.cos((deg * Math.PI) / 180),
@@ -88,7 +88,7 @@ function buildKuruma({ cell, params, patternStripWidth: w }) {
     y: G.y + rad * Math.sin((deg * Math.PI) / 180),
   });
 
-  const { strips, joints } = buildMitredTriangle(cell, vertexRadius);
+  const { strips, joints } = buildMiteredTriangle(cell, vertexRadius);
 
   // Corner i points along 30° + 120°·i. The spoke runs from the corner's
   // outer tip out to the grid strip, butting it. Its inner end is a V-notch:
@@ -111,7 +111,7 @@ function buildKuruma({ cell, params, patternStripWidth: w }) {
 }
 
 // Triangle variant: the same triangle, each side run out to the grid strips
-// and crossing its neighbours at half-laps. s0's centerline is the triangle's
+// and crossing its neighbors at half-laps. s0's centerline is the triangle's
 // side nearest corner C, ρ above the centroid.
 function buildKurumaLapped({ cell, params, patternStripWidth: w }) {
   const { rho } = triangleRadii(cell, params.inset, w);

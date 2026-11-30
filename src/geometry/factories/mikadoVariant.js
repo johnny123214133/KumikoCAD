@@ -1,12 +1,12 @@
 import { definePattern, makeStrip, endCut, endJoint, lineIntersect, localCutAngle, normalize, inradius, triLapCuts, triLapJoint } from './_shared.js';
 import { STUB_LENGTH } from './tsunoAsanoha.js';
 
-// Mikado variant: Mikado's three strips with Futae-asanoha's three stubs laid over the centre.
+// Mikado variant: Mikado's three strips with Futae-asanoha's three stubs laid over the center.
 //
 // The stubs are Futae-asanoha's — three arms from the centroid, each pointing at the middle of an edge,
-// meeting at the centre in a three-way taper — but each ends in a taper (30° half-angle) instead of a
+// meeting at the center in a three-way taper — but each ends in a taper (30° half-angle) instead of a
 // V-notch, there being nothing to hold. Mikado's strips (each through the centroid, parallel to an edge)
-// no longer cross in a three-strip lap: each is cut at the centre, leaving six half-strips at 60°
+// no longer cross in a three-strip lap: each is cut at the center, leaving six half-strips at 60°
 // to one another, and every half-strip ends against the stubs instead:
 //   * one side is flush with the face of the stub 30° from it;
 //   * the other side meets the next half-strip (60° round, with no stub between) along the bisector
@@ -15,7 +15,7 @@ import { STUB_LENGTH } from './tsunoAsanoha.js';
 // whose point is that corner.
 //
 // Stub length: the stub's straight faces must reach as far as the half-strips' cuts do, 1.87·w from the
-// centre, and its taper (0.87·w) comes after that, so stubLength ≥ 2.75·w.
+// center, and its taper (0.87·w) comes after that, so stubLength ≥ 2.75·w.
 const DEG = Math.PI / 180;
 const bearing = (deg) => ({ x: Math.cos(deg * DEG), y: Math.sin(deg * DEG) });
 const mod = (a, n) => ((a % n) + n) % n;
@@ -29,7 +29,7 @@ function defineMikadoVariant({ id, name, description }) {
       default: 9.0,
       min: ({ patternStripWidth }) => 2.75 * patternStripWidth,
       max: ({ cellWidth, gridStripWidth, patternStripWidth }) => Math.max(2.75 * patternStripWidth, inradius(cellWidth) - gridStripWidth / 2),
-      description: 'How far each stub extends from the centre of the cell.',
+      description: 'How far each stub extends from the center of the cell.',
     }],
     meta: { difficulty: 'advanced', tags: ['six-fold', 'traditional'], description, thumbnail: null },
     build: ({ cell, params, patternStripWidth: w }) => {
@@ -50,7 +50,7 @@ function defineMikadoVariant({ id, name, description }) {
           const beta = mod(Math.round((Math.atan2(boundary.y - G.y, boundary.x - G.x) / DEG) / 60) * 60, 360);
           // Stub arms lie 30° either side of this half-strip; it ends against both of their faces.
           const u = bearing(beta);
-          const pb = { x: G.x + u.x * w, y: G.y + u.y * w }; // where the two faces cross its centreline: w from the centre
+          const pb = { x: G.x + u.x * w, y: G.y + u.y * w }; // where the two faces cross its centerline: w from the center
           const id = `s${2 * k + (atStart ? 0 : 1)}`;
           const jBound = `j${nj++}`, jTip = `j${nj++}`;
           const bound = endCut(jBound, boundary, cut);
@@ -62,7 +62,7 @@ function defineMikadoVariant({ id, name, description }) {
         });
       });
 
-      // The stubs (s6..s8): each runs straight through the centre, toward an edge's midpoint on one side
+      // The stubs (s6..s8): each runs straight through the center, toward an edge's midpoint on one side
       // and a corner on the other, tapered at both ends, and the three cross in a three-strip lap.
       const stubIds = ['s6', 's7', 's8'];
       const jLap = `j${nj++}`;
@@ -83,5 +83,5 @@ function defineMikadoVariant({ id, name, description }) {
 export const buildMikadoVariant = defineMikadoVariant({
   id: 'builtin:mikado-variant-a-sixth', // id kept from when this had an A/B pair, so saved projects still load
   name: 'Mikado (Stubs)',
-  description: 'Mikado with its centre lap replaced by Futae-asanoha\'s three tapered stubs: each strip is cut at the centre and its half-strips end in tapers that fit the corners between the stubs.',
+  description: 'Mikado with its center lap replaced by Futae-asanoha\'s three tapered stubs: each strip is cut at the center and its half-strips end in tapers that fit the corners between the stubs.',
 });

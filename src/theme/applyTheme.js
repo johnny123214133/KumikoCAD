@@ -1,15 +1,15 @@
 // Writes a theme's UI tokens onto <html> as CSS variables (and Bootstrap's own), so the
-// whole application chrome follows it. The canvas colours do not go through here — the
+// whole application chrome follows it. The canvas colors do not go through here — the
 // Konva layers read them from the theme object (see theme/themeRuntime.js).
 
 const enc = (hex) => hex.replace('#', '%23');
 
-// Bootstrap draws the select arrow and the checkbox tick as images in fixed colours;
+// Bootstrap draws the select arrow and the checkbox tick as images in fixed colors;
 // regenerate them from the theme so they show on dark panels and on a light accent.
-const chevron = (colour) =>
-  `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='${enc(colour)}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")`;
-const tick = (colour) =>
-  `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='${enc(colour)}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e")`;
+const chevron = (color) =>
+  `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='${enc(color)}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")`;
+const tick = (color) =>
+  `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='${enc(color)}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e")`;
 
 const rgbTriplet = (hex) => {
   const h = hex.replace('#', '');

@@ -1,4 +1,4 @@
-// The parts of the V-notch system, as stacked convex plan pieces ({ poly, z0, z1 }) for solidMesh.js. Millimetres.
+// The parts of the V-notch system, as stacked convex plan pieces ({ poly, z0, z1 }) for solidMesh.js. Millimeters.
 //
 //   CARRIER   a block with a channel that holds a row of strips on end (or on edge), their notch face flush with the
 //             carrier's top. A screw pushes a jaw against the row. The router rides on the carrier's top (and on
@@ -109,8 +109,8 @@ export function designCarrier({ Ylen, t, Dc, nMax, scrap = 0, label, farScrew = 
     drawing: { outer: rect(-wall, -wall, Cx + far, Cy + farY), channel: rect(0, 0, Cx, Cy), strips, jaw: rect(places * t, 0.15, places * t + jawT, 0.15 + Ylen), screw: [[Cx - travel, ym], [Cx + far, ym]] },
     warnings,
     parts: {
-      body: { id: 'body', label: 'Carrier', pieces: body, flip: false, note: 'Print flat on its floor, as modelled.' },
-      jaw: { id: 'jaw', label: 'Jaw', pieces: jaw, flip: false, note: 'Print standing, as modelled.' },
+      body: { id: 'body', label: 'Carrier', pieces: body, flip: false, note: 'Print flat on its floor, as modeled.' },
+      jaw: { id: 'jaw', label: 'Jaw', pieces: jaw, flip: false, note: 'Print standing, as modeled.' },
     },
   };
 }
@@ -125,7 +125,7 @@ export function designRiser({ X, Y, hr, label }) {
     const e = engrave(pieces, text, X - 2, hr - 0.6, (p, r) => ({ x0: X / 2 - labelLen(text, p) / 2 + r.i0 * p, x1: X / 2 - labelLen(text, p) / 2 + r.i1 * p, y0: -1, y1: REC, z0: hr / 2 + 2.5 * p - (r.row + 1) * p, z1: hr / 2 + 2.5 * p - r.row * p }));
     pieces = e.pieces; px = e.px;
   }
-  return { pieces: { id: 'riser', label: 'Riser', pieces, flip: false, note: `${r2(hr)} mm tall${px ? '' : '; too thin to carry its ID, so keep it with its carrier'}.` }, labelled: !!px };
+  return { pieces: { id: 'riser', label: 'Riser', pieces, flip: false, note: `${r2(hr)} mm tall${px ? '' : '; too thin to carry its ID, so keep it with its carrier'}.` }, labeled: !!px };
 }
 
 export const GAUGE_LEN = 100, GAUGE_H = 12;
@@ -134,7 +134,7 @@ export function designGauge({ G, H = GAUGE_H, label }) {
   const text = (label ?? '').toUpperCase();
   let pieces = list(); pieces.add(rect(0, 0, GAUGE_LEN, G), 0, H);
   const e = engrave(pieces, text, GAUGE_LEN - 2, H - 2, (px, r) => ({ x0: GAUGE_LEN / 2 - labelLen(text, px) / 2 + r.i0 * px, x1: GAUGE_LEN / 2 - labelLen(text, px) / 2 + r.i1 * px, y0: -1, y1: REC, z0: H / 2 + 2.5 * px - (r.row + 1) * px, z1: H / 2 + 2.5 * px - r.row * px }));
-  return { part: { id: 'gauge', label: 'Fence gauge', pieces: e.pieces, flip: false, note: `${r2(G)} mm thick, ${r2(H)} mm tall: stands against the carrier's wall, with the router's fence bar against it. Low infill is fine.` }, labelled: !!e.px };
+  return { part: { id: 'gauge', label: 'Fence gauge', pieces: e.pieces, flip: false, note: `${r2(G)} mm thick, ${r2(H)} mm tall: stands against the carrier's wall, with the router's fence bar against it. Low infill is fine.` }, labeled: !!e.px };
 }
 
 export const WEDGE = { wingT: 3, slotDepth: 2, slotW: 1.2, length: 50, ear: 6 };
@@ -173,12 +173,12 @@ export function designWedge({ alpha, D, tp = 0.25, label, length = WEDGE.length 
   const flank = Math.hypot(sIn, -vApex);
   const section = [[[0, vApex], [sIn, 0], [-sIn, 0]], rect(-sIn, 0, sIn, vm), rect(sOut, 0, half, vm), rect(-half, 0, -sOut, vm), rect(-half, vm, half, vt)];
   return {
-    alpha, D, tp, protrusion, s1: sIn, slotW, length, half, warnings, labelled: !!e.px,
+    alpha, D, tp, protrusion, s1: sIn, slotW, length, half, warnings, labeled: !!e.px,
     paper: { width: length, length: Math.ceil(2 * (flank + slotDepth) + 6), count: 1 },
     section,
     parts: {
-      wedge: { id: 'wedge', label: 'Wedge', pieces: e.pieces, flip: false, note: 'Print standing on its end (the length vertical), as modelled; no supports.' },
-      key: { id: 'key', label: 'Paper key ×2', pieces: key, flip: false, note: 'Print lying down, as modelled; two per wedge.', qty: 2 },
+      wedge: { id: 'wedge', label: 'Wedge', pieces: e.pieces, flip: false, note: 'Print standing on its end (the length vertical), as modeled; no supports.' },
+      key: { id: 'key', label: 'Paper key ×2', pieces: key, flip: false, note: 'Print lying down, as modeled; two per wedge.', qty: 2 },
     },
   };
 }

@@ -1,11 +1,11 @@
 import useGridStore from './useGridStore.js';
 import usePatternStore from './usePatternStore.js';
 
-// Fill / paint on panel cells. A painted cell does not just look different: the
+// Fill / Paint on panel cells. A painted cell does not just look different: the
 // pattern it holds is REPLACED by the library pattern of the same shape in the
 // brush's wood and finish (an existing one if the library has it, otherwise a new
 // custom pattern, named by the library's usual rules). So the cell really holds
-// that pattern — Inspection opens it, Validation matches it, and it is one click
+// that pattern — Inspection opens it, Highlighter / Validation matches it, and it is one click
 // away in the library. The cell keeps how it is turned and mirrored. Empty cells are
 // left alone, and so are cells already holding the painted pattern (a drag passes
 // over the same cell many times). Lives here, not in either store, because it needs

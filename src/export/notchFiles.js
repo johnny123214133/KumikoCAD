@@ -1,5 +1,5 @@
 // The V-notch system as files: every printed part (carriers, jaws, risers, fence gauges, wedges and keys) as STL and 3MF,
-// the notch schedule as CSV, and notes for whoever sets up the router. Millimetres. See geometry/jigs/notchPlan.js.
+// the notch schedule as CSV, and notes for whoever sets up the router. Millimeters. See geometry/jigs/notchPlan.js.
 
 import { printPose } from '../geometry/jigs/miterJig.js';
 import { designRiser, designGauge, CARRIER } from '../geometry/jigs/notchJig.js';
@@ -53,7 +53,7 @@ export function notchStl3mf(plan) {
 }
 
 export function notchScheduleCsv(plan, { patternName = (id) => id } = {}) {
-  const rows = [['Setup', 'Carrier', 'Kind', 'Piece', 'Qty', 'Where', 'Strip height standing (mm)', 'Bit centre from the datum wall (mm)', 'Notch angle (deg)', 'Notch depth (mm)', 'V-bit (deg)', 'Passes (cumulative depth, mm)', 'Fence gauge', 'Gauge thickness (mm)', 'Fence on', 'Riser', 'Wedge', 'Strips in setup', 'Runs', 'Spare places in last run', 'Blank length (mm)', 'Step in the piece\'s flow', 'Patterns']];
+  const rows = [['Setup', 'Carrier', 'Kind', 'Piece', 'Qty', 'Where', 'Strip height standing (mm)', 'Bit center from the datum wall (mm)', 'Notch angle (deg)', 'Notch depth (mm)', 'V-bit (deg)', 'Passes (cumulative depth, mm)', 'Fence gauge', 'Gauge thickness (mm)', 'Fence on', 'Riser', 'Wedge', 'Strips in setup', 'Runs', 'Spare places in last run', 'Blank length (mm)', 'Step in the piece\'s flow', 'Patterns']];
   const byId = new Map(plan.pieces.map((p) => [p.id, p]));
   for (const s of plan.notch?.setups ?? []) for (const o of s.ops) {
     const pc = byId.get(o.pieceId);
@@ -70,7 +70,7 @@ export function notchNotes(plan) {
   L.push('The method. Strips stand in a carrier in a row, the face to be notched flush with the carrier\'s top. A V-bit in a plunge router, the router\'s base on the carrier and the gauge block (level with its top), and its fence bar against the gauge, travels along the row and cuts one groove through every strip, in passes. The bit is the largest of 60 / 90 / 120° that is not wider than the notch. Where the notch is wider than the bit, an abrasive wedge of the notch\'s own angle, wrapped in plain sandpaper, is slid along the groove until the flanks are flush. The V-bit\'s tip size is ignored: the depth given is where the notch\'s apex must be.', '');
   L.push('Order of work: crosscut the blank square, cut its notches here, then (for strips that also have mitered ends) go on to the miter jigs. An end notch is made in the blank\'s square end, before the miters; a side notch is measured from the blank\'s square start.', '');
   L.push('Settings the plan assumes (change them in the export if yours differ):');
-  L.push(`  - Router: bit centre to the face of your fence bar = ${S.routerOffset} mm. MEASURE THIS on your router and fence; every gauge depends on it.`);
+  L.push(`  - Router: bit center to the face of your fence bar = ${S.routerOffset} mm. MEASURE THIS on your router and fence; every gauge depends on it.`);
   L.push(`  - Deepest single pass ${S.passDepth} mm.`);
   L.push(`  - Sandpaper ${S.paperThickness} mm thick (plain sheet, cut to the sizes below, glued side out).`, '');
   L.push('You supply:');

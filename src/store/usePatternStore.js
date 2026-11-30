@@ -222,7 +222,7 @@ export function migrateStoredPattern(p) {
     p = { ...p, patternParams: { ...rest, inset: rest.inset ?? spacing } };
   }
   // Inset, stub length, secondary spacing and curve length are ratios now: saved patterns
-  // written with millimetres have them converted, as if authored at the reference
+  // written with millimeters have them converted, as if authored at the reference
   // dimensions (50 mm cell), so they keep their look at that size and follow the cell from there.
   if (p?.patternParams) {
     const migrated = migrateParams(paramDefsFor(p.basePatternId ?? p.id), p.patternParams, p.stripProperties?.[0]?.width);
@@ -341,7 +341,7 @@ function recipeKey(recipe) {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([id, v]) => `${id}:${v.material ?? ''}:${v.finish ?? ''}`)
     .join(',');
-  // Every parameter the base pattern declares, normalised to mm with its
+  // Every parameter the base pattern declares, normalized to mm with its
   // default filled in — so "unset" and "explicitly set to the default"
   // compare equal, as do { 6, 'mm' } and a bare 6.
   const defs = paramDefsFor(recipe.basePatternId);
@@ -355,7 +355,7 @@ function recipeKey(recipe) {
 }
 
 // Drops per-strip overrides that just restate the recipe's own wood and finish
-// (they colour the strip exactly as the default would), so a pattern whose
+// (they color the strip exactly as the default would), so a pattern whose
 // strips were all painted one wood compares equal to a plain pattern in it.
 function normalizeStripMaterials(stripMaterials, material, finish) {
   const out = {};
@@ -449,7 +449,7 @@ function loadBuiltInDefaults() {
   try {
     const v = JSON.parse(localStorage.getItem(DEFAULTS_KEY));
     if (!v || typeof v !== 'object') return {};
-    // Saved defaults carry the same millimetre -> ratio conversion as saved patterns.
+    // Saved defaults carry the same millimeter -> ratio conversion as saved patterns.
     return Object.fromEntries(Object.entries(v).map(([id, recipe]) => [
       id, recipe?.params ? { ...recipe, params: migrateParams(paramDefsFor(id), recipe.params, recipe.patternStripWidth) } : recipe,
     ]));
@@ -505,7 +505,7 @@ const usePatternStore = create((set, get) => ({
   //
   // In the pattern editor, switching to a DIFFERENT pattern also throws away
   // the pattern being left's pending (unsaved) edits — its live width, params,
-  // wood/finish and per-strip colour overrides (patternOverrides) — so it comes
+  // wood/finish and per-strip color overrides (patternOverrides) — so it comes
   // back as its saved/default self next time. Silent by design: that's just how
   // the editor works. Re-selecting the pattern already active changes nothing,
   // and the panel editor is exempt (there, an edited pattern's overrides are
@@ -937,7 +937,7 @@ const usePatternStore = create((set, get) => ({
     };
   },
   // A string that is equal for two patterns exactly when their current recipes
-  // are (the Validation tool's "matching parameters"). An unknown id is only
+  // are (the Highlighter / Validation tool's "matching parameters"). An unknown id is only
   // equal to itself.
   getMatchKey: (id) => {
     const recipe = get().getCurrentRecipe(id);
@@ -1004,7 +1004,7 @@ const usePatternStore = create((set, get) => ({
     return { ok: true, id: newId, name };
   },
   // Adds a new library pattern for `recipe` under `name` (already unique) and
-  // returns its id. Shared by saveUserPattern and the Fill / paint tool.
+  // returns its id. Shared by saveUserPattern and the Fill / Paint tool.
   addRecipePattern: (recipe, name) => {
     const newId = `user:${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
     const newTemplate = {
@@ -1085,7 +1085,7 @@ const usePatternStore = create((set, get) => ({
       `${baseName} ${shortLabel(WOOD_OPTIONS, label.material)} ${shortLabel(FINISH_OPTIONS, label.finish)}`);
     return state.addRecipePattern(recipe, name);
   },
-  // Fill / paint, panel editor: the library gets a pattern in this pattern's
+  // Fill / Paint, panel editor: the library gets a pattern in this pattern's
   // shape painted all one wood and finish.
   // Returns the id of the library pattern a cell holding `patternId` should hold once
   // painted this wood and finish: the pattern itself if it already is that, else any
@@ -1104,14 +1104,14 @@ const usePatternStore = create((set, get) => ({
     if (same) return same.id;
     return state.ensureRecipePattern(painted, { material, finish });
   },
-  // Fill / paint, pattern editor: set these strips of the pattern to a wood and
+  // Fill / Paint, pattern editor: set these strips of the pattern to a wood and
   // finish. Only a live edit — saving it as a pattern is the Save Pattern button's job.
   paintStrips: (patternId, stripIds, material, finish) => {
     if (!stripIds.length) return;
     get().setStripsMaterial(patternId, stripIds, material);
     get().setStripsFinish(patternId, stripIds, finish);
   },
-  // Fill / paint, pattern editor: the whole pattern in one wood and finish —
+  // Fill / Paint, pattern editor: the whole pattern in one wood and finish —
   // the pattern-wide setting AND every strip's own override, saved ones too.
   paintWholePattern: (patternId, material, finish) => {
     const state = get();
@@ -1127,7 +1127,7 @@ const usePatternStore = create((set, get) => ({
   },
   forkPattern: (id) => { /* TODO */ },
   // Set as Default (built-in patterns): what the pattern is set to right now —
-  // width, wood, finish, parameters, per-strip colours — becomes the pattern's
+  // width, wood, finish, parameters, per-strip colors — becomes the pattern's
   // own default, so it opens that way and the panel/library show it that way.
   // The live edits are folded into the default, leaving nothing "unsaved".
   setAsDefault: (id) => {

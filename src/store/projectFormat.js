@@ -21,7 +21,7 @@ import { migrateStoredPattern, isKnownBasePattern, storedParams, paramDefsFor } 
 //   }
 // The panel's cells point at `patterns` by id; each pattern used on the panel is written once,
 // as the RECIPE the CAD builds it from (the built-in shape it is based on plus its width, wood,
-// finish, parameters and per-strip colours) — never as computed geometry. That keeps files
+// finish, parameters and per-strip colors) — never as computed geometry. That keeps files
 // small and lets them benefit from geometry fixes, but it also means a recipe means whatever the
 // CAD's factory for that shape makes of it (see "What can still change a file's look" below).
 //
@@ -38,7 +38,7 @@ import { migrateStoredPattern, isKnownBasePattern, storedParams, paramDefsFor } 
 //    than half-read and then overwritten by the next Save.
 // 4. A recipe inside a file also goes through migrateStoredPattern (store/usePatternStore.js) —
 //    the same renames and unit conversions applied to patterns saved in the browser (Rindo →
-//    Matsuba, Goma spacing → inset, millimetres → ratios). Add pattern-level renames THERE and
+//    Matsuba, Goma spacing → inset, millimeters → ratios). Add pattern-level renames THERE and
 //    both browser-saved patterns and project files get them.
 // 5. Never edit or delete a migration once released; add a new one. Keep a sample file of every
 //    version you have released and open them all in a test when the format changes.
@@ -91,7 +91,7 @@ export function migrateDocument(doc, migrations = MIGRATIONS, current = CURRENT_
 function readRecipe(raw, where) {
   if (!isObject(raw)) fail(`${where} has no recipe.`);
   // Every parameter value must be a shape some version of the app has written: a bare number
-  // (millimetres, the oldest), { length, unit } or { ratio }. Checked before the migrations, which
+  // (millimeters, the oldest), { length, unit } or { ratio }. Checked before the migrations, which
   // would otherwise quietly turn a garbled value into the default.
   if (raw.params !== undefined) {
     if (!isObject(raw.params)) fail(`${where} has invalid parameters.`);
@@ -130,9 +130,9 @@ function readRecipe(raw, where) {
 
   const stripMaterials = Object.create(null);
   if (raw.stripMaterials !== undefined) {
-    if (!isObject(raw.stripMaterials)) fail(`${where} has invalid strip colours.`);
+    if (!isObject(raw.stripMaterials)) fail(`${where} has invalid strip colors.`);
     for (const [stripId, v] of Object.entries(raw.stripMaterials)) {
-      if (stripId.length > 80 || !isObject(v)) fail(`${where} has invalid strip colours.`);
+      if (stripId.length > 80 || !isObject(v)) fail(`${where} has invalid strip colors.`);
       const entry = {};
       if (v.material !== undefined) { if (!WOODS.has(canonicalWood(v.material))) fail(`${where} has a strip in an unknown wood.`); entry.material = canonicalWood(v.material); }
       if (v.finish !== undefined) { if (!FINISHES.has(v.finish)) fail(`${where} has a strip in an unknown finish.`); entry.finish = v.finish; }
@@ -152,7 +152,7 @@ function readRecipe(raw, where) {
 // Checks a (migrated) document and returns it cleaned: only known fields, only valid values.
 // Throws ProjectFileError naming the first thing wrong.
 function validate(doc) {
-  const p = doc.panel;
+  let p = doc.panel;
   if (!isObject(p)) fail('The file has no panel.');
   const cols = p.cols, rows = p.rows;
   if (!Number.isInteger(cols) || cols < 1 || cols > MAX_DIMENSION) fail('The panel’s column count is invalid.');
@@ -162,7 +162,7 @@ function validate(doc) {
   const maxStrip = p.cellWidth * MAX_STRIP_WIDTH_FRACTION + 1e-9;
   if (!isNum(p.gridStripWidth) || p.gridStripWidth < MIN_GRID_STRIP_WIDTH_MM || p.gridStripWidth > maxStrip) fail('The panel’s grid strip width is out of range.');
   // borderWidth and borderCorner came later than format 1: a file without them is a panel whose border
-  // was as wide as a grid strip with mitred corners (optional fields never need a version bump).
+  // was as wide as a grid strip with mitered corners (optional fields never need a version bump).
   const borderWidth = p.borderWidth === undefined ? p.gridStripWidth : p.borderWidth;
   if (!isNum(borderWidth) || borderWidth <= 0 || borderWidth > MAX_BORDER_WIDTH_MM) fail('The panel’s border width is out of range.');
   const borderCorner = p.borderCorner === undefined ? 'miter' : p.borderCorner;

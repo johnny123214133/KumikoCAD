@@ -44,7 +44,7 @@ FINISH_OPTIONS.forEach(({ id }) => {
 });
 
 // Every wood + finish pairing on offer, grouped by wood — the palette's contents.
-// Rows run light to dark with similar base colours side by side (pale yellows,
+// Rows run light to dark with similar base colors side by side (pale yellows,
 // then warm oranges and reds, then purples, then browns).
 const PALETTE_ORDER = ['basswood', 'maple', 'cedar', 'cherry', 'sapele', 'keyaki', 'padauk', 'purpleheart', 'walnut', 'blackWalnut'];
 export const paletteRows = () => PALETTE_ORDER

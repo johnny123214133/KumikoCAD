@@ -9,7 +9,7 @@
 //  • Firefox / Safari (and anything without that API): Open uses a hidden file input, Save
 //    downloads a copy (the browser decides the folder, and may rename a repeat save "name (1)").
 //
-// Callers get the same results either way. A cancelled dialog resolves to null.
+// Callers get the same results either way. A canceled dialog resolves to null.
 
 const PICKER_TYPES = [{ description: 'Kumiko CAD project', accept: { 'application/json': ['.json'] } }];
 
@@ -37,7 +37,7 @@ function download(name, text) {
 }
 
 // Writes `text`. `handle` (from an earlier call) saves in place; `saveAs` or no handle asks
-// where. Resolves { name, handle, how: 'file' | 'download' }, or null if cancelled.
+// where. Resolves { name, handle, how: 'file' | 'download' }, or null if canceled.
 export async function saveTextFile({ text, suggestedName, handle, saveAs }) {
   if (hasTauri()) {
     const { dialog, fs } = tauri();
@@ -71,7 +71,7 @@ export async function saveTextFile({ text, suggestedName, handle, saveAs }) {
   return { name: suggestedName, handle: null, how: 'download' };
 }
 
-// Asks for a file and reads it. Resolves { name, text, handle }, or null if cancelled.
+// Asks for a file and reads it. Resolves { name, text, handle }, or null if canceled.
 export async function openTextFile() {
   if (hasTauri()) {
     const { dialog, fs } = tauri();
@@ -108,7 +108,7 @@ export async function openTextFile() {
 }
 
 // Writes a binary file (the PDF and spreadsheet exports). Always asks where (these are exports, not the project), except in a
-// browser without a save dialog, where it downloads. Resolves { name, how: 'file' | 'download' }, or null if cancelled.
+// browser without a save dialog, where it downloads. Resolves { name, how: 'file' | 'download' }, or null if canceled.
 //   bytes Uint8Array · suggestedName 'panel.pdf' · mime 'application/pdf' · description 'PDF document'
 export async function saveBinaryFile({ bytes, suggestedName, mime, description }) {
   const ext = `.${suggestedName.split('.').pop()}`;

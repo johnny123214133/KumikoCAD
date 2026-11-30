@@ -13,7 +13,7 @@
 // Where a CUT FACE can be seen from the camera it is drawn a touch darker, and a face that does
 // not face the camera is not marked:
 //   · every end cut is a vertical face, so it is edge-on from above and below — and visible from
-//     the side wherever the end slants toward the camera (a mitre, a taper's near face);
+//     the side wherever the end slants toward the camera (a miter, a taper's near face);
 //   · a lap cut into the top face shows its floor from above; one into the bottom face, from below;
 //     from the side, the notch's wall that faces the camera shows, and if the notch runs right
 //     through the strip you see straight through it (nothing drawn).
@@ -110,7 +110,7 @@ function sideRectsFromRight(piece, outline, laps, t, lay) {
     const n = b - a < 0.5 ? 2 : SUBDIVISIONS;
     for (let k = 0; k < n; k++) columns.push([a + ((b - a) * k) / n, a + ((b - a) * (k + 1)) / n]);
   }
-  const layerAt = (y) => { // which layer the near face is cut from at lateral position y (centreline 0)
+  const layerAt = (y) => { // which layer the near face is cut from at lateral position y (centerline 0)
     if (!lay) return undefined;
     let hi = piece.width / 2;
     for (let i = 0; i < lay.length; i++) { hi -= lay[i].width; if (y + 1e-6 >= hi || i === lay.length - 1) return i; }
@@ -185,7 +185,7 @@ export function jointDotsOf(piece) {
  * The four views of a piece, laid out in one frame (Konva: y down, mm).
  * Returns null for a piece with no outline, else:
  *   { views: [{ id: 'top'|'side'|'bottom'|'side-left', label, flipX?, box: { x0, y0, x1, y1 }, outline?, dark?, rects? }],
- *     bounds: { minX, maxX, minY, maxY }, centreY: { top, side, bottom } (the centreline's screen y in each view),
+ *     bounds: { minX, maxX, minY, maxY }, centerY: { top, side, bottom } (the centerline's screen y in each view),
  *     length (overall, mm), x0 (screen x of the piece's tip) }
  * For 'top' and 'bottom': `outline` is the polygon [[x, y]], `dark` the cut floors [[[x, y]...]] and
  * `missing` the polygons of a cut-off strip's missing part.
@@ -229,7 +229,7 @@ export function profileLayout(piece) {
   return {
     views,
     bounds: { minX: Math.min(...allX), maxX: Math.max(...allX), minY: topY0, maxY: leftY0 + t },
-    centreY: { top: topY0 + yMax, side: sideY0 + t / 2, bottom: bottomY0 - yMin, sideLeft: leftY0 + t / 2 },
+    centerY: { top: topY0 + yMax, side: sideY0 + t / 2, bottom: bottomY0 - yMin, sideLeft: leftY0 + t / 2 },
     length: x1 - x0,
     x0,
     labelX: Math.min(x0, ...allX), // where the views' names are put against

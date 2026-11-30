@@ -47,17 +47,17 @@ function windowEdges(poly) {
 }
 const insideAll = (edges, pt) => edges.every((e) => (pt.x - e.p.x) * e.nx + (pt.y - e.p.y) * e.ny >= -1e-4);
 
-// How much of the strip's CENTRELINE is inside the window: { t0, t1, kept } — the arc length kept and
+// How much of the strip's CENTERLINE is inside the window: { t0, t1, kept } — the arc length kept and
 // the fractions of the whole where it starts and stops (null when none of it is inside). A bent
-// centreline is followed by sampling and the crossings found by bisection; a centreline that leaves
+// centerline is followed by sampling and the crossings found by bisection; a centerline that leaves
 // the window and comes back counts every stretch inside.
-function centrelineInside(strip, edges, L) {
+function centerlineInside(strip, edges, L) {
   const dx = strip.end.x - strip.start.x, dy = strip.end.y - strip.start.y;
   let world;
   if (strip.curve) {
-    const { centre } = curveSampler(L, strip.curve);
+    const { center } = curveSampler(L, strip.curve);
     const c = Math.cos(strip.orientation), s = Math.sin(strip.orientation);
-    world = (t) => { const [x, y] = centre(t); return { x: strip.start.x + x * c - y * s, y: strip.start.y + x * s + y * c }; };
+    world = (t) => { const [x, y] = center(t); return { x: strip.start.x + x * c - y * s, y: strip.start.y + x * s + y * c }; };
   } else world = (t) => ({ x: strip.start.x + dx * t, y: strip.start.y + dy * t });
   const N = 240;
   const inside = (t) => insideAll(edges, world(t));
@@ -115,9 +115,9 @@ export function clipStripToWindow(strip, polygon, { width, joints } = {}) {
   const areaOf = (poly) => Math.abs(poly.reduce((a, p, i) => { const q = poly[(i + 1) % poly.length]; return a + (p[0] * q[1] - q[0] * p[1]); }, 0) / 2);
   if (areaOf(split.inside) < 0.5 * width) return null; // less than a stub of it: not worth making
 
-  // Its centreline's part inside: the length made (bent strips), and where the made piece starts and
+  // Its centerline's part inside: the length made (bent strips), and where the made piece starts and
   // stops along the strip (straight ones; a piece is described from its own start).
-  const inner = centrelineInside(strip, edges, L);
+  const inner = centerlineInside(strip, edges, L);
   const xs = split.inside.map((p) => p[0]);
   const c0 = strip.curve || !inner ? Math.min(...xs) : inner.t0 * L;
   const c1 = strip.curve || !inner ? Math.max(...xs) : inner.t1 * L;
@@ -134,10 +134,10 @@ export function clipStripToWindow(strip, polygon, { width, joints } = {}) {
     return -(ex * (pt[1] - cut.a0[1]) - ey * (pt[0] - cut.a0[0])) / len;
   };
   const sampler = strip.curve ? curveSampler(L, strip.curve) : null;
-  const heading = (mid) => { // the strip's direction (strip frame) where its centreline is nearest `mid`
+  const heading = (mid) => { // the strip's direction (strip frame) where its centerline is nearest `mid`
     if (!sampler) return { x: 1, y: 0 };
     let best = 0, bestD = Infinity;
-    for (let i = 0; i <= 400; i++) { const [x, y] = sampler.centre(i / 400); const d = (x - mid[0]) ** 2 + (y - mid[1]) ** 2; if (d < bestD) { bestD = d; best = i / 400; } }
+    for (let i = 0; i <= 400; i++) { const [x, y] = sampler.center(i / 400); const d = (x - mid[0]) ** 2 + (y - mid[1]) ** 2; if (d < bestD) { bestD = d; best = i / 400; } }
     const [x, y] = sampler.tangent(best);
     return { x, y };
   };

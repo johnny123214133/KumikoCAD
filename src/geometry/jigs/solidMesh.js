@@ -8,7 +8,7 @@
 const Q = 1e4; // vertex merge: 0.1 µm
 const q = (v) => Math.round(v * Q);
 
-function lineOf(a, b) { // a·x + b·y = g, normalised, sign fixed
+function lineOf(a, b) { // a·x + b·y = g, normalized, sign fixed
   let dx = b[0] - a[0], dy = b[1] - a[1];
   const L = Math.hypot(dx, dy);
   if (L < 1e-9) return null;
@@ -91,7 +91,7 @@ export function meshFromPieces(pieces) {
     return row;
   });
 
-  // Vertices. Points of the arrangement that agree to 0.1 µm are one vertex (found by a neighbour search, not by rounding,
+  // Vertices. Points of the arrangement that agree to 0.1 µm are one vertex (found by a neighbor search, not by rounding,
   // which would split two points that straddle a rounding boundary).
   const CELL = 2e-4, TOL = 1e-4;
   const grid = new Map(), xy = [];
@@ -106,7 +106,7 @@ export function meshFromPieces(pieces) {
   const vmap = new Map(), verts = [];
   const V = (id, zi) => { const k = id * 4096 + zi; let v = vmap.get(k); if (v === undefined) { v = verts.length; verts.push([xy[id][0], xy[id][1], zs[zi]]); vmap.set(k, v); } return v; };
 
-  // A cell that has collapsed (two corners merged, or no area) is dropped: its boundary cancels against its neighbours'.
+  // A cell that has collapsed (two corners merged, or no area) is dropped: its boundary cancels against its neighbors'.
   const cellIds = cells.map((c) => {
     const ids = ccw(c.poly).map((v) => xyId(v[0], v[1])).filter((id, i, arr) => id !== arr[(i + arr.length - 1) % arr.length]);
     let a2 = 0; for (let i = 0; i < ids.length; i++) { const p = xy[ids[i]], r = xy[ids[(i + 1) % ids.length]]; a2 += p[0] * r[1] - r[0] * p[1]; }
@@ -128,7 +128,7 @@ export function meshFromPieces(pieces) {
       if (k === 0 || !row[k - 1]) { const vs = ids.map((id) => V(id, k)); for (let i = 1; i < vs.length - 1; i++) tri(vs[0], vs[i + 1], vs[i]); }
       if (k === nz - 1 || !row[k + 1]) { const vs = ids.map((id) => V(id, k + 1)); for (let i = 1; i < vs.length - 1; i++) tri(vs[0], vs[i], vs[i + 1]); }
     }
-    // walls, one quad per height interval (merging heights would leave T-junctions against the neighbour)
+    // walls, one quad per height interval (merging heights would leave T-junctions against the neighbor)
     for (let i = 0; i < ids.length; i++) {
       const a = ids[i], b = ids[(i + 1) % ids.length];
       const nb = edgeOwner.get(`${b}>${a}`);

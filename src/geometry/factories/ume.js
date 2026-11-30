@@ -5,7 +5,7 @@ import { buildBars, OUTER_STRIP_WIDTH, LAMINATED_PARTS_NOTE } from './_laminated
 import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '../units.js';
 
 // Ume: one thick strip from Sakura A — the one cutting off the top corner, with a V-notch in
-// the face toward the centre — and two thin strips bent down from the notch to the two bottom
+// the face toward the center — and two thin strips bent down from the notch to the two bottom
 // corners.
 //
 // Each thin strip leaves the notch at angle τ to the cell's axis (heading toward its corner)
@@ -30,7 +30,7 @@ import { MAX_STRIP_WIDTH_FRACTION, MIN_STRIP_WIDTH_MM, MIN_NOTCH_WEB_MM } from '
 // grid face (as Rindo's strips do), its lower edge — the one facing the bottom border — passing
 // exactly through the inner grid corner, so the cut face never touches the bottom border. That
 // frees the arrival angle (it is solved so that the bend is a symmetric parabola), and with it
-// the room for Shippo's behaviour: once the strips run side by side down the axis (τ = 0) a
+// the room for Shippo's behavior: once the strips run side by side down the axis (τ = 0) a
 // longer strip keeps a straight section down from the notch, then bends, then runs straight
 // again into the corner along the direction it arrives at there.
 const SQRT3 = Math.sqrt(3);
@@ -108,7 +108,7 @@ function umeShape(cell, w, wThick, spacing, p, variant = 'A', sec = 0) {
   const clear = cell.r - cell.gridStripWidth / 2;
   const outerFace = 2 * clear - spacing;
   const innerFace = outerFace - wThick;
-  const yMouth = G.y + innerFace;                              // the thick strip's face toward the centre
+  const yMouth = G.y + innerFace;                              // the thick strip's face toward the center
   const out = { ok: false, L: 0, centerline: outerFace - wThick / 2, yMouth, sides: [] };
   const tauDeg = Math.max(p, 0), lead = Math.max(-p, 0);
   const alphaDeg = alphaFor(tauDeg), tau = rad(tauDeg), al = rad(alphaDeg);
@@ -186,7 +186,7 @@ function familyFor(ctx, thick, spacing, variant = 'A', sec = 0) {
 
 // The deepest the notch gets, so the thick strip has to be at least this thick.
 const maxDepth = (w) => { let m = 0; for (let t = 0; t <= TAU_MAX; t += 1) m = Math.max(m, (w * Math.cos(rad(alphaFor(t)))) / Math.sin(rad(alphaFor(t) - t))); return m; };
-// The notch's mouth has to fit along the thick strip's face toward the centre. (The face lies
+// The notch's mouth has to fit along the thick strip's face toward the center. (The face lies
 // spacing + thick below the corner, and the inner triangle there is that times tan 30° wide on each side of the axis.)
 const minReach = (w) => { let m = 0; for (let t = 0; t <= TAU_MAX; t += 1) { const a = alphaFor(t); m = Math.max(m, ((w * Math.cos(rad(a))) / Math.sin(rad(a - t))) * Math.tan(rad(a)) + 1); } return m / Math.tan(rad(30)); };
 const thickLo = ({ patternStripWidth: w }) => Math.max(MIN_STRIP_WIDTH_MM, maxDepth(w) + MIN_NOTCH_WEB_MM);
@@ -240,7 +240,7 @@ const defineUme = ({ id, name, variant, laminated = false, description }) => {
     const shape = umeShape(cell, w, wThick + 2 * sec, params.cornerSpacing, fam.paramFor(params.curveLength), variant, sec);
     const { N } = shape;
 
-    // The thick strip (s2, then its layers): Sakura A's top bar, mitered to the grid faces, notch toward the centre.
+    // The thick strip (s2, then its layers): Sakura A's top bar, mitered to the grid faces, notch toward the center.
     const bars = buildBars(cell, {
       degs: [0], outerFace: shape.centerline + (wThick + 2 * sec) / 2, wc: wThick, sec, ids: { s: 2, j: 8 },
       notch: { apexDist: N.y - G.y, halfAngle: shape.alpha, joint: () => 'j0' },
