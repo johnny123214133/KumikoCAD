@@ -1,6 +1,6 @@
 [package]
 name = "kumiko-cad"
-version = "1.1.0"
+version = "1.1.1"
 description = "Kumiko CAD desktop app"
 edition = "2021"
 
